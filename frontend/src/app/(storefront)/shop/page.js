@@ -209,8 +209,10 @@ async function getProducts(searchParams) {
     }
     if (searchParams?.page) params.set('page', searchParams.page);
 
+    const apiUrl = process.env.INTERNAL_API_URL || process.env.NEXT_PUBLIC_API_URL;
+    if (!apiUrl || apiUrl.startsWith('/')) throw new Error('No absolute SSR API URL');
     const res = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/products?${params.toString()}`,
+      `${apiUrl}/products?${params.toString()}`,
       { next: { revalidate: 60 } }
     );
     if (res.ok) {

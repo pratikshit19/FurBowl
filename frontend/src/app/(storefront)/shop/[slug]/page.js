@@ -1026,8 +1026,10 @@ async function getProduct(slug) {
   const mockFallback = MOCK_PRODUCTS[slug];
 
   try {
+    const apiUrl = process.env.INTERNAL_API_URL || process.env.NEXT_PUBLIC_API_URL;
+    if (!apiUrl || apiUrl.startsWith('/')) throw new Error('No absolute SSR API URL');
     const res = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/products/${slug}`,
+      `${apiUrl}/products/${slug}`,
       { next: { revalidate: 300 } }
     );
     if (res.status === 404) {

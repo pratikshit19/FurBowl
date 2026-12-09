@@ -15,6 +15,7 @@ import orderRoutes from './routes/orders.routes.js';
 import paymentRoutes from './routes/payments.routes.js';
 
 const app = express();
+app.set('trust proxy', 1);
 
 // ─── Security Middleware ────────────────────────────────────────────────────
 app.use(helmet());

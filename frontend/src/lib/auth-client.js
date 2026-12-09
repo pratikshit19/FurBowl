@@ -3,7 +3,7 @@
  * Automatically handles localhost dev and cloud failovers with timeout resilience.
  */
 
-export const CLOUD_API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://furbowl.onrender.com/api/v1';
+export const CLOUD_API_URL = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
 export const LOCAL_API_URL = 'http://localhost:5000/api/v1';
 
 export function isLocalhost() {
@@ -16,6 +16,11 @@ export function isLocalhost() {
 }
 
 function getEndpoints(path) {
+  if (CLOUD_API_URL.startsWith('/')) {
+    return isLocalhost()
+      ? [`${CLOUD_API_URL}${path}`, `${LOCAL_API_URL}${path}`]
+      : [`${CLOUD_API_URL}${path}`];
+  }
   return isLocalhost()
     ? [`${LOCAL_API_URL}${path}`, `${CLOUD_API_URL}${path}`]
     : [`${CLOUD_API_URL}${path}`];

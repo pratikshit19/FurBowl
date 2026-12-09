@@ -80,7 +80,7 @@ export default function AccountPage() {
   useEffect(() => {
     if (!isAuthenticated) return;
     const token = useAuthStore.getState().token;
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://furbowl.onrender.com/api/v1';
+    const API_URL = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
     fetch(`${API_URL}/orders/stats`, {
       headers: token ? { Authorization: `Bearer ${token}` } : {},
     })
@@ -112,7 +112,7 @@ export default function AccountPage() {
     setSaving(true);
     try {
       const token = useAuthStore.getState().token;
-      const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://furbowl.onrender.com/api/v1';
+      const API_URL = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
       const cleanedPhone = phone.replace(/\D/g, '');
       const payload = {
         name: name.trim(),

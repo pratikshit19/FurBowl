@@ -8,6 +8,17 @@ import { rateLimit } from '../middleware/rate-limit.js';
 
 const router = Router();
 
+/** Build refreshToken cookie options matching the active HTTPS/HTTP protocol behind proxies. */
+function getRefreshCookieOptions(req, includeMaxAge = true) {
+  const isHttps = req.secure || req.headers['x-forwarded-proto'] === 'https';
+  return {
+    httpOnly: true,
+    secure: isHttps,
+    sameSite: isHttps ? 'none' : 'lax',
+    ...(includeMaxAge ? { maxAge: 7 * 24 * 60 * 60 * 1000 } : {}),
+  };
+}
+
 // In-memory OTP store (use Redis in production)
 const otpStore = new Map();
 
@@ -129,12 +140,7 @@ router.post('/verify-email-otp', rateLimit({ windowMs: 10 * 60 * 1000, max: 10, 
 
     const { accessToken, refreshToken } = generateTokens(user);
 
-    res.cookie('refreshToken', refreshToken, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-    });
+    res.cookie('refreshToken', refreshToken, getRefreshCookieOptions(req));
 
     res.json({
       user: {
@@ -281,13 +287,8 @@ router.post('/verify-otp', rateLimit({ windowMs: 15 * 60 * 1000, max: 15, key: (
 
     const { accessToken: userAccessToken, refreshToken } = generateTokens(user);
 
-    // Set refresh token as httpOnly cookie (supports both dev localhost and production cross-domain)
-    res.cookie('refreshToken', refreshToken, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
-      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
-    });
+    // Set refresh token as httpOnly cookie (supports both dev localhost and production)
+    res.cookie('refreshToken', refreshToken, getRefreshCookieOptions(req));
 
     res.json({
       user: {
@@ -339,12 +340,7 @@ router.post('/register', async (req, res, next) => {
 
     const { accessToken, refreshToken } = generateTokens(user);
 
-    res.cookie('refreshToken', refreshToken, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-    });
+    res.cookie('refreshToken', refreshToken, getRefreshCookieOptions(req));
 
     res.status(201).json({
       user: {
@@ -388,12 +384,7 @@ router.post('/login', rateLimit({ windowMs: 15 * 60 * 1000, max: 10 }), async (r
 
     const { accessToken, refreshToken } = generateTokens(user);
 
-    res.cookie('refreshToken', refreshToken, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-    });
+    res.cookie('refreshToken', refreshToken, getRefreshCookieOptions(req));
 
     res.json({
       user: {
@@ -482,12 +473,7 @@ router.post('/google', async (req, res, next) => {
     const { accessToken: newAccessToken, refreshToken } = generateTokens(user);
 
     try {
-      res.cookie('refreshToken', refreshToken, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
-        maxAge: 7 * 24 * 60 * 60 * 1000,
-      });
+      res.cookie('refreshToken', refreshToken, getRefreshCookieOptions(req));
     } catch (cookieErr) {
       console.warn('Cookie set warning:', cookieErr.message);
     }
@@ -516,11 +502,7 @@ router.post('/google', async (req, res, next) => {
 
 // POST /api/v1/auth/logout
 router.post('/logout', (req, res) => {
-  res.clearCookie('refreshToken', {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
-  });
+  res.clearCookie('refreshToken', getRefreshCookieOptions(req, false));
   res.json({ message: 'Logged out' });
 });
 

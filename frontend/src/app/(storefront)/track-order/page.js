@@ -36,7 +36,7 @@ export default function TrackOrderPage() {
   const [trackingData, setTrackingData] = useState(null);
   const [recentOrders, setRecentOrders] = useState([]);
 
-  const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://furbowl.onrender.com/api/v1';
+  const API_URL = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
 
   // Fetch recent orders if user is authenticated
   useEffect(() => {

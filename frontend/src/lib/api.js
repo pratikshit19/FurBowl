@@ -1,7 +1,10 @@
-export const CLOUD_API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://furbowl.onrender.com/api/v1';
+export const CLOUD_API_URL = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
 export const LOCAL_API_URL = 'http://localhost:5000/api/v1';
 
 export function getApiBaseUrl() {
+  if (CLOUD_API_URL.startsWith('/')) {
+    return CLOUD_API_URL;
+  }
   if (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
     return LOCAL_API_URL;
   }
@@ -14,7 +17,9 @@ export function getApiBaseUrl() {
  */
 export async function apiFetch(endpoint, options = {}) {
   const isLocal = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
-  const baseUrls = isLocal ? [LOCAL_API_URL, CLOUD_API_URL] : [CLOUD_API_URL];
+  const baseUrls = CLOUD_API_URL.startsWith('/')
+    ? (isLocal ? [CLOUD_API_URL, LOCAL_API_URL] : [CLOUD_API_URL])
+    : (isLocal ? [LOCAL_API_URL, CLOUD_API_URL] : [CLOUD_API_URL]);
 
   let authToken = options.token;
   if (!authToken && typeof window !== 'undefined') {
@@ -160,7 +165,7 @@ export const api = {
   getFaqs: () => apiFetch('/faqs'),
 
   // Health
-  health: () => fetch(`${API_URL.replace('/v1', '')}/health`).then((r) => r.json()),
+  health: () => fetch(`${getApiBaseUrl().replace('/v1', '')}/health`).then((r) => r.json()),
 };
 
 export { ApiError };
