@@ -7,21 +7,21 @@ import ScrollReveal from '@/components/common/ScrollReveal';
 const FAQS = [
   {
     id: 1,
-    question: 'What is FurBowl food made of?',
+    question: 'What is Praso food made of?',
     answer:
-      'FurBowl meals are made with 100% real, human-grade ingredients — real meats (chicken, lamb, egg), fresh vegetables, and superfoods like amla, turmeric, and ashwagandha. No fillers, no artificial additives, no preservatives.',
+      'Praso meals are made with 100% real, human-grade ingredients — real meats (chicken, lamb, egg), fresh vegetables, and superfoods like amla, turmeric, and ashwagandha. No fillers, no artificial additives, no preservatives.',
   },
   {
     id: 2,
-    question: 'Is FurBowl suitable for puppies?',
+    question: 'Is Praso suitable for puppies?',
     answer:
-      "Yes! All FurBowl meals are formulated for both puppies and adult dogs of all breeds and sizes. Simply adjust the serving quantity based on your puppy's weight using our feeding guide on each product.",
+      "Yes! All Praso meals are formulated for both puppies and adult dogs of all breeds and sizes. Simply adjust the serving quantity based on your puppy's weight using our feeding guide on each product.",
   },
   {
     id: 3,
-    question: 'How do I transition my dog to FurBowl?',
+    question: 'How do I transition my dog to Praso?',
     answer:
-      'We recommend a 7-day gradual transition: Mix 25% FurBowl with 75% old food for Days 1-2, then 50/50 for Days 3-4, then 75% FurBowl for Days 5-6, and 100% FurBowl from Day 7 onwards.',
+      'We recommend a 7-day gradual transition: Mix 25% Praso with 75% old food for Days 1-2, then 50/50 for Days 3-4, then 75% Praso for Days 5-6, and 100% Praso from Day 7 onwards.',
   },
   {
     id: 4,
@@ -95,7 +95,7 @@ export default function FAQSection({ faqs }) {
               Questions? We&apos;ve got answers.
             </h2>
             <p className="text-gray-500 leading-relaxed mb-6">
-              Everything you need to know about FurBowl, our ingredients, delivery, and more.
+              Everything you need to know about Praso, our ingredients, delivery, and more.
             </p>
             <Link
               href="/faq"

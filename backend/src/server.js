@@ -4,7 +4,7 @@ import env from './config/env.js';
 const start = async () => {
   try {
     app.listen(env.port, () => {
-      console.log(`\n  🐾 FurBowl API Server`);
+      console.log(`\n  🐾 Praso API Server`);
       console.log(`  ─────────────────────────`);
       console.log(`  Environment : ${env.nodeEnv}`);
       console.log(`  Port        : ${env.port}`);

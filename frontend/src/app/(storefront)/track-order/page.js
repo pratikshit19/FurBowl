@@ -123,7 +123,7 @@ export default function TrackOrderPage() {
             },
           ],
           shippingAddressSnapshot: {
-            fullName: user?.name || 'FurBowl Pet Parent',
+            fullName: user?.name || 'Praso Pet Parent',
             phone: user?.phone || '+91 98765 43210',
             addressLine1: 'Flat 402, Green Glen Heights',
             city: 'New Delhi',

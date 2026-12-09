@@ -487,7 +487,7 @@ export default function IngredientsSection() {
           <div className="relative w-48 h-56 md:w-56 md:h-64 lg:w-76 lg:h-80 xl:w-80 xl:h-[24rem]">
             <Image
               src="/images/sideways_dog.png"
-              alt="Happy dog with FurBowl bandana"
+              alt="Happy dog with Praso bandana"
               fill
               className="object-contain object-bottom drop-shadow-md"
               sizes="(max-width: 768px) 192px, (max-width: 1024px) 224px, (max-width: 1280px) 288px, 320px"
@@ -503,7 +503,7 @@ export default function IngredientsSection() {
           <div className="relative w-48 h-36 sm:w-56 sm:h-42 md:w-68 md:h-50 lg:w-80 lg:h-60 xl:w-92 xl:h-68">
             <Image
               src="/images/ingredients/furbowl_bowl_shadow.png"
-              alt="FurBowl fresh food bowl"
+              alt="Praso fresh food bowl"
               fill
               className="object-contain object-bottom-right drop-shadow-lg"
               sizes="(max-width: 768px) 224px, (max-width: 1024px) 272px, (max-width: 1280px) 320px, 368px"
@@ -525,7 +525,7 @@ export default function IngredientsSection() {
               height="18"
               viewBox="0 0 34 18"
               fill="none"
-              stroke="#f58d6e"
+              stroke="#15aec0"
               strokeWidth="2.8"
               strokeLinecap="round"
               className="pointer-events-none select-none"
@@ -539,7 +539,7 @@ export default function IngredientsSection() {
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] font-black leading-[1.08] tracking-tight">
             <span className="text-[#3d1235]">WHAT&apos;S IN</span>
             <br />
-            <span className="text-teal-600">A FURBOWL?</span>
+            <span className="text-teal-600">A PRASO BOWL?</span>
           </h2>
           <p className="mt-2.5 sm:mt-3 text-sm sm:text-base lg:text-lg text-[#3d1235] font-semibold italic">
             Good ingredients. Thoughtfully put together.
@@ -630,7 +630,7 @@ export default function IngredientsSection() {
               height="18"
               viewBox="0 0 20 18"
               fill="none"
-              stroke="#f58d6e"
+              stroke="#15aec0"
               strokeWidth="2.4"
               strokeLinecap="round"
               className="hidden sm:block pointer-events-none select-none"
@@ -654,7 +654,7 @@ export default function IngredientsSection() {
               height="18"
               viewBox="0 0 20 18"
               fill="none"
-              stroke="#f58d6e"
+              stroke="#15aec0"
               strokeWidth="2.4"
               strokeLinecap="round"
               className="hidden sm:block pointer-events-none select-none"

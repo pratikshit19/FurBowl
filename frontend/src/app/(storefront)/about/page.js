@@ -4,8 +4,8 @@ import { ShieldCheck, Leaf, Heart } from 'lucide-react';
 import ScrollReveal from '@/components/common/ScrollReveal';
 
 export const metadata = {
-  title: 'About Us | FurBowl Pet Food',
-  description: 'Our mission at FurBowl is to bring real, wholesome nutrition to every dog in India. Learn about our story and values.',
+  title: 'About Us | Praso Pet Food',
+  description: 'Our mission at Praso is to bring real, wholesome nutrition to every dog in India. Learn about our story and values.',
 };
 
 export default function AboutPage() {
@@ -17,7 +17,7 @@ export default function AboutPage() {
             Our Story
           </p>
           <h1 className="text-4xl md:text-5xl font-bold mb-4 text-white">
-            About FurBowl
+            About Praso
           </h1>
           <p className="text-amber-100 text-lg leading-relaxed">
             Crafting fresh, ready-to-eat dog food with unconditional love and zero compromise.

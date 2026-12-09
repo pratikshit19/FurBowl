@@ -27,7 +27,7 @@ router.post('/newsletter', rateLimit({ windowMs: 60 * 60 * 1000, max: 5 }), asyn
       create: { email: email.toLowerCase().trim(), marketingConsentAt: new Date() },
       update: { isSubscribed: true, marketingConsentAt: new Date(), unsubscribedAt: null },
     });
-    res.status(201).json({ message: 'You’re on the FurBowl list.' });
+    res.status(201).json({ message: 'You’re on the Praso list.' });
   } catch (error) { next(error); }
 });
 

@@ -6,7 +6,7 @@ import BottomNav from '@/components/layout/BottomNav';
 import { ShoppingBag, ArrowRight, Home, Sparkles } from 'lucide-react';
 
 export const metadata = {
-  title: 'Page Not Found — 404 | FurBowl',
+  title: 'Page Not Found — 404 | Praso',
   description: 'That bowl seems to be empty! The page you were looking for doesn’t exist or has moved.',
 };
 

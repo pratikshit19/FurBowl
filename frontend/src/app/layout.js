@@ -3,47 +3,47 @@ import AuthModal from "@/components/auth/AuthModal";
 import Analytics from "@/components/common/Analytics";
 
 export const metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://furbowl.co.in'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://praso.in'),
   title: {
-    default: "FurBowl — Real Food. Pure Love. | Fresh Dog Food India",
-    template: "%s | FurBowl",
+    default: "Praso — Real Food. Pure Love. | Fresh Dog Food India",
+    template: "%s | Praso",
   },
   icons: {
     icon: [
       { url: '/icon.svg', type: 'image/svg+xml' },
       { url: '/favicon.ico', sizes: 'any' },
-      { url: '/images/LOGO2.png', type: 'image/png' },
+      { url: '/images/praso_logo.png', type: 'image/png' },
     ],
     shortcut: '/favicon.ico',
     apple: [
-      { url: '/images/LOGO2.png', sizes: '180x180', type: 'image/png' },
+      { url: '/images/praso_logo.png', sizes: '180x180', type: 'image/png' },
     ],
   },
   description:
-    "Fresh, ready-to-eat dog food made with real, human-grade ingredients. No fillers, no preservatives — just honest nutrition for your dog. Shop FurBowl.",
+    "Fresh, ready-to-eat dog food made with real, human-grade ingredients. No fillers, no preservatives — just honest nutrition for your dog. Shop Praso.",
   keywords: [
     "dog food",
     "fresh dog food",
     "pet food india",
     "natural dog food",
-    "furbowl",
+    "praso",
     "ready to eat dog food",
     "human grade dog food",
   ],
-  authors: [{ name: "FurBowl" }],
-  creator: "FurBowl",
+  authors: [{ name: "Praso" }],
+  creator: "Praso",
   openGraph: {
     type: "website",
     locale: "en_IN",
-    siteName: "FurBowl",
-    title: "FurBowl — Real Food. Pure Love.",
+    siteName: "Praso",
+    title: "Praso — Real Food. Pure Love.",
     description:
       "Fresh, ready-to-eat dog food made with real, human-grade ingredients.",
-    images: [{ url: '/images/carousel_1.png', width: 1200, height: 675, alt: 'FurBowl fresh dog food' }],
+    images: [{ url: '/images/carousel_1.png', width: 1200, height: 675, alt: 'Praso fresh dog food' }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "FurBowl — Real Food. Pure Love.",
+    title: "Praso — Real Food. Pure Love.",
     description: "Fresh, ready-to-eat dog food made with real, human-grade ingredients.",
     images: ['/images/carousel_1.png'],
   },
@@ -59,21 +59,21 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'Organization',
-      '@id': 'https://furbowl.co.in/#organization',
-      'name': 'FurBowl Petcare Pvt. Ltd.',
-      'alternateName': ['Fur Bowl', 'FurBowl Fresh Dog Food', 'FurBowl India'],
-      'url': 'https://furbowl.co.in',
+      '@id': 'https://praso.in/#organization',
+      'name': 'Praso',
+      'alternateName': ['Praso Fresh Dog Food', 'Praso India'],
+      'url': 'https://praso.in',
       'logo': {
         '@type': 'ImageObject',
-        'url': 'https://furbowl.co.in/images/LOGO2.png',
-        'caption': 'FurBowl Logo',
+        'url': 'https://praso.in/images/praso_logo.png',
+        'caption': 'Praso Logo',
       },
       'description': 'Fresh, ready-to-eat cooked dog food made with real human-grade ingredients in India.',
       'telephone': '+91-8076400762',
-      'email': 'support.furbowl@gmail.com',
+      'email': 'support.praso@gmail.com',
       'sameAs': [
-        'https://instagram.com/furbowl.in',
-        'https://facebook.com/furbowl.in',
+        'https://instagram.com/praso.in',
+        'https://facebook.com/praso.in',
       ],
       'contactPoint': {
         '@type': 'ContactPoint',
@@ -85,15 +85,15 @@ const jsonLd = {
     },
     {
       '@type': 'WebSite',
-      '@id': 'https://furbowl.co.in/#website',
-      'url': 'https://furbowl.co.in',
-      'name': 'FurBowl',
+      '@id': 'https://praso.in/#website',
+      'url': 'https://praso.in',
+      'name': 'Praso',
       'publisher': {
-        '@id': 'https://furbowl.co.in/#organization',
+        '@id': 'https://praso.in/#organization',
       },
       'potentialAction': {
         '@type': 'SearchAction',
-        'target': 'https://furbowl.co.in/shop?search={search_term_string}',
+        'target': 'https://praso.in/shop?search={search_term_string}',
         'query-input': 'required name=search_term_string',
       },
     },

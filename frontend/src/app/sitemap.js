@@ -1,5 +1,5 @@
 export default function sitemap() {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://furbowl.co.in';
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://praso.in';
 
   const routes = [
     // Core Pages
@@ -7,7 +7,7 @@ export default function sitemap() {
     { path: '/shop', priority: 0.9, changeFrequency: 'daily' },
     { path: '/plans', priority: 0.85, changeFrequency: 'weekly' },
     { path: '/find-food', priority: 0.85, changeFrequency: 'weekly' },
-    { path: '/why-furbowl', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/why-praso', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/about', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/faq', priority: 0.75, changeFrequency: 'weekly' },
     { path: '/contact', priority: 0.7, changeFrequency: 'monthly' },

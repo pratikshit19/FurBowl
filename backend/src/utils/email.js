@@ -52,13 +52,13 @@ export async function sendOtpEmail(to, otp) {
   }
 
   try {
-    const fromAddress = process.env.GMAIL_USER || 'support.furbowl@gmail.com';
+    const fromAddress = process.env.GMAIL_USER || 'support.praso@gmail.com';
 
     const info = await transporter.sendMail({
-      from: `"FurBowl 🐾" <${fromAddress}>`,
+      from: `"Praso 🐾" <${fromAddress}>`,
       to,
-      subject: `${otp} — Your FurBowl login code`,
-      text: `Your FurBowl verification code is: ${otp}\n\nValid for 10 minutes. Do not share it with anyone.\n\n– FurBowl Team`,
+      subject: `${otp} — Your Praso login code`,
+      text: `Your Praso verification code is: ${otp}\n\nValid for 10 minutes. Do not share it with anyone.\n\n– Praso Team`,
       html: `<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/></head>
@@ -68,8 +68,8 @@ export async function sendOtpEmail(to, otp) {
       <table width="480" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,0.08);max-width:480px;width:100%;">
         <!-- Header -->
         <tr>
-          <td style="background:#ff4e20;padding:28px 40px;text-align:center;">
-            <p style="margin:0;color:#fff;font-size:22px;font-weight:800;letter-spacing:-0.3px;">🐾 FurBowl</p>
+          <td style="background:#15aec0;padding:28px 40px;text-align:center;">
+            <p style="margin:0;color:#fff;font-size:22px;font-weight:800;letter-spacing:-0.3px;">🐾 Praso</p>
             <p style="margin:4px 0 0;color:rgba(255,255,255,0.8);font-size:12px;">Premium pet nutrition</p>
           </td>
         </tr>
@@ -78,22 +78,22 @@ export async function sendOtpEmail(to, otp) {
           <td style="padding:36px 40px 28px;">
             <p style="margin:0 0 8px;font-size:18px;font-weight:700;color:#111;">Your login code</p>
             <p style="margin:0 0 24px;font-size:14px;color:#666;line-height:1.6;">
-              Use this code to sign in to FurBowl. It expires in <strong>10 minutes</strong>.
+              Use this code to sign in to Praso. It expires in <strong>10 minutes</strong>.
             </p>
             <!-- OTP Box -->
-            <div style="background:#fff8f6;border:2px solid #ff4e20;border-radius:10px;padding:20px;text-align:center;margin-bottom:24px;">
-              <p style="margin:0 0 2px;font-size:11px;font-weight:600;color:#ff4e20;letter-spacing:0.08em;text-transform:uppercase;">Verification Code</p>
+            <div style="background:#f0fafb;border:2px solid #15aec0;border-radius:10px;padding:20px;text-align:center;margin-bottom:24px;">
+              <p style="margin:0 0 2px;font-size:11px;font-weight:600;color:#15aec0;letter-spacing:0.08em;text-transform:uppercase;">Verification Code</p>
               <p style="margin:0;font-size:42px;font-weight:800;color:#111;letter-spacing:0.2em;font-family:'Courier New',monospace;">${otp}</p>
             </div>
             <p style="margin:0;font-size:12px;color:#999;line-height:1.6;">
-              🔒 Never share this code. FurBowl will never ask for it via call or message.
+              🔒 Never share this code. Praso will never ask for it via call or message.
             </p>
           </td>
         </tr>
         <!-- Footer -->
         <tr>
           <td style="background:#fafafa;border-top:1px solid #f0f0f0;padding:16px 40px;text-align:center;">
-            <p style="margin:0;font-size:11px;color:#bbb;">© ${new Date().getFullYear()} FurBowl · <a href="https://furbowl.co.in" style="color:#ff4e20;text-decoration:none;">furbowl.co.in</a></p>
+            <p style="margin:0;font-size:11px;color:#bbb;">© ${new Date().getFullYear()} Praso · <a href="https://praso.in" style="color:#15aec0;text-decoration:none;">praso.in</a></p>
           </td>
         </tr>
       </table>

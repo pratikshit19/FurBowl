@@ -1,4 +1,4 @@
-// This is your Prisma schema file for FurBowl Pet Food Ecommerce
+// This is your Prisma schema file for Praso Pet Food Ecommerce
 // Learn more: https://pris.ly/d/prisma-schema
 
 generator client {
@@ -398,7 +398,7 @@ model Blog {
   content          String?  @db.Text
   featuredImageUrl String?  @map("featured_image_url")
   categoryId       String?  @map("category_id")
-  authorName       String   @default("FurBowl Team") @map("author_name")
+  authorName       String   @default("Praso Team") @map("author_name")
   isPublished      Boolean  @default(false) @map("is_published")
   publishedAt      DateTime? @map("published_at")
   metaTitle        String?  @map("meta_title")

@@ -280,7 +280,7 @@ router.post('/:slug/reviews', async (req, res, next) => {
       } else {
         const newUser = await prisma.user.create({
           data: {
-            email: 'guest@furbowl.com',
+            email: 'guest@praso.in',
             name: authorName || 'Pet Parent',
             passwordHash: 'guest_account',
           },

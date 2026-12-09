@@ -17,31 +17,31 @@ import ScrollReveal from '@/components/common/ScrollReveal';
 export const FAQ_CATEGORIES = [
   {
     id: 'about',
-    label: 'About FurBowl',
-    badge: 'ABOUT FURBOWL',
+    label: 'About Praso',
+    badge: 'ABOUT PRASO',
     icon: Info,
     description: 'Learn about our mission, human-grade standards, and kibble comparison.',
     faqs: [
       {
         id: 'about-1',
-        category: 'ABOUT FURBOWL',
-        question: 'What is FURBOWL fresh dog food?',
+        category: 'ABOUT PRASO',
+        question: 'What is Praso fresh dog food?',
         answer:
-          'FURBOWL is 100% human-grade, ready-to-eat fresh dog food gently steam-cooked using real whole meats, fresh farm vegetables, and essential canine superfoods. It contains zero preservatives, zero meat meals, and zero artificial additives, vacuum-sealed in single-serve 100g packets for optimal daily nutrition.',
+          'Praso is 100% human-grade, ready-to-eat fresh dog food gently steam-cooked using real whole meats, fresh farm vegetables, and essential canine superfoods. It contains zero preservatives, zero meat meals, and zero artificial additives, vacuum-sealed in single-serve 100g packets for optimal daily nutrition.',
       },
       {
         id: 'about-2',
-        category: 'ABOUT FURBOWL',
-        question: 'How is FURBOWL different from regular kibble?',
+        category: 'ABOUT PRASO',
+        question: 'How is Praso different from regular kibble?',
         answer:
-          'Unlike dry commercial kibble that is extruded at extreme temperatures (destroying natural enzymes, vitamins, and vital moisture), FURBOWL is gently cooked with real, identifiable whole food ingredients. It retains 75%+ natural moisture, easily digestible proteins, and clean nutrients for healthier digestion, firmer stools, and a shinier coat.',
+          'Unlike dry commercial kibble that is extruded at extreme temperatures (destroying natural enzymes, vitamins, and vital moisture), Praso is gently cooked with real, identifiable whole food ingredients. It retains 75%+ natural moisture, easily digestible proteins, and clean nutrients for healthier digestion, firmer stools, and a shinier coat.',
       },
       {
         id: 'about-3',
-        category: 'ABOUT FURBOWL',
-        question: 'Is FURBOWL suitable for daily feeding?',
+        category: 'ABOUT PRASO',
+        question: 'Is Praso suitable for daily feeding?',
         answer:
-          'Yes! Every FURBOWL recipe is formulated by canine nutritionists as a complete and balanced diet meeting daily canine nutritional requirements for puppies, adult dogs, and seniors across all breeds. You can feed it as a 100% full daily meal or as a nutrient-rich fresh topper.',
+          'Yes! Every Praso recipe is formulated by canine nutritionists as a complete and balanced diet meeting daily canine nutritional requirements for puppies, adult dogs, and seniors across all breeds. You can feed it as a 100% full daily meal or as a nutrient-rich fresh topper.',
       },
     ],
   },
@@ -71,7 +71,7 @@ export const FAQ_CATEGORIES = [
         category: 'INGREDIENTS & RECIPES',
         question: "Can I choose recipes based on my dog's preferences?",
         answer:
-          'Absolutely! You can choose specific single recipes, pick curated preference packs (like Chicken Lovers or Meat Lovers), or use our interactive "Find the Right FurBowl" quiz to calibrate recipes according to your pup’s daily vibe, weight, and protein tolerance.',
+          'Absolutely! You can choose specific single recipes, pick curated preference packs (like Chicken Lovers or Meat Lovers), or use our interactive "Find the Right Praso" quiz to calibrate recipes according to your pup’s daily vibe, weight, and protein tolerance.',
       },
     ],
   },
@@ -87,7 +87,7 @@ export const FAQ_CATEGORIES = [
         category: 'PACKS & ORDERS',
         question: 'What pack sizes are available?',
         answer:
-          'All FURBOWL packs are structured in convenient weekly multiples of 7 single-serve 100g packets: 7-Pack (1-Week Starter Plan), 14-Pack (2-Week Routine Plan), 21-Pack (3-Week Transformation Plan), and 28-Pack (4-Week Complete Month Plan).',
+          'All Praso packs are structured in convenient weekly multiples of 7 single-serve 100g packets: 7-Pack (1-Week Starter Plan), 14-Pack (2-Week Routine Plan), 21-Pack (3-Week Transformation Plan), and 28-Pack (4-Week Complete Month Plan).',
       },
       {
         id: 'packs-2',
@@ -99,7 +99,7 @@ export const FAQ_CATEGORIES = [
       {
         id: 'packs-3',
         category: 'PACKS & ORDERS',
-        question: 'Can I buy FURBOWL in bulk?',
+        question: 'Can I buy Praso in bulk?',
         answer:
           'Yes! Our 14-Pack, 21-Pack, and 28-Pack value bundles offer savings of up to 25% OFF. You can also subscribe to flexible monthly deliveries with free temperature-controlled shipping right to your doorstep.',
       },
@@ -115,16 +115,16 @@ export const FAQ_CATEGORIES = [
       {
         id: 'feed-1',
         category: 'FEEDING & STORAGE',
-        question: 'How do I introduce FURBOWL to my dog?',
+        question: 'How do I introduce Praso to my dog?',
         answer:
-          'We recommend a gradual 7-day transition: Days 1–2: 25% FURBOWL + 75% current food; Days 3–4: 50% FURBOWL + 50% current food; Days 5–6: 75% FURBOWL + 25% current food; Day 7 onwards: 100% FURBOWL. This lets your pup’s digestive tract adapt smoothly to real whole food.',
+          'We recommend a gradual 7-day transition: Days 1–2: 25% Praso + 75% current food; Days 3–4: 50% Praso + 50% current food; Days 5–6: 75% Praso + 25% current food; Day 7 onwards: 100% Praso. This lets your pup’s digestive tract adapt smoothly to real whole food.',
       },
       {
         id: 'feed-2',
         category: 'FEEDING & STORAGE',
-        question: 'How should I store FURBOWL?',
+        question: 'How should I store Praso?',
         answer:
-          'Unopened FURBOWL packets can be stored in a cool, dry pantry at ambient room temperature thanks to our vacuum retort sterilization technology. No freezing or refrigeration is needed until the packet is opened.',
+          'Unopened Praso packets can be stored in a cool, dry pantry at ambient room temperature thanks to our vacuum retort sterilization technology. No freezing or refrigeration is needed until the packet is opened.',
       },
       {
         id: 'feed-3',
@@ -165,7 +165,7 @@ export default function ComprehensiveFAQSection() {
             id="faq-section-heading"
             className="text-2xl sm:text-4xl lg:text-[2.6rem] font-bold text-plum-900 tracking-tight leading-tight mb-3"
           >
-            Before Choosing FURBOWL
+            Before Choosing Praso
           </h2>
 
           <p className="text-sm sm:text-base text-plum-900/70 font-normal leading-relaxed">

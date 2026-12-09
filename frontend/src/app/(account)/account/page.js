@@ -204,13 +204,13 @@ export default function AccountPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div>
             <span className="text-xs font-bold uppercase tracking-widest text-teal-600 bg-teal-500/10 px-3 py-1 rounded-full inline-block mb-2">
-              The FurBowl Pack Member
+              The Praso Pack Member
             </span>
             <h1 className="text-3xl sm:text-4xl font-bold text-plum-900 tracking-tight">
               Welcome, {user?.name || 'Pack Member'}!
             </h1>
             <p className="text-sm text-plum-900/60 font-normal mt-1">
-              Here is {user?.name ? `${user.name}’s` : 'your'} FurBowl dashboard. Track most ordered bowls, nutrition milestones, and deliveries.
+              Here is {user?.name ? `${user.name}’s` : 'your'} Praso dashboard. Track most ordered bowls, nutrition milestones, and deliveries.
             </p>
           </div>
 
@@ -430,14 +430,14 @@ export default function AccountPage() {
           </Link>
 
           <Link
-            href="/why-furbowl"
+            href="/why-praso"
             className="bg-white rounded-2xl border border-plum-900/10 p-5 shadow-xs hover:shadow-md transition-all group"
           >
             <div className="w-10 h-10 rounded-xl bg-butter-100 flex items-center justify-center text-coral-600 mb-3">
               <BookOpen className="w-5 h-5" />
             </div>
             <h3 className="font-bold text-plum-900 group-hover:text-coral-600 text-sm">
-              FurBowl School
+              Praso School
             </h3>
             <p className="text-xs text-plum-900/50 mt-1">Read transition tips and nutritional guides.</p>
           </Link>

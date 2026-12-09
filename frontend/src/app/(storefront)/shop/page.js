@@ -4,7 +4,7 @@ import ShopCatalogVisual from '@/components/product/ShopCatalogVisual';
 export const metadata = {
   title: 'Shop Fresh Dog Food',
   description:
-    'Shop all FurBowl fresh dog food — Chicken Harvest, Chicken Homestyle, Golden Egg & Quinoa, Paneer & Greens, Lamb Lentil Harvest, Golden Chicken Broth. Made with real, human-grade ingredients.',
+    'Shop all Praso fresh dog food — Chicken Harvest, Chicken Homestyle, Golden Egg & Quinoa, Paneer & Greens, Lamb Lentil Harvest, Golden Chicken Broth. Made with real, human-grade ingredients.',
 };
 
 const PLACEHOLDER_PRODUCTS = [

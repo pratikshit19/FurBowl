@@ -31,13 +31,13 @@ export default function Footer() {
 
   return (
     <footer className="relative text-white overflow-hidden" role="contentinfo">
-      {/* Top Newsletter / Community Banner with 3:1 Dog & FurBowl Photo Background */}
+      {/* Top Newsletter / Community Banner with 3:1 Dog & Praso Photo Background */}
       <section className="relative w-full overflow-hidden min-h-[360px] sm:min-h-[400px] lg:min-h-[420px] xl:min-h-[460px] flex items-center bg-plum-950">
         {/* 3:1 Aspect Ratio Photo Background */}
         <div className="absolute inset-0 z-0 select-none pointer-events-none">
           <Image
             src="/images/home/furbowl-community-banner-3to1.jpg"
-            alt="Happy dog with FurBowl fresh food bowl"
+            alt="Happy dog with Praso fresh food bowl"
             fill
             priority
             sizes="100vw"
@@ -58,7 +58,7 @@ export default function Footer() {
                 className="text-[11px] font-bold uppercase tracking-widest bg-white/20 backdrop-blur-xs px-3.5 py-1 rounded-full inline-block mb-3 border border-white/25 shadow-xs !text-white"
                 style={{ color: '#ffffff' }}
               >
-                The FurBowl Community
+                The Praso Community
               </span>
 
               <h2
@@ -110,12 +110,12 @@ export default function Footer() {
                   style={{ color: 'rgba(255, 255, 255, 0.9)' }}
                   aria-live="polite"
                 >
-                  {error || 'By joining, you agree to receive FurBowl updates. Unsubscribe anytime.'}
+                  {error || 'By joining, you agree to receive Praso updates. Unsubscribe anytime.'}
                 </p>
               )}
             </div>
 
-            {/* Right: Open column to showcase the background dog & FurBowl bowl */}
+            {/* Right: Open column to showcase the background dog & Praso bowl */}
             <div className="hidden lg:block lg:col-span-5 min-h-[160px]" aria-hidden="true" />
 
           </div>
@@ -140,8 +140,8 @@ export default function Footer() {
               <ul className="space-y-2 text-xs sm:text-sm text-white/80 font-normal">
                 <li><Link href="/shop" className="hover:text-white transition-colors">Wet Food</Link></li>
                 <li><Link href="/shop/golden-chicken-broth" className="hover:text-white transition-colors">Broth</Link></li>
-                <li><Link href="/about" className="hover:text-white transition-colors">About FurBowl</Link></li>
-                <li><Link href="/why-furbowl" className="hover:text-white transition-colors">Why FurBowl</Link></li>
+                <li><Link href="/about" className="hover:text-white transition-colors">About Praso</Link></li>
+                <li><Link href="/why-praso" className="hover:text-white transition-colors">Why Praso</Link></li>
               </ul>
             </div>
 
@@ -155,7 +155,7 @@ export default function Footer() {
               </h3>
               <ul className="space-y-2 text-xs sm:text-sm text-white/80 font-normal">
                 <li><Link href="/track-order" className="hover:text-white transition-colors font-medium">Track Order</Link></li>
-                <li><Link href="/why-furbowl" className="hover:text-white transition-colors">Blogs &amp; Science</Link></li>
+                <li><Link href="/why-praso" className="hover:text-white transition-colors">Blogs &amp; Science</Link></li>
                 <li><Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
                 <li><Link href="/shipping-returns#returns" className="hover:text-white transition-colors">Refund Policy</Link></li>
                 <li><Link href="/shipping-returns" className="hover:text-white transition-colors">Shipping Policy</Link></li>
@@ -181,14 +181,14 @@ export default function Footer() {
                   <span className="tracking-wide">+91 8076400762</span>
                 </a>
                 <a
-                  href="mailto:support.furbowl@gmail.com"
+                  href="mailto:support.praso@gmail.com"
                   className="flex items-center gap-2.5 hover:text-white transition-colors group"
                 >
                   <Mail className="w-4 h-4 text-white shrink-0 group-hover:scale-110 transition-transform" />
-                  <span>support.furbowl@gmail.com</span>
+                  <span>support.praso@gmail.com</span>
                 </a>
                 <div className="text-xs text-white/75 pt-1.5 leading-relaxed space-y-1">
-                  <p className="font-semibold text-white/90">FurBowl Petcare Pvt. Ltd.</p>
+                  <p className="font-semibold text-white/90">Praso</p>
                   <p className="text-[11px] text-white/60">Mon–Sat: 9am to 9pm IST</p>
                 </div>
               </div>
@@ -207,10 +207,10 @@ export default function Footer() {
               <div className="inline-flex items-center border border-white/40 divide-x divide-white/40 rounded-xs overflow-hidden bg-white/5">
                 {/* Facebook */}
                 <a
-                  href="https://facebook.com/furbowl.in"
+                  href="https://facebook.com/praso.in"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Facebook: @furbowl.in"
+                  aria-label="Facebook: @praso.in"
                   className="w-10 h-10 flex items-center justify-center text-white hover:bg-white/20 transition-colors"
                 >
                   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
@@ -233,10 +233,10 @@ export default function Footer() {
 
                 {/* Instagram */}
                 <a
-                  href="https://instagram.com/furbowl.in"
+                  href="https://instagram.com/praso.in"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Instagram: @furbowl.in"
+                  aria-label="Instagram: @praso.in"
                   className="w-10 h-10 flex items-center justify-center text-white hover:bg-white/20 transition-colors"
                 >
                   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -268,17 +268,18 @@ export default function Footer() {
           <div className="border-t border-white/20 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs !text-white/80 font-normal" style={{ color: 'rgba(255, 255, 255, 0.8)' }}>
 
             <div className="flex flex-col sm:flex-row items-center sm:items-center gap-3 text-center sm:text-left">
-              <Link href="/" className="inline-block shrink-0" aria-label="FurBowl Home">
+              <Link href="/" className="inline-block shrink-0" aria-label="Praso Home">
                 <Image
-                  src="/images/furbowl-logo-white.png"
+                  src="/images/praso-logo-white.png"
                   alt={SITE_NAME}
-                  width={120}
-                  height={96}
+                  width={140}
+                  height={64}
+                  unoptimized
                   className="h-8 sm:h-9 w-auto object-contain hover:opacity-90 transition-opacity"
                 />
               </Link>
               <span>
-                © 2026 FurBowl Petcare Pvt. Ltd. | All Rights Reserved
+                © 2026 Praso | All Rights Reserved
               </span>
             </div>
 

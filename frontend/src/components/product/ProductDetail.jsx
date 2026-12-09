@@ -115,7 +115,7 @@ const INGREDIENT_DEFINITIONS = [
   },
 ];
 
-// Brand-wide universal quality guarantees (applicable to all FurBowl meals)
+// Brand-wide universal quality guarantees (applicable to all Praso meals)
 const BRAND_GUARANTEES = [
   '100% Human-Grade Food',
   'Gently Steam-Cooked Fresh',
@@ -361,7 +361,7 @@ export default function ProductDetail({ product }) {
               </div>
             )}
 
-            {/* Universal FurBowl Quality Guarantees: Universal, crisp, never truncated */}
+            {/* Universal Praso Quality Guarantees: Universal, crisp, never truncated */}
             <div className="grid grid-cols-2 gap-x-3 sm:gap-x-4 gap-y-2 py-2.5 my-3 border-y border-plum-900/10">
               {BRAND_GUARANTEES.map((guarantee, idx) => (
                 <div key={idx} className="flex items-center gap-2 text-xs sm:text-[13px] text-plum-900 font-medium">

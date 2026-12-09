@@ -41,11 +41,11 @@ export default function ComparisonSection() {
       <div
         className="relative w-full h-[480px] sm:h-[560px] md:h-[620px] lg:h-[680px] overflow-hidden select-none bg-stone-900 cursor-default"
       >
-        {/* ─── BASE LAYER: FurBowl Fresh Food (Right Side Revealed) ─── */}
+        {/* ─── BASE LAYER: Praso Fresh Food (Right Side Revealed) ─── */}
         <div className="absolute inset-0 z-0">
           <Image
             src="/images/home/fresh-dog-bowl.jpg"
-            alt="Fresh human-grade FurBowl dog food meal"
+            alt="Fresh human-grade Praso dog food meal"
             fill
             priority
             className="object-cover object-center"
@@ -61,7 +61,7 @@ export default function ComparisonSection() {
           >
             <div className="flex flex-col gap-1 sm:gap-1.5 items-end text-right">
               <span className="text-lg sm:text-2xl md:text-3xl font-extrabold text-teal-300 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] tracking-tight">
-                FurBowl Fresh Food
+                Praso Fresh Food
               </span>
               <span className="text-xs sm:text-base md:text-lg font-bold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] tracking-tight whitespace-nowrap">
                 75%+ Natural Hydration
@@ -119,7 +119,7 @@ export default function ComparisonSection() {
               See The Difference
             </h2>
             <p className="text-xs sm:text-sm md:text-base text-white/85 font-medium mt-1.5 sm:mt-2 max-w-lg mx-auto drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] hidden sm:block">
-              Watch the real, physical difference between ultra-processed commercial food and FurBowl&apos;s fresh, whole-food meal.
+              Watch the real, physical difference between ultra-processed commercial food and Praso&apos;s fresh, whole-food meal.
             </p>
           </ParallaxFloat>
         </div>

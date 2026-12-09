@@ -7,10 +7,10 @@ export default function AuthLayout({ children }) {
       {/* Logo */}
       <Link href="/" className="mb-8 block">
         <Image
-          src="/images/LOGO2.jpeg"
-          alt="FurBowl"
-          width={180}
-          height={60}
+          src="/images/praso_logo.png"
+          alt="Praso"
+          width={200}
+          height={91}
           priority
           unoptimized
           className="h-14 w-auto object-contain"
@@ -24,7 +24,7 @@ export default function AuthLayout({ children }) {
 
       {/* Footer note */}
       <p className="mt-6 text-xs text-plum-900/50 text-center">
-        By continuing, you agree to FurBowl's{' '}
+        By continuing, you agree to Praso's{' '}
         <Link href="/terms-conditions" className="underline hover:text-coral-500 transition-colors">Terms</Link>{' '}
         and{' '}
         <Link href="/privacy-policy" className="underline hover:text-coral-500 transition-colors">Privacy Policy</Link>.

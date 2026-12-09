@@ -38,7 +38,7 @@ const MOCK_PRODUCTS = {
       { weight: '15 – 30 kg', daily: '1.5 – 2 packs' },
       { weight: '30 kg & above', daily: '2.5 – 3.5 packs' },
     ],
-    dietChangeGuide: 'Introduce FurBowl gradually over 7 days to help your pet adjust to the new food.',
+    dietChangeGuide: 'Introduce Praso gradually over 7 days to help your pet adjust to the new food.',
     suitableFor: 'Puppy & Adult Dogs – All Breeds & Sizes',
     isVeg: false,
     foodType: 'WET',
@@ -83,7 +83,7 @@ const MOCK_PRODUCTS = {
       { weight: '15 – 30 kg', daily: '1.5 – 2 packs' },
       { weight: '30 kg & above', daily: '2.5 – 3.5 packs' },
     ],
-    dietChangeGuide: 'Introduce FurBowl gradually over 7 days.',
+    dietChangeGuide: 'Introduce Praso gradually over 7 days.',
     suitableFor: 'Puppy & Adult Dogs – All Breeds & Sizes',
     isVeg: false,
     foodType: 'WET',
@@ -131,7 +131,7 @@ const MOCK_PRODUCTS = {
       { weight: '15 – 30 kg', daily: '1.5 – 2 packs' },
       { weight: '30 kg & above', daily: '2.5 – 3.5 packs' },
     ],
-    dietChangeGuide: 'Introduce FurBowl gradually over 7 days.',
+    dietChangeGuide: 'Introduce Praso gradually over 7 days.',
     suitableFor: 'Puppy & Adult Dogs – All Breeds & Sizes',
     isVeg: true,
     foodType: 'WET',
@@ -174,7 +174,7 @@ const MOCK_PRODUCTS = {
       { weight: '15 – 30 kg', daily: '1.5 – 2 packs' },
       { weight: '30 kg & above', daily: '2.5 – 3.5 packs' },
     ],
-    dietChangeGuide: 'Introduce FurBowl gradually over 7 days.',
+    dietChangeGuide: 'Introduce Praso gradually over 7 days.',
     suitableFor: 'Puppy & Adult Dogs – All Breeds & Sizes',
     isVeg: true,
     foodType: 'WET',
@@ -220,7 +220,7 @@ const MOCK_PRODUCTS = {
       { weight: '15 – 30 kg', daily: '1.5 – 2 packs' },
       { weight: '30 kg & above', daily: '2.5 – 3.5 packs' },
     ],
-    dietChangeGuide: 'Introduce FurBowl gradually over 7 days.',
+    dietChangeGuide: 'Introduce Praso gradually over 7 days.',
     suitableFor: 'Adult & Senior Dogs – All Breeds',
     isVeg: false,
     foodType: 'WET',
@@ -266,7 +266,7 @@ const MOCK_PRODUCTS = {
       { weight: '15 – 30 kg', daily: '1.5 – 2 packs' },
       { weight: '30 kg & above', daily: '2.5 – 3.5 packs' },
     ],
-    dietChangeGuide: 'Introduce FurBowl gradually over 7 days to help your pet adjust to the new food.',
+    dietChangeGuide: 'Introduce Praso gradually over 7 days to help your pet adjust to the new food.',
     suitableFor: 'Puppy & Adult Dogs – All Breeds & Sizes',
     isVeg: false,
     foodType: 'WET',
@@ -311,7 +311,7 @@ const MOCK_PRODUCTS = {
       { weight: '15 – 30 kg', daily: '1.5 – 2 packs' },
       { weight: '30 kg & above', daily: '2.5 – 3.5 packs' },
     ],
-    dietChangeGuide: 'Introduce FurBowl gradually over 7 days.',
+    dietChangeGuide: 'Introduce Praso gradually over 7 days.',
     suitableFor: 'Puppy & Adult Dogs – Especially Sensitive Stomachs',
     isVeg: false,
     foodType: 'WET',
@@ -359,7 +359,7 @@ const MOCK_PRODUCTS = {
       { weight: '15 – 30 kg', daily: '1.5 – 2 packs' },
       { weight: '30 kg & above', daily: '2.5 – 3.5 packs' },
     ],
-    dietChangeGuide: 'Introduce FurBowl gradually over 7 days.',
+    dietChangeGuide: 'Introduce Praso gradually over 7 days.',
     suitableFor: 'Puppy & Adult Dogs – All Breeds',
     isVeg: true,
     foodType: 'WET',
@@ -402,7 +402,7 @@ const MOCK_PRODUCTS = {
       { weight: '15 – 30 kg', daily: '1.5 – 2 packs' },
       { weight: '30 kg & above', daily: '2.5 – 3.5 packs' },
     ],
-    dietChangeGuide: 'Introduce FurBowl gradually over 7 days.',
+    dietChangeGuide: 'Introduce Praso gradually over 7 days.',
     suitableFor: 'Puppy & Adult Dogs – All Breeds',
     isVeg: true,
     foodType: 'WET',
@@ -448,7 +448,7 @@ const MOCK_PRODUCTS = {
       { weight: '15 – 30 kg', daily: '1.5 – 2 packs' },
       { weight: '30 kg & above', daily: '2.5 – 3.5 packs' },
     ],
-    dietChangeGuide: 'Introduce FurBowl gradually over 7 days.',
+    dietChangeGuide: 'Introduce Praso gradually over 7 days.',
     suitableFor: 'Adult & Senior Dogs – Especially Picky Eaters',
     isVeg: false,
     foodType: 'WET',
@@ -467,7 +467,7 @@ const MOCK_PRODUCTS = {
     name: 'All Recipes Wet Dog Food Pack – 7 x 100g',
     slug: 'all-recipes-trial-pack',
     shortDescription: '1 of each recipe (Chicken, Lamb, Egg & Paneer). ⭐ Complete 7-day discovery pack.',
-    description: 'The ultimate 7-day tasting discovery pack for FurBowl pups! Contains 7 single-serve 100g packets across all 5 chef-crafted recipes: 2x Chicken & Vegetables, 2x Chicken Rice & Vegetables, 1x Egg Superfood with Quinoa, 1x Paneer & Vegetables, and 1x Lamb & Lentils.',
+    description: 'The ultimate 7-day tasting discovery pack for Praso pups! Contains 7 single-serve 100g packets across all 5 chef-crafted recipes: 2x Chicken & Vegetables, 2x Chicken Rice & Vegetables, 1x Egg Superfood with Quinoa, 1x Paneer & Vegetables, and 1x Lamb & Lentils.',
     badge: '⭐ Best 7-Day Discovery',
     tagline: '5 Flavours • 7 Packets (1 Week)',
     packCount: 7,
@@ -885,7 +885,7 @@ const MOCK_PRODUCTS = {
     name: 'Pack of 10 – Bi-Weekly Stock Up',
     slug: 'plan-pack-of-10',
     shortDescription: '10 × 100g • 10-Pack Box with Chicken, Lamb, Egg & Paneer.',
-    description: 'A convenient 10-pack box containing 10 vacuum-sealed 100g packets of wholesome fresh dog food across all FurBowl recipes.',
+    description: 'A convenient 10-pack box containing 10 vacuum-sealed 100g packets of wholesome fresh dog food across all Praso recipes.',
     badge: '15% OFF',
     packCount: 10,
     totalWeight: '1kg (10 x 100g Packets)',
@@ -937,7 +937,7 @@ const MOCK_PRODUCTS = {
     name: 'All Recipes Dog Food Monthly Pack – 30 x 100g',
     slug: 'all-recipes-monthly-pack',
     shortDescription: 'Monthly full-diet subscription box with all 5 recipes (30 x 100g).',
-    description: 'Our highest value monthly fresh meal box containing 30 daily vacuum-sealed packets. Crafted with all 5 FurBowl recipes for complete nutritional variety throughout the month.',
+    description: 'Our highest value monthly fresh meal box containing 30 daily vacuum-sealed packets. Crafted with all 5 Praso recipes for complete nutritional variety throughout the month.',
     badge: 'Monthly Best Value',
     tagline: '30 Fresh Packets • Full Month Nutrition Plan',
     packCount: 30,
@@ -1053,7 +1053,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const data = await getProduct(slug);
   const product = data?.product;
-  if (!product) return { title: 'Product Not Found | FurBowl' };
+  if (!product) return { title: 'Product Not Found | Praso' };
 
   const ogImageUrl = product.images?.[0]?.url || '/images/carousel_1.png';
 
@@ -1061,7 +1061,7 @@ export async function generateMetadata({ params }) {
     title: product.metaTitle || `${product.name} | Fresh Dog Food`,
     description: product.metaDescription || product.shortDescription || product.description,
     openGraph: {
-      title: `${product.name} | FurBowl Fresh Dog Food`,
+      title: `${product.name} | Praso Fresh Dog Food`,
       description: product.shortDescription || product.description,
       images: [
         {
@@ -1075,7 +1075,7 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${product.name} | FurBowl`,
+      title: `${product.name} | Praso`,
       description: product.shortDescription || product.description,
       images: [ogImageUrl],
     },

@@ -86,12 +86,12 @@ export default function ContactClient() {
               </div>
               <h3 className="font-bold text-plum-900 text-sm mb-1">Email Us</h3>
               <a
-                href="mailto:support.furbowl@gmail.com"
+                href="mailto:support.praso@gmail.com"
                 className="text-xs sm:text-sm font-semibold text-teal-700 hover:text-teal-800 transition-colors block"
               >
-                support.furbowl@gmail.com
+                support.praso@gmail.com
               </a>
-              <p className="text-xs text-plum-900/50 mt-1">Instagram/Facebook: @furbowl.in • 24hr response</p>
+              <p className="text-xs text-plum-900/50 mt-1">Instagram/Facebook: @praso.in • 24hr response</p>
             </div>
 
             {/* Support Hours */}
@@ -114,7 +114,7 @@ export default function ContactClient() {
                 </div>
                 <h3 className="text-2xl font-black text-plum-900 mb-2">Message Received!</h3>
                 <p className="text-plum-900/70 text-sm max-w-md mx-auto mb-6">
-                  Thank you for reaching out to FurBowl. A member of our pet care team will review your query and get back to you shortly.
+                  Thank you for reaching out to Praso. A member of our pet care team will review your query and get back to you shortly.
                 </p>
                 <button
                   type="button"

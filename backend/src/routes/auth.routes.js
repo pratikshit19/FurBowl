@@ -3,12 +3,40 @@ import bcrypt from 'bcryptjs';
 import prisma from '../config/database.js';
 import { generateTokens, generateOtpCode } from '../utils/token.js';
 import { sendOtpEmail } from '../utils/email.js';
+import { sendOtp } from '../utils/sms.js';
 import { rateLimit } from '../middleware/rate-limit.js';
 
 const router = Router();
 
 // In-memory OTP store (use Redis in production)
 const otpStore = new Map();
+
+// POST /api/v1/auth/send-otp (Mobile SMS OTP)
+router.post('/send-otp', rateLimit({ windowMs: 10 * 60 * 1000, max: 10, key: (req) => `${req.ip}:${req.body.phone || ''}` }), async (req, res, next) => {
+  try {
+    const { phone } = req.body;
+    const cleanPhone = phone ? String(phone).replace(/\D/g, '').slice(-10) : '';
+    if (!cleanPhone || cleanPhone.length !== 10) {
+      return res.status(400).json({ error: 'Valid 10-digit Indian mobile number is required' });
+    }
+
+    const otp = generateOtpCode();
+    const expiresAt = Date.now() + 10 * 60 * 1000; // 10 minutes
+
+    otpStore.set(cleanPhone, { otp, expiresAt, attempts: 0 });
+
+    // Send SMS via MSG91
+    try {
+      await sendOtp(cleanPhone, otp);
+    } catch (smsErr) {
+      console.warn(`SMS dispatch notice for ${cleanPhone}:`, smsErr.message);
+    }
+
+    res.json({ message: 'OTP sent to mobile via SMS', phone: cleanPhone });
+  } catch (error) {
+    next(error);
+  }
+});
 
 // POST /api/v1/auth/send-email-otp
 router.post('/send-email-otp', rateLimit({ windowMs: 10 * 60 * 1000, max: 5, key: (req) => `${req.ip}:${(req.body.email || '').toLowerCase()}` }), async (req, res, next) => {

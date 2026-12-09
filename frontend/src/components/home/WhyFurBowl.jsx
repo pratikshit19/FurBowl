@@ -53,7 +53,7 @@ export default function WhyFurBowl() {
         <div>
           <div className="text-center max-w-2xl mx-auto mb-10">
             <h2 id="why-furbowl-heading" className="text-3xl sm:text-4xl font-extrabold text-plum-900 tracking-tight mb-3">
-              Why Pet Parents Trust FurBowl
+              Why Pet Parents Trust Praso
             </h2>
             <p className="text-plum-900/70 text-sm sm:text-base leading-relaxed font-medium">
               We cook real food for real dogs. Here is our commitment to your fur baby&apos;s health and happiness.

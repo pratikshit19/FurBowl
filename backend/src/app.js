@@ -22,8 +22,8 @@ const allowedOrigins = [
   env.frontendUrl,
   'http://localhost:3000',
   'http://127.0.0.1:3000',
-  'https://furbowl.co.in',
-  'https://www.furbowl.co.in',
+  'https://praso.in',
+  'https://www.praso.in',
 ].filter(Boolean);
 
 app.use(cors({
@@ -32,7 +32,7 @@ app.use(cors({
       !origin ||
       allowedOrigins.includes(origin) ||
       /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin) ||
-      origin.endsWith('.furbowl.co.in') ||
+      origin.endsWith('.praso.in') ||
       origin.endsWith('.vercel.app')
     ) {
       return callback(null, true);

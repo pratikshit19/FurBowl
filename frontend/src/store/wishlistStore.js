@@ -69,7 +69,7 @@ const useWishlistStore = create((set, get) => ({
     const newItem = {
       id: product.id || product.slug,
       slug: product.slug || product.id,
-      name: product.name || product.title || 'FurBowl Recipe',
+      name: product.name || product.title || 'Praso Recipe',
       subtitle: product.subtitle || product.shortDescription || '',
       price: primaryVariant?.sellingPrice || product.price || 199,
       originalPrice: primaryVariant?.mrp || product.originalPrice || product.price || 219,

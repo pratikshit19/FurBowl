@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { CheckCircle2, ArrowRight, ShoppingBag, Heart } from 'lucide-react';
 
 export const metadata = {
-  title: 'Thank You for Choosing FurBowl! | Fresh Dog Food',
+  title: 'Thank You for Choosing Praso! | Fresh Dog Food',
   description: 'Thank you for your order and for feeding fresh, human-grade food to your dog.',
   robots: {
     index: false,
@@ -27,7 +27,7 @@ export default function ThankYouPage() {
         </h1>
 
         <p className="text-plum-900/70 text-sm sm:text-base mb-8 leading-relaxed">
-          We appreciate your trust in FurBowl. Our kitchen is getting your pup’s wholesome meals ready with fresh, human-grade ingredients and gentle cooking.
+          We appreciate your trust in Praso. Our kitchen is getting your pup’s wholesome meals ready with fresh, human-grade ingredients and gentle cooking.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-3 justify-center">

@@ -1,17 +1,17 @@
 // ─── Site Info ──────────────────────────────────────────────────────────────
 
-export const SITE_NAME = 'FurBowl';
+export const SITE_NAME = 'Praso';
 export const SITE_TAGLINE = 'Real Food. Pure Love.';
 export const SITE_DESCRIPTION = 'Fresh, ready-to-eat dog food made with real, human-grade ingredients.';
 
 // ─── Brand Handles & Support Contact ─────────────────────────────────────────
-export const SUPPORT_EMAIL = 'support.furbowl@gmail.com';
+export const SUPPORT_EMAIL = 'support.praso@gmail.com';
 export const SUPPORT_PHONE = '+91 8076400762';
 export const BRAND_HANDLES = {
-  instagram: 'https://instagram.com/furbowl.in',
-  instagramHandle: '@furbowl.in',
-  facebook: 'https://facebook.com/furbowl.in',
-  email: 'support.furbowl@gmail.com',
+  instagram: 'https://instagram.com/praso.in',
+  instagramHandle: '@praso.in',
+  facebook: 'https://facebook.com/praso.in',
+  email: 'support.praso@gmail.com',
   phone: '+91 8076400762',
   whatsapp: 'https://wa.me/918076400762',
 };
@@ -69,7 +69,7 @@ export const PRODUCTS_NAV = [
 export const NAV_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'Our Products', href: '/shop', hasDropdown: true },
-  { label: 'FurBowl Finder', href: '/find-food' },
+  { label: 'Praso Finder', href: '/find-food' },
   { label: 'Track Order', href: '/track-order' },
   { label: 'About', href: '/about' },
   { label: 'FAQs', href: '/faq' },
@@ -94,8 +94,8 @@ export const FOOTER_LINKS = {
     title: 'Company',
     links: [
       { label: 'About Us', href: '/about' },
-      { label: 'Why FurBowl', href: '/why-furbowl' },
-      { label: 'Pet Nutrition Guide', href: '/why-furbowl' },
+      { label: 'Why Praso', href: '/why-praso' },
+      { label: 'Pet Nutrition Guide', href: '/why-praso' },
     ],
   },
   help: {
@@ -167,9 +167,9 @@ export const MOCKUP_RECIPES = [
     slug: 'chicken-vegetables',
     tags: 'Whole Chicken, Liver, Gizzard, Pumpkin, Peas',
     badge: 'Nutritious Everyday',
-    accentColor: '#fff5f2',
-    borderColor: '#ffd8ce',
-    tagColor: '#ff7a59',
+    accentColor: '#f0fafb',
+    borderColor: '#cff0f3',
+    tagColor: '#15aec0',
     price: 199,
     weight: '100g Packet',
     dogType: 'Active & Everyday Pups',
@@ -263,9 +263,9 @@ export const MOCKUP_RECIPES = [
     slug: 'lamb-lentils',
     tags: 'Lean Lamb, Liver, Red Lentils, Broccoli, Cauliflower',
     badge: 'High Protein Gourmet',
-    accentColor: '#fff5f2',
-    borderColor: '#ffd8ce',
-    tagColor: '#db4d2c',
+    accentColor: '#f0fafb',
+    borderColor: '#cff0f3',
+    tagColor: '#0f8e9d',
     price: 229,
     weight: '100g Packet',
     dogType: 'Pickiest Eaters & Muscle Building',

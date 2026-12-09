@@ -128,16 +128,16 @@ export default function Header() {
               </svg>
             </button>
 
-            {/* Center: FurBowl Logo */}
+            {/* Center: Praso Logo */}
             <Link href="/" className="flex items-center justify-center py-1" aria-label={`${SITE_NAME} - Home`}>
               <Image
-                src="/images/LOGO2.png"
+                src="/images/praso_logo.png"
                 alt={SITE_NAME}
-                width={180}
-                height={70}
+                width={220}
+                height={100}
                 priority
                 unoptimized
-                className="h-12 sm:h-14 w-auto object-contain"
+                className="h-11 sm:h-13 w-auto object-contain"
               />
             </Link>
 
@@ -177,13 +177,13 @@ export default function Header() {
             {/* Logo */}
             <Link href="/" className="flex-shrink-0 flex items-center py-1" aria-label={`${SITE_NAME} - Home`}>
               <Image
-                src="/images/LOGO2.png"
+                src="/images/praso_logo.png"
                 alt={SITE_NAME}
                 width={240}
-                height={190}
+                height={110}
                 priority
                 unoptimized
-                className="h-16 sm:h-18 lg:h-20 xl:h-22 w-auto object-contain"
+                className="h-14 sm:h-16 lg:h-18 xl:h-20 w-auto object-contain"
               />
             </Link>
 

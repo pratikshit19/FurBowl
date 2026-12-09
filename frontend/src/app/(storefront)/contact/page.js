@@ -1,11 +1,11 @@
 import ContactClient from '@/components/contact/ContactClient';
 
 export const metadata = {
-  title: 'Contact Us | FurBowl Customer Support',
+  title: 'Contact Us | Praso Customer Support',
   description:
-    'Get in touch with FurBowl. Reach out for custom dog diets, batch ingredients, order tracking, and feeding consultations. Phone: +91 8076400762, Email: support.furbowl@gmail.com.',
+    'Get in touch with Praso. Reach out for custom dog diets, batch ingredients, order tracking, and feeding consultations. Phone: +91 8076400762, Email: support.praso@gmail.com.',
   openGraph: {
-    title: 'Contact FurBowl | Fresh Dog Food India',
+    title: 'Contact Praso | Fresh Dog Food India',
     description: 'Reach our certified pet care team for feeding advice, order tracking, and custom nutrition.',
   },
 };

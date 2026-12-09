@@ -1,9 +1,9 @@
 import CheckoutClient from '@/components/checkout/CheckoutClient';
 
 export const metadata = {
-  title: 'Checkout | FurBowl Secure Payment',
+  title: 'Checkout | Praso Secure Payment',
   description:
-    'Complete your FurBowl fresh dog food order with nationwide delivery and secure payment via UPI, Cards, or NetBanking.',
+    'Complete your Praso fresh dog food order with nationwide delivery and secure payment via UPI, Cards, or NetBanking.',
   robots: {
     index: false,
     follow: true,

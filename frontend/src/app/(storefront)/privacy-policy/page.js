@@ -1,10 +1,10 @@
 export const metadata = {
-  title: 'Privacy Policy | FurBowl',
+  title: 'Privacy Policy | Praso',
   description:
-    'Learn how FurBowl collects, uses, and protects your personal and pet information in compliance with Indian privacy laws.',
+    'Learn how Praso collects, uses, and protects your personal and pet information in compliance with Indian privacy laws.',
   openGraph: {
-    title: 'Privacy Policy | FurBowl',
-    description: 'Learn how FurBowl collects, uses, and protects your personal information.',
+    title: 'Privacy Policy | Praso',
+    description: 'Learn how Praso collects, uses, and protects your personal information.',
   },
 };
 
@@ -16,14 +16,14 @@ export default function PrivacyPolicyPage() {
           Privacy Policy
         </h1>
         <p className="text-plum-900/50 text-xs sm:text-sm mb-8">
-          Last updated: October 2026 • FurBowl Petcare Pvt. Ltd.
+          Last updated: October 2026 • Praso
         </p>
 
         <div className="space-y-8 text-plum-900/80 text-sm sm:text-base leading-relaxed">
           <section>
             <h2 className="text-xl font-bold text-plum-900 mb-3">1. Introduction</h2>
             <p>
-              FurBowl Petcare Pvt. Ltd. (&ldquo;FurBowl&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) is committed to protecting your privacy and personal data. This Privacy Policy outlines how we collect, process, store, and safeguard information when you visit our website (<strong>https://furbowl.co.in</strong>), use our pet nutrition quiz, order fresh meals, or communicate with our customer support team.
+              Praso (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) is committed to protecting your privacy and personal data. This Privacy Policy outlines how we collect, process, store, and safeguard information when you visit our website (<strong>https://praso.in</strong>), use our pet nutrition quiz, order fresh meals, or communicate with our customer support team.
             </p>
           </section>
 
@@ -32,7 +32,7 @@ export default function PrivacyPolicyPage() {
             <p className="mb-2">We collect information to provide and deliver fresh dog food to your doorstep:</p>
             <ul className="list-disc pl-5 space-y-1.5 text-plum-900/75">
               <li><strong>Contact &amp; Account Details:</strong> Name, phone number, email address, and shipping addresses.</li>
-              <li><strong>Pet Profile Information:</strong> Pet name, breed, age, weight, activity level, and dietary sensitivities provided during the FurBowl Finder quiz or order customization.</li>
+              <li><strong>Pet Profile Information:</strong> Pet name, breed, age, weight, activity level, and dietary sensitivities provided during the Praso Finder quiz or order customization.</li>
               <li><strong>Payment &amp; Transaction Details:</strong> Order history, billing records, and payment confirmations processed securely through RBI-licensed payment gateways (Razorpay). We never store full credit/debit card numbers or UPI PINs on our servers.</li>
               <li><strong>Device &amp; Usage Data:</strong> IP address, browser type, device information, and pages viewed, collected via cookies and analytics to enhance site performance.</li>
             </ul>
@@ -90,8 +90,8 @@ export default function PrivacyPolicyPage() {
               In accordance with the Information Technology Act, 2000 and rules made thereunder:
             </p>
             <div className="text-xs sm:text-sm text-plum-900/90 space-y-1 font-medium">
-              <p><strong>Entity:</strong> FurBowl Petcare Pvt. Ltd.</p>
-              <p><strong>Grievance Email:</strong> support.furbowl@gmail.com</p>
+              <p><strong>Entity:</strong> Praso</p>
+              <p><strong>Grievance Email:</strong> support.praso@gmail.com</p>
               <p><strong>Customer Helpline:</strong> +91 8076400762 (Monday – Saturday, 9:00 AM – 9:00 PM IST)</p>
             </div>
           </section>

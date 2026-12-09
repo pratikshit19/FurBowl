@@ -1,10 +1,10 @@
 export const metadata = {
-  title: 'Shipping & Returns Policy | FurBowl',
+  title: 'Shipping & Returns Policy | Praso',
   description:
-    'Learn about FurBowl nationwide express delivery, insulated packaging, free shipping thresholds, and our 100% freshness guarantee.',
+    'Learn about Praso nationwide express delivery, insulated packaging, free shipping thresholds, and our 100% freshness guarantee.',
   openGraph: {
-    title: 'Shipping & Returns Policy | FurBowl',
-    description: 'Learn about FurBowl nationwide delivery and 100% freshness guarantee.',
+    title: 'Shipping & Returns Policy | Praso',
+    description: 'Learn about Praso nationwide delivery and 100% freshness guarantee.',
   },
 };
 
@@ -16,14 +16,14 @@ export default function ShippingReturnsPage() {
           Shipping &amp; Returns Policy
         </h1>
         <p className="text-plum-900/50 text-xs sm:text-sm mb-8">
-          Fresh, chilled delivery direct from kitchen to bowl • FurBowl Petcare Pvt. Ltd.
+          Fresh, chilled delivery direct from kitchen to bowl • Praso
         </p>
 
         <div className="space-y-8 text-plum-900/80 text-sm sm:text-base leading-relaxed">
           <section>
             <h2 className="text-xl font-bold text-plum-900 mb-3">1. Nationwide Fresh Delivery</h2>
             <p className="mb-3">
-              FurBowl ships fresh, vacuum-sealed packets to pet parents across 18,000+ pin codes in India. Every batch is cooked fresh in our certified kitchen, rapidly cooled, and packed in eco-insulated thermal cartons with food-grade dry ice/ice gel packs to keep meals at optimum chill temperatures throughout transit.
+              Praso ships fresh, vacuum-sealed packets to pet parents across 18,000+ pin codes in India. Every batch is cooked fresh in our certified kitchen, rapidly cooled, and packed in eco-insulated thermal cartons with food-grade dry ice/ice gel packs to keep meals at optimum chill temperatures throughout transit.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 my-4">
               <div className="p-4 rounded-xl bg-teal-50/60 border border-teal-200/60">
@@ -74,7 +74,7 @@ export default function ShippingReturnsPage() {
             <h2 className="text-lg font-bold text-plum-900 mb-2">5. Need Help with an Order?</h2>
             <div className="text-xs sm:text-sm text-plum-900/90 space-y-1 font-medium">
               <p><strong>Customer Care:</strong> +91 8076400762 (WhatsApp &amp; Voice)</p>
-              <p><strong>Email Support:</strong> support.furbowl@gmail.com</p>
+              <p><strong>Email Support:</strong> support.praso@gmail.com</p>
               <p><strong>Support Hours:</strong> Monday – Saturday, 9:00 AM – 9:00 PM IST</p>
             </div>
           </section>

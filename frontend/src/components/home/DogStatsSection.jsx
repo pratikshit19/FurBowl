@@ -100,7 +100,7 @@ export default function DogStatsSection() {
             Visible Health Stats for Dogs
           </h2>
           <p className="text-plum-900/70 text-xs sm:text-base leading-relaxed mt-2 sm:mt-2.5 font-normal">
-            Every FurBowl recipe is calibrated to deliver visible, measurable health improvements you can see in your dog&apos;s daily vitality.
+            Every Praso recipe is calibrated to deliver visible, measurable health improvements you can see in your dog&apos;s daily vitality.
           </p>
         </div>
 

@@ -56,9 +56,8 @@ export default function MobileNav({ isOpen, onClose }) {
     <>
       {/* Backdrop */}
       <div
-        className={`fixed inset-0 z-50 bg-black/60 backdrop-blur-xs transition-opacity duration-300 ${
-          isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
-        }`}
+        className={`fixed inset-0 z-50 bg-black/60 backdrop-blur-xs transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
+          }`}
         onClick={onClose}
         aria-hidden="true"
       />
@@ -69,9 +68,8 @@ export default function MobileNav({ isOpen, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-label="Navigation menu"
-        className={`fixed bottom-0 left-0 right-0 z-50 max-h-[92vh] bg-white rounded-t-[32px] shadow-2xl transition-transform duration-300 ease-out flex flex-col overflow-hidden ${
-          isOpen ? 'translate-y-0' : 'translate-y-full pointer-events-none'
-        }`}
+        className={`fixed bottom-0 left-0 right-0 z-50 max-h-[92vh] bg-white rounded-t-[32px] shadow-2xl transition-transform duration-300 ease-out flex flex-col overflow-hidden ${isOpen ? 'translate-y-0' : 'translate-y-full pointer-events-none'
+          }`}
       >
         {/* Grab/Drag Handle Indicator */}
         <div className="pt-3 pb-2 cursor-pointer flex justify-center" onClick={onClose}>
@@ -81,12 +79,12 @@ export default function MobileNav({ isOpen, onClose }) {
         {/* Drawer Header */}
         <div className="flex items-center justify-between px-6 pb-3 pt-1 border-b border-plum-900/10 shrink-0">
           <Image
-            src="/images/LOGO2.png"
-            alt="FurBowl"
-            width={140}
-            height={55}
+            src="/images/praso_logo.png"
+            alt="Praso"
+            width={180}
+            height={82}
             unoptimized
-            className="h-11 sm:h-12 w-auto object-contain"
+            className="h-10 sm:h-11 w-auto object-contain"
           />
           <button
             onClick={onClose}
@@ -130,11 +128,10 @@ export default function MobileNav({ isOpen, onClose }) {
                     key={product.slug}
                     href={`/shop/${product.slug}`}
                     onClick={onClose}
-                    className={`block py-2 px-3 rounded text-sm font-semibold transition-colors ${
-                      pathname === `/shop/${product.slug}`
-                        ? 'text-teal-600 bg-teal-50'
-                        : 'text-plum-900/80 hover:text-teal-600 hover:bg-cream-100/60'
-                    }`}
+                    className={`block py-2 px-3 rounded text-sm font-semibold transition-colors ${pathname === `/shop/${product.slug}`
+                      ? 'text-teal-600 bg-teal-50'
+                      : 'text-plum-900/80 hover:text-teal-600 hover:bg-cream-100/60'
+                      }`}
                   >
                     {product.name}
                   </Link>
@@ -160,7 +157,7 @@ export default function MobileNav({ isOpen, onClose }) {
             </Link>
           </div>
 
-          {/* 3. FURBOWL FINDER */}
+          {/* 3. PRASO FINDER */}
           <div className="py-1">
             <Link
               href="/find-food"
@@ -168,7 +165,7 @@ export default function MobileNav({ isOpen, onClose }) {
               className="flex items-center justify-between py-4 text-lg font-bold tracking-tight text-plum-900 hover:text-teal-600 transition-colors uppercase"
             >
               <span className="flex items-center gap-2">
-                <span>FurBowl Finder</span>
+                <span>Praso Finder</span>
               </span>
               <ChevronRight className="w-5 h-5 text-plum-900/30" />
             </Link>
@@ -272,11 +269,11 @@ export default function MobileNav({ isOpen, onClose }) {
           {/* Social Icons matching the reference image layout */}
           <div className="flex items-center gap-3 sm:gap-4 text-plum-900/80">
             <a
-              href="https://facebook.com/furbowl.in"
+              href="https://facebook.com/praso.in"
               target="_blank"
               rel="noopener noreferrer"
               className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-plum-900 hover:text-peach-600 hover:scale-110 shadow-xs transition-all"
-              aria-label="Facebook: @furbowl.in"
+              aria-label="Facebook: @praso.in"
             >
               <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
                 <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
@@ -294,11 +291,11 @@ export default function MobileNav({ isOpen, onClose }) {
               </svg>
             </a>
             <a
-              href="https://instagram.com/furbowl.in"
+              href="https://instagram.com/praso.in"
               target="_blank"
               rel="noopener noreferrer"
               className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-plum-900 hover:text-peach-600 hover:scale-110 shadow-xs transition-all"
-              aria-label="Instagram: @furbowl.in"
+              aria-label="Instagram: @praso.in"
             >
               <svg className="w-4 h-4 fill-none stroke-current stroke-2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
                 <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />

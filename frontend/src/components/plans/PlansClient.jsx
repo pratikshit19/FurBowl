@@ -159,7 +159,7 @@ export default function PlansPage() {
     addItem(
       {
         id: `plan-${plan.id}`,
-        name: `FurBowl Monthly: ${plan.name}`,
+        name: `Praso Monthly: ${plan.name}`,
         slug: 'shop',
         isVeg: plan.id === 'topper-plan',
         images: [{ url: plan.image, altText: plan.name }],
@@ -180,14 +180,14 @@ export default function PlansPage() {
   return (
     <div className="bg-white min-h-screen">
       {/* 1. Header Banner */}
-      <section className="bg-[#ffe3db] border-b border-plum-900/5 py-14 sm:py-20">
+      <section className="bg-teal-50 border-b border-plum-900/5 py-14 sm:py-20">
         <div className="container-main text-center max-w-3xl">
           <div className="inline-flex items-center px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-700 text-xs font-extrabold uppercase tracking-widest mb-3">
             <span>Monthly Fresh Feeding</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-bold text-plum-900 tracking-tight mb-4">
-            FurBowl Monthly Plans
+            Praso Monthly Plans
           </h1>
 
           <p className="text-plum-900/70 text-sm sm:text-base leading-relaxed font-normal">
@@ -252,7 +252,7 @@ export default function PlansPage() {
                     </div>
 
                     {/* Price Block */}
-                    <div className="p-3.5 rounded-lg bg-[#ffe3db] border border-plum-900/5 mb-4">
+                    <div className="p-3.5 rounded-lg bg-teal-50 border border-plum-900/5 mb-4">
                       <div className="flex items-baseline gap-2">
                         <span className="text-3xl font-normal text-plum-900">
                           ₹{plan.price}
@@ -316,14 +316,14 @@ export default function PlansPage() {
       </section>
 
       {/* 3. Subscription Perks Grid */}
-      <section className="py-16 sm:py-20 bg-[#ffe3db] border-t border-b border-plum-900/5">
+      <section className="py-16 sm:py-20 bg-teal-50 border-t border-b border-plum-900/5">
         <div className="container-main max-w-5xl">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-xs font-bold uppercase tracking-widest text-teal-600 block mb-1">
               Hassle-Free Feeding
             </span>
             <h2 className="text-2xl sm:text-4xl font-bold text-plum-900 tracking-tight">
-              Why Subscribe with FurBowl?
+              Why Subscribe with Praso?
             </h2>
             <p className="text-xs sm:text-sm text-plum-900/70 mt-2">
               Designed to take all the friction and stress out of feeding fresh, real dog food.
@@ -400,7 +400,7 @@ export default function PlansPage() {
       </section>
 
       {/* 5. Frequently Asked Questions */}
-      <section className="py-16 sm:py-20 bg-[#ffe3db] border-t border-plum-900/5">
+      <section className="py-16 sm:py-20 bg-teal-50 border-t border-plum-900/5">
         <div className="container-main max-w-3xl">
           <div className="text-center mb-10">
             <span className="text-xs font-bold uppercase tracking-widest text-teal-600 block mb-1">

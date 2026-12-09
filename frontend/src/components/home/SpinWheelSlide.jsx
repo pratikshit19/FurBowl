@@ -98,7 +98,7 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
         {/* Desktop 3:1 Studio Backdrop */}
         <Image
           src="/images/furbowl_studio_backdrop_3to1.png"
-          alt="FurBowl Studio Backdrop"
+          alt="Praso Studio Backdrop"
           fill
           priority
           sizes="100vw"
@@ -107,7 +107,7 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
         {/* Mobile 16:9 Studio Backdrop */}
         <Image
           src="/images/furbowl_studio_backdrop_mobile.png"
-          alt="FurBowl Studio Backdrop"
+          alt="Praso Studio Backdrop"
           fill
           priority
           sizes="100vw"
@@ -172,8 +172,8 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
                   <stop offset="100%" stopColor="#0f8e9d" />
                 </linearGradient>
                 <linearGradient id="svgSliceCoral" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#ff7a63" />
-                  <stop offset="100%" stopColor="#ff6547" />
+                  <stop offset="0%" stopColor="#10727e" />
+                  <stop offset="100%" stopColor="#0a515a" />
                 </linearGradient>
                 <linearGradient id="svgSliceYellow" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stopColor="#fff2b9" />
@@ -305,7 +305,7 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
       <div className="absolute right-[-6%] sm:right-[0%] md:right-[2%] bottom-0 h-[86%] sm:h-[92%] md:h-[98%] aspect-[1774/887] pointer-events-none z-20">
         <Image
           src="/images/border_collie_spin.png"
-          alt="Happy smiling dog with FurBowl fresh dog food bowl, chicken, carrots, and sweet potato"
+          alt="Happy smiling dog with Praso fresh dog food bowl, chicken, carrots, and sweet potato"
           fill
           priority
           sizes="(max-width: 768px) 95vw, 68vw"
@@ -331,11 +331,11 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
           {/* Subheading: Up to 25% OFF */}
           <div className="flex items-center gap-1.5 sm:gap-2 mt-0.5 sm:mt-1.5 md:mt-2">
             <span className="text-sm sm:text-xl md:text-[2.05rem] lg:text-[2.6rem] font-black text-[#31102f] uppercase tracking-tight leading-none">
-              Up to <span className="text-[#f26a4f]">25% OFF</span>
+              Up to <span className="text-[#15aec0]">25% OFF</span>
             </span>
             <div className="flex flex-col gap-0.5 sm:gap-1 items-start ml-0.5">
-              <span className="w-2.5 sm:w-4 h-0.5 sm:h-1 bg-[#f26a4f] rounded-full rotate-[20deg]" />
-              <span className="w-1.5 sm:w-3 h-0.5 sm:h-1 bg-[#f26a4f] rounded-full -rotate-[20deg]" />
+              <span className="w-2.5 sm:w-4 h-0.5 sm:h-1 bg-[#15aec0] rounded-full rotate-[20deg]" />
+              <span className="w-1.5 sm:w-3 h-0.5 sm:h-1 bg-[#15aec0] rounded-full -rotate-[20deg]" />
             </div>
           </div>
 
@@ -422,8 +422,8 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
 
             {/* 4. Happier, Healthier Dogs */}
             <div className="flex flex-col items-center text-center gap-1">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#ffe1d9] flex items-center justify-center shadow-xs">
-                <svg viewBox="0 0 24 24" className="w-4 h-4 sm:w-5 sm:h-5 text-[#ff6e54]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#dcf5f7] flex items-center justify-center shadow-xs">
+                <svg viewBox="0 0 24 24" className="w-4 h-4 sm:w-5 sm:h-5 text-[#15aec0]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M20.8 8.9c0 5.5-8.8 10.1-8.8 10.1S3.2 14.4 3.2 8.9A4.7 4.7 0 0 1 12 6.7a4.7 4.7 0 0 1 8.8 2.2Z" />
                 </svg>
               </div>

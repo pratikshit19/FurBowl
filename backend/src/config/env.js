@@ -35,7 +35,7 @@ const env = {
 
   // Email
   resendApiKey: process.env.RESEND_API_KEY,
-  emailFrom: process.env.EMAIL_FROM || 'noreply@furbowl.in',
+  emailFrom: process.env.EMAIL_FROM || 'noreply@praso.in',
 
   isDev: process.env.NODE_ENV === 'development',
   isProd: process.env.NODE_ENV === 'production',

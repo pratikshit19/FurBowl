@@ -10,9 +10,9 @@ const WHY_FURBOWL_CARDS = [
     id: 'fresh-ingredients',
     heading: 'Fresh, Real Ingredients',
     subheading: 'Real meat, fresh vegetables & wholesome superfoods — nothing artificial.',
-    bgColor: '#fdf1ea',
-    accentColor: '#ea6f58',
-    iconBg: '#ea6f58',
+    bgColor: '#f0fafb',
+    accentColor: '#15aec0',
+    iconBg: '#15aec0',
     badge: '100% Whole Foods',
     image: '/images/why-furbowl/fresh-ingredients.jpg',
     objectPosition: 'object-[center_62%]',
@@ -34,9 +34,9 @@ const WHY_FURBOWL_CARDS = [
     id: 'human-grade',
     heading: '100% Human-Grade',
     subheading: 'Clean culinary kitchen standards. Food so safe and wholesome you could eat it.',
-    bgColor: '#fdf6e7',
-    accentColor: '#e3a438',
-    iconBg: '#e3a438',
+    bgColor: '#f0fafb',
+    accentColor: '#0f8e9d',
+    iconBg: '#0f8e9d',
     badge: 'Table-Grade Quality',
     image: '/images/why-furbowl/human-grade.jpg',
     objectPosition: 'object-[center_50%]',
@@ -74,11 +74,11 @@ export default function WhyFurBowlSection() {
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14 lg:mb-20 px-2">
           <p className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#804a3e] mb-2 sm:mb-2.5">
-            WHY FURBOWL?
+            WHY PRASO?
           </p>
           <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
             <span className="text-[#0c889a] block sm:inline">Fresh Food,</span>{' '}
-            <span className="text-[#e66a52] block sm:inline">Made the FurBowl way</span>
+            <span className="text-[#15aec0] block sm:inline">Made the Praso way</span>
           </h2>
           <p className="mt-2.5 sm:mt-3 text-xs sm:text-sm text-plum-900/65 font-normal max-w-lg mx-auto leading-relaxed">
             Every bowl is crafted with real meat, human-grade produce, and scientifically balanced nutrients — pure wellness in every bite.
@@ -174,9 +174,8 @@ export default function WhyFurBowlSection() {
                 }
               }}
               aria-label={`Go to slide ${i + 1}`}
-              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                activeIndex === i ? 'w-5 bg-[#0c889a]' : 'w-1.5 bg-[#0c889a]/25'
-              }`}
+              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${activeIndex === i ? 'w-5 bg-[#0c889a]' : 'w-1.5 bg-[#0c889a]/25'
+                }`}
             />
           ))}
         </div>

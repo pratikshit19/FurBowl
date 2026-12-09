@@ -36,12 +36,12 @@ function AddressForm({ onSubmit, initial }) {
   });
 
   const INDIAN_STATES = [
-    'Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa',
-    'Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala',
-    'Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland',
-    'Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura',
-    'Uttar Pradesh','Uttarakhand','West Bengal','Delhi','Jammu and Kashmir','Ladakh',
-    'Chandigarh','Dadra and Nagar Haveli and Daman and Diu','Lakshadweep','Puducherry',
+    'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa',
+    'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jharkhand', 'Karnataka', 'Kerala',
+    'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland',
+    'Odisha', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura',
+    'Uttar Pradesh', 'Uttarakhand', 'West Bengal', 'Delhi', 'Jammu and Kashmir', 'Ladakh',
+    'Chandigarh', 'Dadra and Nagar Haveli and Daman and Diu', 'Lakshadweep', 'Puducherry',
   ];
 
   const set = (key, value) => setForm((f) => ({ ...f, [key]: value }));
@@ -71,7 +71,7 @@ function AddressForm({ onSubmit, initial }) {
         </div>
         <div>
           <label className="block text-xs font-bold text-plum-900/70 uppercase tracking-wider mb-1.5">Phone *</label>
-          <input required value={form.phone} onChange={(e) => set('phone', e.target.value.replace(/\D/g,'').slice(0,10))}
+          <input required value={form.phone} onChange={(e) => set('phone', e.target.value.replace(/\D/g, '').slice(0, 10))}
             inputMode="numeric" maxLength={10}
             className="w-full border border-plum-900/15 rounded-xl px-3.5 py-2.5 text-sm text-plum-900 focus:outline-none focus:border-teal-700 focus:ring-2 focus:ring-teal-700/20 transition-all bg-white" placeholder="8076400762" />
         </div>
@@ -102,7 +102,7 @@ function AddressForm({ onSubmit, initial }) {
         </div>
         <div>
           <label className="block text-xs font-bold text-plum-900/70 uppercase tracking-wider mb-1.5">Pincode *</label>
-          <input required value={form.pincode} onChange={(e) => set('pincode', e.target.value.replace(/\D/g,'').slice(0,6))}
+          <input required value={form.pincode} onChange={(e) => set('pincode', e.target.value.replace(/\D/g, '').slice(0, 6))}
             inputMode="numeric" maxLength={6}
             className="w-full border border-plum-900/15 rounded-xl px-3.5 py-2.5 text-sm text-plum-900 focus:outline-none focus:border-teal-700 focus:ring-2 focus:ring-teal-700/20 transition-all bg-white" placeholder="400001" />
         </div>
@@ -175,9 +175,9 @@ function PaymentSection({ address, onPlaceOrder }) {
           key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
           amount: data.amount,
           currency: 'INR',
-          name: 'FurBowl',
+          name: 'Praso',
           description: `Order #${data.orderNumber} - Fresh Dog Food`,
-          image: '/images/LOGO1.png',
+          image: '/images/praso_logo.png',
           order_id: data.razorpayOrderId,
           prefill: {
             name: address.fullName,
@@ -294,15 +294,13 @@ function PaymentSection({ address, onPlaceOrder }) {
               key={method.value}
               type="button"
               onClick={() => setPaymentMethod(method.value)}
-              className={`w-full flex items-center gap-3.5 p-4 rounded border text-left transition-all cursor-pointer ${
-                paymentMethod === method.value
-                  ? 'border-[#15aec0] bg-[#15aec0]/10 ring-2 ring-[#15aec0]/20 shadow-xs'
-                  : 'border-plum-900/10 hover:border-plum-900/25 bg-white'
-              }`}
+              className={`w-full flex items-center gap-3.5 p-4 rounded border text-left transition-all cursor-pointer ${paymentMethod === method.value
+                ? 'border-[#15aec0] bg-[#15aec0]/10 ring-2 ring-[#15aec0]/20 shadow-xs'
+                : 'border-plum-900/10 hover:border-plum-900/25 bg-white'
+                }`}
             >
-              <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-colors ${
-                paymentMethod === method.value ? 'border-[#15aec0]' : 'border-plum-900/30'
-              }`}>
+              <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-colors ${paymentMethod === method.value ? 'border-[#15aec0]' : 'border-plum-900/30'
+                }`}>
                 {paymentMethod === method.value && <div className="w-2.5 h-2.5 rounded-full bg-[#15aec0]" />}
               </div>
               <div>
@@ -349,8 +347,8 @@ function PaymentSection({ address, onPlaceOrder }) {
           {placing
             ? 'Processing Order…'
             : paymentMethod === 'COD'
-            ? `Place Order (COD) · ${formatPrice(total)}`
-            : `Pay Securely · ${formatPrice(total)}`}
+              ? `Place Order (COD) · ${formatPrice(total)}`
+              : `Pay Securely · ${formatPrice(total)}`}
         </span>
       </button>
 
@@ -411,13 +409,12 @@ export default function CheckoutPage() {
           {STEPS.map((s, i) => (
             <div key={s.key} className="flex items-center gap-3">
               <div className={`flex items-center gap-2 ${step === s.key ? 'text-teal-800 font-bold' : 'text-plum-900/40'}`}>
-                <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-colors ${
-                  step === s.key
-                    ? 'bg-teal-700 text-white shadow-sm shadow-teal-700/30'
-                    : step === 'payment' && s.key === 'address'
+                <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-colors ${step === s.key
+                  ? 'bg-teal-700 text-white shadow-sm shadow-teal-700/30'
+                  : step === 'payment' && s.key === 'address'
                     ? 'bg-emerald-600 text-white'
                     : 'bg-plum-900/10 text-plum-900/50'
-                }`}>
+                  }`}>
                   {step === 'payment' && s.key === 'address' ? <Check className="w-3.5 h-3.5 stroke-[3]" /> : s.num}
                 </div>
                 <span className="text-sm font-semibold hidden sm:inline">{s.label}</span>

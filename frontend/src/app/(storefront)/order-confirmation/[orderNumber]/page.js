@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { CheckCircle2, ArrowRight, ShoppingBag, Truck, ShieldCheck, Heart } from 'lucide-react';
 
 export const metadata = {
-  title: 'Order Confirmed — Thank You! | FurBowl',
+  title: 'Order Confirmed — Thank You! | Praso',
   description: 'Thank you for your order. We are preparing the freshest bowl for your pet.',
   robots: {
     index: false,
@@ -26,7 +26,7 @@ export default async function OrderConfirmationPage({ params }) {
         </span>
 
         <h1 className="text-3xl sm:text-4xl font-black text-plum-900 mb-3 tracking-tight">
-          Thank you for trusting FurBowl!
+          Thank you for trusting Praso!
         </h1>
         <p className="text-plum-900/70 text-sm sm:text-base mb-2">
           Your order has been sent to our kitchen. We are preparing the freshest bowl for your furry companion.

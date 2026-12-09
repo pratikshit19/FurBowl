@@ -107,7 +107,7 @@ function generateMockTracking(orderNum) {
       },
     ],
     shippingAddressSnapshot: {
-      fullName: 'FurBowl Pet Parent',
+      fullName: 'Praso Pet Parent',
       phone: '+91 98765 43210',
       addressLine1: 'Flat 402, Sunshine Heights',
       city: 'Gurugram',

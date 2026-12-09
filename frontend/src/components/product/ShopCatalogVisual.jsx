@@ -576,7 +576,7 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
                     <div className="relative w-full h-full p-2 sm:p-2.5 flex items-center justify-center">
                       <Image
                         src={pack.image || '/images/products/bundles/furbowl-bundle-all-three.jpg'}
-                        alt={`${pack.count} Pack FurBowl Meals`}
+                        alt={`${pack.count} Pack Praso Meals`}
                         fill
                         sizes="240px"
                         className="object-contain transition-transform duration-300 group-hover:scale-105"

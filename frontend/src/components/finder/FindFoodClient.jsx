@@ -147,13 +147,13 @@ export default function FindFoodPage() {
           <h1 className="text-2xl sm:text-3xl lg:text-[2.25rem] font-bold text-plum-900 tracking-tight mb-2 leading-tight">
             {step === 3
               ? `Personalized Taste Profile for ${dogDisplayName}`
-              : `Find the right FurBowl for ${activeDogName ? activeDogName : 'your dog'}`}
+              : `Find the right Praso meal for ${activeDogName ? activeDogName : 'your dog'}`}
           </h1>
 
           <p className="text-sm sm:text-base text-plum-900/70 font-normal leading-relaxed max-w-xl mx-auto">
             {step === 3
               ? 'Calculated fresh based on real human-grade ingredients your pup loves.'
-              : "Answer a few quick questions and we'll help you discover the FURBOWL recipes that match their preferences."}
+              : "Answer a few quick questions and we'll help you discover the Praso recipes that match their preferences."}
           </p>
         </div>
 

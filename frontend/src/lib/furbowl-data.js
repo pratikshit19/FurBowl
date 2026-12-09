@@ -1,5 +1,5 @@
 /**
- * FurBowl Official Product & Recipe Catalog
+ * Praso Official Product & Recipe Catalog
  * Standardized data for all core meals, curated trial packs, and multi-pack options.
  * Based on official lab formulations & Recipe master NP.pdf.
  */
@@ -87,8 +87,8 @@ export const CORE_MEALS = [
     proteinType: 'Chicken (Single Source)',
     tags: ['High Protein', 'Organ Meat', 'Digestive Care'],
     badge: 'Best Seller',
-    accentColor: '#fff5f2',
-    themeColor: '#ff7a59',
+    accentColor: '#f0fafb',
+    themeColor: '#15aec0',
     image: '/images/products/chicken-harvest-front.jpg',
     pouchOnly: '/images/products/only-chicken-harvest-front.jpg',
     dogType: 'Active & Everyday Pups',
@@ -301,8 +301,8 @@ export const CORE_MEALS = [
     proteinType: 'Pasture Lamb & Lentils',
     tags: ['Hypoallergenic', 'Iron Rich', 'Gourmet'],
     badge: 'High Protein',
-    accentColor: '#fff5f2',
-    themeColor: '#db4d2c',
+    accentColor: '#f0fafb',
+    themeColor: '#0f8e9d',
     image: '/images/products/lamb-lentil-harvest-front.jpg',
     pouchOnly: '/images/products/only-lamb-lentil-harvest-front.jpg',
     dogType: 'Pickiest Eaters & Muscle Building',
