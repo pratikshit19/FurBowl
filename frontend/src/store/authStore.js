@@ -27,6 +27,11 @@ const useAuthStore = create(
           try {
             localStorage.removeItem('furbowl-auth');
           } catch (e) {}
+          const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
+          fetch(`${apiBase}/auth/logout`, {
+            method: 'POST',
+            credentials: 'include',
+          }).catch(() => {});
         }
         set({ user: null, token: null, isAuthenticated: false });
       },

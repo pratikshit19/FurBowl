@@ -127,7 +127,7 @@ export default function ProductReviews({
                   key={star}
                   className={`w-4 h-4 ${
                     reviewCount > 0 && star <= Math.round(Number(averageRating))
-                      ? 'text-amber-500 fill-amber-500'
+                      ? 'text-[#0180a1] fill-[#0180a1]'
                       : 'text-plum-900/20 fill-transparent'
                   }`}
                 />
@@ -170,7 +170,7 @@ export default function ProductReviews({
 
       {/* ─── Review Submission Form ──────────────────────────────────── */}
       {showForm && (
-        <div className="mb-8 p-5 sm:p-6 rounded-2xl bg-[#faf7f2] border border-plum-900/10 shadow-xs">
+        <div className="mb-8 p-5 sm:p-6 rounded-2xl bg-[#f3fafc] border border-plum-900/10 shadow-xs">
           <div className="mb-4">
             <h3 className="text-sm sm:text-base font-bold text-plum-900">
               Share Your Pup&apos;s Experience
@@ -209,8 +209,8 @@ export default function ProductReviews({
                         <Star
                           className={`w-6 h-6 transition-colors ${
                             isFilled
-                              ? 'text-amber-500 fill-amber-500'
-                              : 'text-plum-900/20 fill-transparent hover:text-amber-300'
+                              ? 'text-[#0180a1] fill-[#0180a1]'
+                              : 'text-plum-900/20 fill-transparent hover:text-[#15aec0]'
                           }`}
                         />
                       </button>
@@ -296,7 +296,7 @@ export default function ProductReviews({
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-6 py-2.5 rounded-xl bg-[#15aec0] hover:bg-[#0f8e9d] active:scale-95 text-white font-bold text-xs uppercase tracking-wider shadow-sm shadow-[#15aec0]/25 transition-all cursor-pointer disabled:opacity-50"
+                className="px-6 py-2.5 rounded-xl bg-[#0180a1] hover:bg-[#003a6c] active:scale-95 text-white font-bold text-xs uppercase tracking-wider shadow-sm shadow-[#15aec0]/25 transition-all cursor-pointer disabled:opacity-50"
               >
                 {submitting ? 'Posting...' : 'Submit Review'}
               </button>
@@ -314,7 +314,7 @@ export default function ProductReviews({
 
       {/* ─── Empty State (When 0 reviews) ────────────────────────────── */}
       {reviewCount === 0 && !showForm && (
-        <div className="text-center py-10 px-4 rounded-2xl bg-[#faf7f2]/60 border border-plum-900/10">
+        <div className="text-center py-10 px-4 rounded-2xl bg-[#f3fafc]/60 border border-plum-900/10">
           <div className="w-12 h-12 rounded-full bg-teal-50 border border-teal-200/60 flex items-center justify-center mx-auto mb-3 text-teal-700">
             <MessageSquarePlus className="w-6 h-6" />
           </div>
@@ -327,7 +327,7 @@ export default function ProductReviews({
           <button
             type="button"
             onClick={() => setShowForm(true)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#15aec0] hover:bg-[#0f8e9d] text-white font-bold text-xs uppercase tracking-wider shadow-sm shadow-[#15aec0]/25 active:scale-95 transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0180a1] hover:bg-[#003a6c] text-white font-bold text-xs uppercase tracking-wider shadow-sm shadow-[#15aec0]/25 active:scale-95 transition-all cursor-pointer"
           >
             <span>Write the First Review</span>
           </button>
@@ -340,7 +340,7 @@ export default function ProductReviews({
           {reviews.map((rev) => (
             <div
               key={rev.id}
-              className="bg-[#fcfbf9] border border-plum-900/10 rounded-xl p-4 transition-shadow hover:shadow-2xs space-y-2"
+              className="bg-[#ffffff] border border-plum-900/10 rounded-xl p-4 transition-shadow hover:shadow-2xs space-y-2"
             >
               {/* Top row: Stars + Verified Badge + Date */}
               <div className="flex items-center justify-between flex-wrap gap-2">
@@ -351,7 +351,7 @@ export default function ProductReviews({
                         key={s}
                         className={`w-3.5 h-3.5 ${
                           s <= (Number(rev.rating) || 5)
-                            ? 'text-amber-500 fill-amber-500'
+                            ? 'text-[#0180a1] fill-[#0180a1]'
                             : 'text-plum-900/20'
                         }`}
                       />

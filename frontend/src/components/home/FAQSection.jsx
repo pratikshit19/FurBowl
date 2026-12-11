@@ -99,7 +99,7 @@ export default function FAQSection({ faqs }) {
             </p>
             <Link
               href="/faq"
-              className="inline-flex items-center gap-2 text-sm font-medium text-[#15aec0] hover:text-[#0f8e9d] transition-colors"
+              className="inline-flex items-center gap-2 text-sm font-medium text-[#15aec0] hover:text-[#0180a1] transition-colors"
             >
               View all FAQs
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

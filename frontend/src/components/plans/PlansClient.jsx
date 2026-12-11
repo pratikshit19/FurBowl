@@ -367,7 +367,7 @@ export default function PlansPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <ScrollReveal delay={0}>
-              <div className="p-5 rounded-lg bg-[#fdfbf7] border border-plum-900/5">
+              <div className="p-5 rounded-lg bg-[#ffffff] border border-plum-900/5">
                 <div className="w-10 h-10 rounded-full bg-teal-500 text-white font-bold text-sm flex items-center justify-center mx-auto mb-3">
                   1
                 </div>
@@ -377,7 +377,7 @@ export default function PlansPage() {
             </ScrollReveal>
 
             <ScrollReveal delay={90}>
-              <div className="p-5 rounded-lg bg-[#fdfbf7] border border-plum-900/5">
+              <div className="p-5 rounded-lg bg-[#ffffff] border border-plum-900/5">
                 <div className="w-10 h-10 rounded-full bg-peach-500 text-white font-bold text-sm flex items-center justify-center mx-auto mb-3">
                   2
                 </div>
@@ -387,7 +387,7 @@ export default function PlansPage() {
             </ScrollReveal>
 
             <ScrollReveal delay={180}>
-              <div className="p-5 rounded-lg bg-[#fdfbf7] border border-plum-900/5">
+              <div className="p-5 rounded-lg bg-[#ffffff] border border-plum-900/5">
                 <div className="w-10 h-10 rounded-full bg-teal-500 text-white font-bold text-sm flex items-center justify-center mx-auto mb-3">
                   3
                 </div>

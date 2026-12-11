@@ -3,7 +3,7 @@
 import { useState, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ChevronLeft, ChevronRight, Check, ArrowRight, Sparkles } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Check, ArrowRight } from 'lucide-react';
 import useCartStore from '@/store/cartStore';
 
 /* ─── Feeding Routine Plans (Pack of 7, 14, 21, 28) ───────────────────────── */
@@ -116,10 +116,9 @@ export default function MenuSection() {
         {/* ─── Header ─── */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 sm:mb-10 gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-teal-700 bg-teal-50 px-3 py-1 rounded-full border border-teal-200/60 mb-2">
-              <Sparkles className="w-3.5 h-3.5 text-teal-600" />
-              <span>Multi-Packs • Maximum Savings</span>
-            </div>
+            <p className="text-xs font-bold uppercase tracking-widest text-teal-700 mb-2">
+              Multi-Packs • Maximum Savings
+            </p>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-plum-900 tracking-tight">
               Fresh Dog Food Packs
             </h2>
@@ -174,10 +173,10 @@ export default function MenuSection() {
                   className="flex-1 flex flex-col justify-between focus:outline-none group/link"
                 >
                   {/* Upper Image Area */}
-                  <div className="relative w-full h-[220px] sm:h-[240px] lg:h-[250px] bg-gradient-to-b from-[#faf6ed] to-[#f4ede0]/40 flex items-center justify-center overflow-hidden border-b border-plum-900/5">
+                  <div className="relative w-full h-[220px] sm:h-[240px] lg:h-[250px] bg-gradient-to-b from-[#f3fafc] to-white flex items-center justify-center overflow-hidden border-b border-plum-900/5">
                     {/* Top-Left Discount Badge */}
                     <div className="absolute top-2.5 left-2.5 z-20">
-                      <span className="text-[10.5px] sm:text-[11px] font-bold tracking-wider text-white bg-peach-500 px-2.5 py-0.5 rounded-sm shadow-xs uppercase">
+                      <span className="text-[10.5px] sm:text-[11px] font-bold tracking-wider text-white bg-[#0180a1] px-2.5 py-0.5 rounded-sm shadow-xs uppercase">
                         {item.discount}
                       </span>
                     </div>
@@ -185,11 +184,11 @@ export default function MenuSection() {
                     {/* Top-Right SUPER SAVER Ribbon */}
                     {item.isSuperSaver && (
                       <div className="absolute top-0 right-3 z-20">
-                        <div className="relative bg-amber-500 text-white text-[8px] sm:text-[8.5px] font-bold uppercase tracking-wider px-2 pt-1 pb-1.5 shadow-xs text-center flex flex-col items-center leading-none">
+                        <div className="relative bg-[#003a6c] text-white text-[8px] sm:text-[8.5px] font-bold uppercase tracking-wider px-2 pt-1 pb-1.5 shadow-xs text-center flex flex-col items-center leading-none">
                           <span>SUPER</span>
                           <span className="mt-0.5">•SAVER•</span>
                           <div
-                            className="absolute -bottom-1 left-0 right-0 h-1 bg-amber-500"
+                            className="absolute -bottom-1 left-0 right-0 h-1 bg-[#003a6c]"
                             style={{ clipPath: 'polygon(0 0, 100% 0, 50% 100%)' }}
                           />
                         </div>
@@ -216,7 +215,7 @@ export default function MenuSection() {
                   </div>
 
                   {/* Lower Details Area */}
-                  <div className="p-4 sm:p-4.5 lg:p-5 flex flex-col justify-between flex-1 bg-white">
+                  <div className="px-4 pt-4 pb-3 sm:px-4.5 sm:pt-4.5 sm:pb-3.5 lg:px-5 lg:pt-5 lg:pb-4 flex flex-col justify-between flex-1 bg-white">
                     <div>
                       <h3 className="font-extrabold text-base sm:text-lg text-plum-900 group-hover/link:text-teal-700 transition-colors leading-snug">
                         {item.title}
@@ -242,27 +241,25 @@ export default function MenuSection() {
                   </div>
                 </Link>
 
-                {/* Add to Cart Button */}
-                <div className="px-4 pb-4 sm:px-4.5 sm:pb-4.5 lg:px-5 lg:pb-5 pt-0 bg-white">
-                  <button
-                    type="button"
-                    onClick={(e) => handleQuickAdd(e, item)}
-                    className={`w-full py-2.5 sm:py-3 rounded-lg text-xs sm:text-sm font-bold uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer active:scale-98 ${
-                      addedSlug === item.id
-                        ? 'bg-emerald-600 text-white shadow-emerald-600/20'
-                        : 'bg-[#15aec0] hover:bg-[#0f8e9d] text-white shadow-sm'
-                    }`}
-                  >
-                    {addedSlug === item.id ? (
-                      <>
-                        <Check className="w-4 h-4 stroke-[3]" />
-                        <span>Added to Cart</span>
-                      </>
-                    ) : (
-                      <span>ADD TO CART</span>
-                    )}
-                  </button>
-                </div>
+                {/* Edge-to-Edge Add to Cart Button */}
+                <button
+                  type="button"
+                  onClick={(e) => handleQuickAdd(e, item)}
+                  className={`w-full py-2.5 sm:py-3 rounded-none text-xs sm:text-sm font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-98 ${
+                    addedSlug === item.id
+                      ? 'bg-[#003a6c] text-white'
+                      : 'bg-[#0180a1] hover:bg-[#003a6c] text-white'
+                  }`}
+                >
+                  {addedSlug === item.id ? (
+                    <>
+                      <Check className="w-4 h-4 stroke-[3]" />
+                      <span>Added to Cart</span>
+                    </>
+                  ) : (
+                    <span>ADD TO CART</span>
+                  )}
+                </button>
               </div>
             ))}
           </div>

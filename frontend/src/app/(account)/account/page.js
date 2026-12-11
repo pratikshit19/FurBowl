@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import { PawPrint, Heart, Package, Home, Target, BookOpen, ArrowRight, User } from 'lucide-react';
 import useAuthStore from '@/store/authStore';
 import useAuthModalStore from '@/store/authModalStore';
+import { apiFetch } from '@/lib/api';
 
 const CORE_RECIPES = [
   {
@@ -70,6 +71,7 @@ export default function AccountPage() {
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
   const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState('');
   const [stats, setStats] = useState(null);
 
   useEffect(() => {
@@ -79,12 +81,7 @@ export default function AccountPage() {
 
   useEffect(() => {
     if (!isAuthenticated) return;
-    const token = useAuthStore.getState().token;
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
-    fetch(`${API_URL}/orders/stats`, {
-      headers: token ? { Authorization: `Bearer ${token}` } : {},
-    })
-      .then((res) => (res.ok ? res.json() : null))
+    apiFetch('/orders/stats')
       .then((data) => {
         if (data?.stats) {
           setStats(data.stats);
@@ -110,10 +107,9 @@ export default function AccountPage() {
     e.preventDefault();
     if (!name.trim()) return;
     setSaving(true);
+    setSaveError('');
     try {
-      const token = useAuthStore.getState().token;
-      const API_URL = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
-      const cleanedPhone = phone.replace(/\D/g, '');
+      const cleanedPhone = phone.replace(/\D/g, '').slice(-10);
       const payload = {
         name: name.trim(),
         dogName: dogName.trim() || null,
@@ -123,30 +119,26 @@ export default function AccountPage() {
       if (password.trim()) {
         payload.password = password.trim();
       }
-      const res = await fetch(`${API_URL}/auth/profile`, {
+      const data = await apiFetch('/auth/profile', {
         method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
         body: JSON.stringify(payload),
       });
-      const data = await res.json();
-      if (res.ok) {
-        useAuthStore.getState().updateUser(data.user || {
-          name: name.trim(),
-          dogName: dogName.trim() || null,
-          email: email.trim() || null,
-          phone: cleanedPhone || null,
-        });
-        if (data.token) {
-          useAuthStore.getState().setUser(data.user, data.token);
-        }
-        setPassword('');
-        setEditing(false);
+      if (data.token && data.user) {
+        useAuthStore.getState().setUser(data.user, data.token);
+      } else {
+        useAuthStore.getState().updateUser(
+          data.user || {
+            name: name.trim(),
+            dogName: dogName.trim() || null,
+            email: email.trim() || null,
+            phone: cleanedPhone || null,
+          }
+        );
       }
+      setPassword('');
+      setEditing(false);
     } catch (err) {
-      console.error(err);
+      setSaveError(err.message || 'Could not update profile. Please try again.');
     } finally {
       setSaving(false);
     }
@@ -298,6 +290,9 @@ export default function AccountPage() {
                   className="w-full border border-plum-900/15 rounded-xl px-4 py-2.5 text-sm text-plum-900 focus:outline-none focus:border-teal-500"
                 />
               </div>
+              {saveError && (
+                <p className="text-xs font-semibold text-red-600">{saveError}</p>
+              )}
               <button
                 type="submit"
                 disabled={saving || !name.trim()}
@@ -339,7 +334,7 @@ export default function AccountPage() {
                     <span>Most ordered: <span className={stats?.mostOrderedProduct || user?.mostOrderedProduct ? "font-bold text-plum-900" : "font-semibold text-plum-900/60"}>{stats?.mostOrderedProduct || user?.mostOrderedProduct || 'No orders yet'}</span></span>
                   </p>
                   <p className="flex items-center gap-1.5">
-                    <Package className="w-3.5 h-3.5 text-amber-600 shrink-0 inline" />
+                    <Package className="w-3.5 h-3.5 text-[#0180a1] shrink-0 inline" />
                     <span>Last order: <span className={stats?.lastOrderSummary || user?.lastOrderSummary ? "font-bold text-plum-900" : "font-semibold text-plum-900/60"}>{stats?.lastOrderSummary || user?.lastOrderSummary || 'No orders yet'}</span></span>
                   </p>
                   <p className="flex items-center gap-1.5">

@@ -13,7 +13,7 @@ const TOP_ROW = [
     name: 'Chicken',
     benefit: 'Quality protein',
     image: '/images/ingredients/transparent/chicken_clean.png',
-    blobColor: '#a2dcde',
+    blobColor: '#c8ecf4',
     blobRadius: '48% 52% 47% 53% / 54% 46% 54% 46%',
     anim: 'floatWobble1',
     duration: '4.6s',
@@ -26,7 +26,7 @@ const TOP_ROW = [
     name: 'Lamb',
     benefit: 'Nourishing protein',
     image: '/images/ingredients/transparent/lamb_clean.png',
-    blobColor: '#fbd3bb',
+    blobColor: '#98d5e7',
     blobRadius: '53% 47% 55% 45% / 48% 52% 48% 52%',
     anim: 'floatWobble2',
     duration: '5.2s',
@@ -39,7 +39,7 @@ const TOP_ROW = [
     name: 'Quinoa',
     benefit: 'Protein & fibre',
     image: '/images/ingredients/transparent/quinoa_clean.png',
-    blobColor: '#9fd9bf',
+    blobColor: '#dcf5f7',
     blobRadius: '47% 53% 50% 50% / 52% 48% 52% 48%',
     anim: 'floatWobble1',
     duration: '4.9s',
@@ -52,7 +52,7 @@ const TOP_ROW = [
     name: 'Sweet potato',
     benefit: 'Natural energy',
     image: '/images/ingredients/transparent/sweetpotato_clean.png',
-    blobColor: '#fedbb0',
+    blobColor: '#bfe6f2',
     blobRadius: '54% 46% 48% 52% / 46% 54% 46% 54%',
     anim: 'floatWobble2',
     duration: '5.5s',
@@ -68,7 +68,7 @@ const BOTTOM_ROW = [
     name: 'Broccoli',
     benefit: 'Nutrient-rich goodness',
     image: '/images/ingredients/transparent/broccoli_clean.png',
-    blobColor: '#f3ea9b',
+    blobColor: '#d7eff7',
     blobRadius: '50% 50% 53% 47% / 53% 47% 52% 48%',
     anim: 'floatWobble2',
     duration: '4.8s',
@@ -94,7 +94,7 @@ const BOTTOM_ROW = [
     name: 'Spinach',
     benefit: 'Iron-rich goodness',
     image: '/images/ingredients/transparent/spinach_clean.png',
-    blobColor: '#bfe7ce',
+    blobColor: '#cfeff5',
     blobRadius: '52% 48% 51% 49% / 47% 53% 48% 52%',
     anim: 'floatWobble2',
     duration: '5.3s',
@@ -119,7 +119,7 @@ function DesktopIngredientCard({ item }) {
             height="16"
             viewBox="0 0 18 16"
             fill="none"
-            stroke="#3d1235"
+            stroke="#003a6c"
             strokeWidth="2.2"
             strokeLinecap="round"
             className="absolute -top-3 right-0 pointer-events-none select-none z-10 opacity-75"
@@ -137,7 +137,7 @@ function DesktopIngredientCard({ item }) {
             height="16"
             viewBox="0 0 16 16"
             fill="none"
-            stroke="#3d1235"
+            stroke="#003a6c"
             strokeWidth="2.2"
             strokeLinecap="round"
             className="absolute -top-3 -left-1 pointer-events-none select-none z-10 opacity-75"
@@ -184,7 +184,7 @@ function DesktopIngredientCard({ item }) {
             height="12"
             viewBox="0 0 22 13"
             fill="none"
-            stroke="#3d1235"
+            stroke="#003a6c"
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -198,10 +198,10 @@ function DesktopIngredientCard({ item }) {
 
       {/* ─── Name + Benefit to the Right ─── */}
       <div className="flex flex-col justify-center text-left min-w-0">
-        <p className="text-sm sm:text-base md:text-lg lg:text-xl font-black text-[#3d1235] tracking-tight leading-tight">
+        <p className="text-sm sm:text-base md:text-lg lg:text-xl font-black text-[#003a6c] tracking-tight leading-tight">
           {item.name}
         </p>
-        <p className="text-[11px] sm:text-xs md:text-sm text-[#5c2a52] font-semibold leading-tight mt-0.5 sm:mt-1">
+        <p className="text-[11px] sm:text-xs md:text-sm text-[#0180a1] font-semibold leading-tight mt-0.5 sm:mt-1">
           {item.benefit}
         </p>
       </div>
@@ -228,7 +228,7 @@ function ArcIngredientItem({ item, isActive, isNeighbor, onClick, arcStyle }) {
             height="16"
             viewBox="0 0 18 16"
             fill="none"
-            stroke="#3d1235"
+            stroke="#003a6c"
             strokeWidth="2.2"
             strokeLinecap="round"
             className="absolute -top-3 right-0 pointer-events-none select-none z-10 opacity-75"
@@ -246,7 +246,7 @@ function ArcIngredientItem({ item, isActive, isNeighbor, onClick, arcStyle }) {
             height="16"
             viewBox="0 0 16 16"
             fill="none"
-            stroke="#3d1235"
+            stroke="#003a6c"
             strokeWidth="2.2"
             strokeLinecap="round"
             className="absolute -top-3 -left-1 pointer-events-none select-none z-10 opacity-75"
@@ -289,11 +289,11 @@ function ArcIngredientItem({ item, isActive, isNeighbor, onClick, arcStyle }) {
 
       {/* ─── Name & Benefit (Rendered directly on cream background, no card) ─── */}
       <div className="mt-3 flex flex-col items-center">
-        <p className="text-2xl sm:text-3xl font-black text-[#3d1235] tracking-tight leading-tight whitespace-nowrap">
+        <p className="text-2xl sm:text-3xl font-black text-[#003a6c] tracking-tight leading-tight whitespace-nowrap">
           {item.name}
         </p>
         <p
-          className={`text-xs sm:text-sm text-[#5c2a52] font-semibold leading-tight mt-1 whitespace-nowrap transition-opacity duration-300 ${
+          className={`text-xs sm:text-sm text-[#0180a1] font-semibold leading-tight mt-1 whitespace-nowrap transition-opacity duration-300 ${
             isActive ? 'opacity-100' : 'opacity-0'
           }`}
         >
@@ -466,18 +466,18 @@ export default function IngredientsSection() {
       id="ingredients-section"
       className="scroll-mt-20 relative overflow-hidden"
     >
-      {/* ─── Warm Cream Background ──────────────────────────────────────── */}
-      <div className="absolute inset-0 bg-[#faf4ea]" />
+      {/* ─── Clean Ice-White Background ────────────────────────────────── */}
+      <div className="absolute inset-0 bg-[#f3fafc]" />
 
       {/* ─── Decorative Corner Blobs & Curves ────────────────────────────── */}
-      <ParallaxBackground speed={0.08} className="absolute -top-12 -left-12 w-40 h-40 sm:w-56 sm:h-56 rounded-full bg-[#fbd4c0]/50 blur-sm pointer-events-none" />
-      <ParallaxBackground speed={-0.08} className="absolute -top-10 -right-10 w-36 h-36 sm:w-52 sm:h-52 rounded-full bg-[#fbd4c0]/50 blur-sm pointer-events-none" />
+      <ParallaxBackground speed={0.08} className="absolute -top-12 -left-12 w-40 h-40 sm:w-56 sm:h-56 rounded-full bg-[#98d5e7]/35 blur-sm pointer-events-none" />
+      <ParallaxBackground speed={-0.08} className="absolute -top-10 -right-10 w-36 h-36 sm:w-52 sm:h-52 rounded-full bg-[#15aec0]/20 blur-sm pointer-events-none" />
 
-      {/* Bottom-left warm peach curve behind dog */}
-      <ParallaxBackground speed={0.05} className="hidden sm:block absolute -bottom-14 -left-14 w-64 h-64 md:w-88 md:h-88 lg:w-110 lg:h-110 rounded-full bg-[#fbdac7]/80 pointer-events-none" />
+      {/* Bottom-left soft teal-blue curve behind dog */}
+      <ParallaxBackground speed={0.05} className="hidden sm:block absolute -bottom-14 -left-14 w-64 h-64 md:w-88 md:h-88 lg:w-110 lg:h-110 rounded-full bg-[#98d5e7]/40 pointer-events-none" />
 
       {/* ─── Scattered Paw Prints (Decorative Parallax Float) ───────────── */}
-      <ParallaxFloat speed={-0.25} rotate={15} className="absolute top-[12%] right-[5%] text-[#ebd7c8] text-5xl sm:text-6xl md:text-7xl lg:text-8xl opacity-35 pointer-events-none select-none">
+      <ParallaxFloat speed={-0.25} rotate={15} className="absolute top-[12%] right-[5%] text-[#98d5e7] text-5xl sm:text-6xl md:text-7xl lg:text-8xl opacity-45 pointer-events-none select-none">
         🐾
       </ParallaxFloat>
 
@@ -537,11 +537,11 @@ export default function IngredientsSection() {
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] font-black leading-[1.08] tracking-tight">
-            <span className="text-[#3d1235]">WHAT&apos;S IN</span>
+            <span className="text-[#003a6c]">WHAT&apos;S IN</span>
             <br />
             <span className="text-teal-600">A PRASO BOWL?</span>
           </h2>
-          <p className="mt-2.5 sm:mt-3 text-sm sm:text-base lg:text-lg text-[#3d1235] font-semibold italic">
+          <p className="mt-2.5 sm:mt-3 text-sm sm:text-base lg:text-lg text-[#003a6c] font-semibold italic">
             Good ingredients. Thoughtfully put together.
           </p>
         </div>
@@ -577,7 +577,7 @@ export default function IngredientsSection() {
           >
             <path
               d="M 15 62 Q 170 12 325 62"
-              stroke="#cca38e"
+              stroke="#0180a1"
               strokeWidth="2.5"
               strokeDasharray="5 7"
               strokeLinecap="round"

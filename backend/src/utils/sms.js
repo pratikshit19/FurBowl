@@ -24,6 +24,7 @@ export async function sendOtp(phone, otp) {
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(8000),
         body: JSON.stringify({
           OTP: otp,
           otp,
@@ -52,6 +53,7 @@ export async function sendOtp(phone, otp) {
           'authkey': authKey,
           'Content-Type': 'application/json',
         },
+        signal: AbortSignal.timeout(8000),
         body: JSON.stringify({
           widgetId: process.env.MSG91_WIDGET_ID,
           identifier: `91${phone}`,
@@ -67,5 +69,6 @@ export async function sendOtp(phone, otp) {
     }
   }
 
-  return { success: dispatched || process.env.NODE_ENV !== 'production' };
+  const allowBypass = process.env.NODE_ENV !== 'production' || process.env.ALLOW_DEV_BYPASS === 'true';
+  return { success: dispatched || allowBypass, dispatched };
 }

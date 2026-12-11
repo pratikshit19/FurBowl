@@ -11,15 +11,15 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <>
-      <div className="bg-warm-brown text-white py-16 text-center">
+      <div className="bg-[#003a6c] text-white py-16 text-center">
         <div className="container-main max-w-3xl">
-          <p className="text-amber-200 text-sm font-semibold uppercase tracking-widest mb-3">
+          <p className="text-[#98d5e7] text-sm font-semibold uppercase tracking-widest mb-3">
             Our Story
           </p>
           <h1 className="text-4xl md:text-5xl font-bold mb-4 text-white">
             About Praso
           </h1>
-          <p className="text-amber-100 text-lg leading-relaxed">
+          <p className="text-white/85 text-lg leading-relaxed">
             Crafting fresh, ready-to-eat dog food with unconditional love and zero compromise.
           </p>
         </div>

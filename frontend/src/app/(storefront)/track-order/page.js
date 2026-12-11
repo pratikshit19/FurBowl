@@ -189,7 +189,7 @@ export default function TrackOrderPage() {
   const tracking = trackingData?.tracking;
 
   return (
-    <div className="min-h-screen bg-[#faf7f2] py-8 sm:py-14 text-plum-900">
+    <div className="min-h-screen bg-[#ffffff] py-8 sm:py-14 text-plum-900">
       <div className="container-main max-w-4xl mx-auto px-4 sm:px-6">
         
         {/* Breadcrumb */}
@@ -272,7 +272,7 @@ export default function TrackOrderPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="px-7 py-3 rounded-xl bg-[#15aec0] hover:bg-[#0f8e9d] active:scale-98 text-white font-extrabold text-xs uppercase tracking-wider transition-all shadow-md shadow-[#15aec0]/30 cursor-pointer disabled:opacity-60 flex items-center justify-center gap-2"
+                className="px-7 py-3 rounded-xl bg-[#0180a1] hover:bg-[#003a6c] active:scale-98 text-white font-extrabold text-xs uppercase tracking-wider transition-all shadow-md shadow-[#15aec0]/30 cursor-pointer disabled:opacity-60 flex items-center justify-center gap-2"
               >
                 {loading ? (
                   <>
@@ -298,7 +298,7 @@ export default function TrackOrderPage() {
                 setOrderNumber('FB-104829');
                 handleSearchOrder('FB-104829');
               }}
-              className="px-2.5 py-1 rounded-md bg-[#faf6ed] hover:bg-teal-50 text-teal-800 font-bold border border-teal-200/50 cursor-pointer transition-colors"
+              className="px-2.5 py-1 rounded-md bg-[#f3fafc] hover:bg-teal-50 text-teal-800 font-bold border border-teal-200/50 cursor-pointer transition-colors"
             >
               FB-104829 (In Transit)
             </button>
@@ -308,7 +308,7 @@ export default function TrackOrderPage() {
                 setOrderNumber('FB-202614');
                 handleSearchOrder('FB-202614');
               }}
-              className="px-2.5 py-1 rounded-md bg-[#faf6ed] hover:bg-amber-50 text-amber-800 font-bold border border-amber-200/50 cursor-pointer transition-colors"
+              className="px-2.5 py-1 rounded-md bg-[#f3fafc] hover:bg-[#e2f5f9] text-[#003a6c] font-bold border border-[#98d5e7] cursor-pointer transition-colors"
             >
               FB-202614 (Kitchen Cooking)
             </button>
@@ -332,7 +332,7 @@ export default function TrackOrderPage() {
               {recentOrders.map((ro) => (
                 <div
                   key={ro.id || ro.orderNumber}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-2xl bg-[#faf7f2] border border-plum-900/10 hover:border-teal-500/40 transition-colors gap-3"
+                  className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-2xl bg-[#ffffff] border border-plum-900/10 hover:border-teal-500/40 transition-colors gap-3"
                 >
                   <div>
                     <div className="flex items-center gap-2">
@@ -381,7 +381,7 @@ export default function TrackOrderPage() {
                 </div>
 
                 {tracking.trackingNumber && (
-                  <div className="bg-[#faf7f2] p-3 rounded-2xl border border-plum-900/10 sm:text-right">
+                  <div className="bg-[#ffffff] p-3 rounded-2xl border border-plum-900/10 sm:text-right">
                     <span className="text-[10px] font-bold text-plum-900/50 uppercase tracking-wider block">Courier &amp; AWB</span>
                     <span className="text-xs font-extrabold text-plum-900 block">{tracking.carrier}</span>
                     <span className="text-xs font-mono font-bold text-teal-700 block">{tracking.trackingNumber}</span>
@@ -421,7 +421,7 @@ export default function TrackOrderPage() {
                             isDone
                               ? 'bg-teal-600 text-white ring-4 ring-teal-50'
                               : isCurrent
-                              ? 'bg-amber-500 text-white ring-4 ring-amber-100 animate-pulse'
+                              ? 'bg-[#0180a1] text-white ring-4 ring-[#c8ecf4] animate-pulse'
                               : 'bg-white border-2 border-stone-300 text-stone-400'
                           }`}
                         >
@@ -447,7 +447,7 @@ export default function TrackOrderPage() {
                                 isDone
                                   ? 'bg-emerald-50 text-emerald-800'
                                   : isCurrent
-                                  ? 'bg-amber-50 text-amber-800 font-bold'
+                                  ? 'bg-[#f3fafc] text-[#0180a1] font-bold'
                                   : 'text-stone-400'
                               }`}
                             >

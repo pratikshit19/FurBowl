@@ -295,10 +295,10 @@ export default function ProductDetail({ product }) {
                   const el = document.getElementById('customer-reviews-section');
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#faf7f2] hover:bg-amber-50/80 text-plum-900 border border-plum-900/10 text-xs font-bold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#f3fafc] hover:bg-[#e2f5f9] text-plum-900 border border-plum-900/10 text-xs font-bold transition-colors cursor-pointer"
                 title="View or write customer reviews"
               >
-                <span className={reviewCount > 0 ? 'text-amber-500 font-black' : 'text-plum-900/30 font-bold'}>★</span>
+                <span className={reviewCount > 0 ? 'text-[#0180a1] font-black' : 'text-plum-900/30 font-bold'}>★</span>
                 <span>
                   {reviewCount > 0
                     ? `${averageRating} (${reviewCount} ${reviewCount === 1 ? 'review' : 'reviews'})`
@@ -325,7 +325,7 @@ export default function ProductDetail({ product }) {
               )}
 
               {product.foodType === 'MULTI_PACK' && !product.badge && (
-                <span className="text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200/60 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-[#003a6c] bg-[#f3fafc] border border-[#98d5e7] px-2.5 py-0.5 rounded-full uppercase tracking-wider">
                   Value Multi-Pack
                 </span>
               )}
@@ -339,7 +339,7 @@ export default function ProductDetail({ product }) {
 
               {/* Human Grade Cloche Badge */}
               <div className="flex flex-col items-center shrink-0 text-center pl-2 pt-0.5">
-                <div className="w-10 h-10 rounded-full bg-[#fbf8f2] border border-plum-900/15 flex items-center justify-center text-plum-900 mb-0.5 shadow-2xs">
+                <div className="w-10 h-10 rounded-full bg-[#f3fafc] border border-plum-900/15 flex items-center justify-center text-plum-900 mb-0.5 shadow-2xs">
                   <svg className="w-5 h-5 text-plum-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M12 4V2" />
                     <path d="M4 12a8 8 0 0 1 16 0H4z" />
@@ -355,7 +355,7 @@ export default function ProductDetail({ product }) {
 
             {/* Whole Food Ingredients Strip (from fed data) */}
             {product.highlightIngredients && (
-              <div className="text-xs text-plum-900/80 mb-3 bg-[#faf6ed] border border-plum-900/10 rounded-lg px-3 py-2 leading-relaxed">
+              <div className="text-xs text-plum-900/80 mb-3 bg-[#f3fafc] border border-plum-900/10 rounded-lg px-3 py-2 leading-relaxed">
                 <strong className="text-plum-900 font-bold">Key Whole Foods: </strong>
                 <span>{product.highlightIngredients}</span>
               </div>
@@ -440,7 +440,7 @@ export default function ProductDetail({ product }) {
 
             {/* Trial Pack / Multi Pack Contents Breakdown (from fed data) */}
             {(product.foodType === 'TRIAL_PACK' || product.foodType === 'MULTI_PACK' || product.breakdown) && (
-              <div className="mb-5 p-3.5 bg-[#faf6ed] rounded-xl border border-plum-900/10">
+              <div className="mb-5 p-3.5 bg-[#f3fafc] rounded-xl border border-plum-900/10">
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-1.5">
                     <Package className="w-4 h-4 text-teal-700 shrink-0" />
@@ -531,8 +531,8 @@ export default function ProductDetail({ product }) {
               disabled={addingToCart}
               className={`w-full py-4 px-6 rounded-xl font-bold text-sm tracking-wider uppercase transition-all flex items-center justify-center gap-2 cursor-pointer mb-6 shadow-md ${
                 added
-                  ? 'bg-emerald-600 text-white shadow-emerald-600/20'
-                  : 'bg-[#15aec0] hover:bg-[#0f8e9d] active:scale-[0.99] text-white shadow-[#15aec0]/25'
+                  ? 'bg-[#003a6c] text-white shadow-[#003a6c]/20'
+                  : 'bg-[#0180a1] hover:bg-[#003a6c] active:scale-[0.99] text-white shadow-[#0180a1]/25'
               }`}
             >
               {addingToCart ? (
@@ -634,7 +634,7 @@ export default function ProductDetail({ product }) {
                         ))}
                       </div>
 
-                      <div className="bg-[#faf6ed] rounded-xl p-3.5 border border-plum-900/10 space-y-2">
+                      <div className="bg-[#f3fafc] rounded-xl p-3.5 border border-plum-900/10 space-y-2">
                         <p className="font-bold text-plum-900 text-xs">Full Ingredient Statement</p>
                         <p className="text-xs text-plum-900/80 font-normal leading-relaxed">{product.ingredients}</p>
                         <div className="pt-2 border-t border-plum-900/10 flex items-center gap-2 text-[11px] font-semibold text-teal-800">
@@ -729,8 +729,8 @@ export default function ProductDetail({ product }) {
                         </p>
                       )}
                       {product.dietChangeGuide && (
-                        <p className="text-xs text-amber-900 bg-amber-50/60 p-2.5 rounded-lg border border-amber-200/50 font-normal">
-                          <strong className="font-bold text-amber-950">Feeding tip:</strong> {product.dietChangeGuide}
+                        <p className="text-xs text-[#003a6c] bg-[#f3fafc] p-2.5 rounded-lg border border-[#98d5e7] font-normal">
+                          <strong className="font-bold text-[#003a6c]">Feeding tip:</strong> {product.dietChangeGuide}
                         </p>
                       )}
                     </div>
@@ -837,7 +837,7 @@ export default function ProductDetail({ product }) {
             type="button"
             onClick={handleAddToCart}
             disabled={addingToCart}
-            className="px-6 py-3 rounded-xl bg-[#15aec0] hover:bg-[#0f8e9d] active:scale-95 text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-[#15aec0]/20 shrink-0 cursor-pointer"
+            className="px-6 py-3 rounded-xl bg-[#0180a1] hover:bg-[#003a6c] active:scale-95 text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-[#0180a1]/20 shrink-0 cursor-pointer"
           >
             {added ? 'ADDED ✓' : 'ADD TO CART'}
           </button>

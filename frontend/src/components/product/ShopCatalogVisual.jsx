@@ -46,9 +46,9 @@ const FRESH_MEAL_PACKS = [
 ];
 
 const TABS = [
-  { id: 'meals', label: 'Fresh Meals', count: '5 Recipes' },
-  { id: 'trial-packs', label: 'Curated Trial Packs', count: '5 Packs' },
-  { id: 'multi-packs', label: 'Value Bundles', count: 'Up to 25% Off' },
+  { id: 'meals', label: 'Fresh Meals', count: 5 },
+  { id: 'trial-packs', label: 'Trial Packs', count: 5 },
+  { id: 'multi-packs', label: 'Value Bundles', count: 4 },
 ];
 
 const POUCH_IMAGE_MAP = {
@@ -201,10 +201,9 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
 
   return (
     <div className="w-full">
-      {/* Top Controls: Visual Tabs & Dietary Filter */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-        {/* Visual Pill Tabs */}
-        <div className="inline-flex items-center p-1 bg-stone-100/80 rounded-xl border border-stone-200/80 shadow-2xs shrink-0 self-start md:self-auto">
+      {/* Top Controls: Joined Segmented Category Tabs */}
+      <div className="mb-7 sm:mb-8">
+        <div className="inline-flex flex-wrap sm:flex-nowrap items-stretch rounded-md border border-plum-900/15 bg-white overflow-hidden divide-x divide-plum-900/10 shadow-2xs">
           {TABS.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
@@ -212,27 +211,24 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-2 rounded-lg transition-all cursor-pointer flex items-center gap-2 ${
+                className={`rounded-none px-3.5 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold transition-colors duration-150 cursor-pointer inline-flex items-center gap-1.5 ${
                   isActive
-                    ? 'bg-white text-plum-900 shadow-xs border border-plum-900/10'
-                    : 'text-plum-900/60 hover:text-plum-900 hover:bg-white/50'
+                    ? 'bg-[#0180a1] text-white'
+                    : 'bg-white text-[#003a6c]/75 hover:bg-[#f3fafc] hover:text-[#0180a1]'
                 }`}
               >
                 <span>{tab.label}</span>
                 <span
-                  className={`hidden sm:inline-block text-[11px] px-2 py-0.5 rounded-full font-medium transition-colors ${
-                    isActive
-                      ? 'bg-teal-50 text-teal-700 border border-teal-200/50'
-                      : 'bg-plum-900/[0.04] text-plum-900/50'
+                  className={`text-[11px] font-medium ${
+                    isActive ? 'text-white/85' : 'text-plum-900/45'
                   }`}
                 >
-                  {tab.count}
+                  ({tab.count})
                 </span>
               </button>
             );
           })}
         </div>
-
       </div>
 
       {/* ═════════════════════════════════════════════════════════════════ */}
@@ -260,7 +256,7 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
                   className="flex-1 flex flex-col justify-between focus:outline-none group/link"
                 >
                   {/* ─── Upper Image Area ─── */}
-                  <div className="relative w-full h-[165px] sm:h-[240px] bg-[#faf6ed]/90 flex items-center justify-center overflow-hidden select-none border-b border-plum-900/5">
+                  <div className="relative w-full h-[165px] sm:h-[240px] bg-[#f3fafc] flex items-center justify-center overflow-hidden select-none border-b border-plum-900/5">
                     
                     {/* Top-Left Badge — FurBowl Peach */}
                     <div className="absolute top-2 sm:top-2.5 left-2 sm:left-2.5 z-20">
@@ -272,12 +268,12 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
                     {/* Top-Right SUPER SAVER Ribbon Badge — Amber Gold */}
                     {visual.isSuperSaver && (
                       <div className="absolute top-0 right-2 sm:right-3 z-20">
-                        <div className="relative bg-amber-500 text-white text-[7px] sm:text-[8.5px] font-bold uppercase tracking-wider px-1.5 sm:px-2 pt-1 pb-1.5 sm:pt-1.5 sm:pb-2 shadow-xs text-center flex flex-col items-center leading-none">
+                        <div className="relative bg-[#003a6c] text-white text-[7px] sm:text-[8.5px] font-bold uppercase tracking-wider px-1.5 sm:px-2 pt-1 pb-1.5 sm:pt-1.5 sm:pb-2 shadow-xs text-center flex flex-col items-center leading-none">
                           <span>SUPER</span>
                           <span className="mt-0.5">•SAVER•</span>
                           {/* Ribbon notch cut-out */}
                           <div
-                            className="absolute -bottom-1 sm:-bottom-1.5 left-0 right-0 h-1 sm:h-1.5 bg-amber-500"
+                            className="absolute -bottom-1 sm:-bottom-1.5 left-0 right-0 h-1 sm:h-1.5 bg-[#003a6c]"
                             style={{ clipPath: 'polygon(0 0, 100% 0, 50% 100%)' }}
                           />
                         </div>
@@ -331,7 +327,7 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
                   </div>
 
                   {/* ─── Lower Details Area ─── */}
-                  <div className="p-2 sm:px-4 sm:pt-3 sm:pb-1.5 flex flex-col justify-between flex-1 bg-white">
+                  <div className="p-2.5 sm:px-4 sm:pt-3 sm:pb-2.5 flex flex-col justify-between flex-1 bg-white">
                     <div>
                       {/* Title */}
                       <h3 className="font-bold text-xs sm:text-[14.5px] text-plum-900 group-hover/link:text-teal-600 transition-colors leading-snug line-clamp-1">
@@ -356,21 +352,19 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
                   </div>
                 </Link>
 
-                {/* View Options Button Footer — FurBowl Teal */}
-                <div className="px-2 pb-2 sm:px-4 sm:pb-3 pt-0 bg-white">
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      setSelectedMealForOptions(recipe);
-                    }}
-                    className="w-full py-2 sm:py-2.5 rounded text-xs sm:text-sm font-bold transition-all shadow-xs flex items-center justify-center gap-1.5 cursor-pointer active:scale-98 bg-[#15aec0] hover:bg-[#0f8e9d] text-white shadow-sm"
-                  >
-                    <span>View options</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
+                {/* Edge-to-Edge View Options Button Footer */}
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setSelectedMealForOptions(recipe);
+                  }}
+                  className="w-full py-2.5 sm:py-3 rounded-none text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-98 bg-[#0180a1] hover:bg-[#003a6c] text-white"
+                >
+                  <span>View options</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
               </div>
             );
           })}
@@ -396,7 +390,7 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
                   className="flex-1 flex flex-col justify-between focus:outline-none group/link"
                 >
                   {/* Upper Image Area */}
-                  <div className="relative w-full h-[165px] sm:h-[240px] bg-[#faf6ed]/90 flex items-center justify-center overflow-hidden select-none border-b border-plum-900/5">
+                  <div className="relative w-full h-[165px] sm:h-[240px] bg-[#f3fafc] flex items-center justify-center overflow-hidden select-none border-b border-plum-900/5">
                     {/* Top-Left Discount Badge */}
                     <div className="absolute top-2 sm:top-2.5 left-2 sm:left-2.5 z-20">
                       <span className="text-[9px] sm:text-[11px] font-bold tracking-wider text-white bg-peach-500 px-1.5 sm:px-2.5 py-0.5 rounded-[3px] shadow-xs uppercase">
@@ -407,11 +401,11 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
                     {/* Top-Right SUPER SAVER Ribbon Badge */}
                     {pack.flagship && (
                       <div className="absolute top-0 right-2 sm:right-3 z-20">
-                        <div className="relative bg-amber-500 text-white text-[7px] sm:text-[8.5px] font-bold uppercase tracking-wider px-1.5 sm:px-2 pt-1 pb-1.5 sm:pt-1.5 sm:pb-2 shadow-xs text-center flex flex-col items-center leading-none">
+                        <div className="relative bg-[#003a6c] text-white text-[7px] sm:text-[8.5px] font-bold uppercase tracking-wider px-1.5 sm:px-2 pt-1 pb-1.5 sm:pt-1.5 sm:pb-2 shadow-xs text-center flex flex-col items-center leading-none">
                           <span>SUPER</span>
                           <span className="mt-0.5">•SAVER•</span>
                           <div
-                            className="absolute -bottom-1 sm:-bottom-1.5 left-0 right-0 h-1 sm:h-1.5 bg-amber-500"
+                            className="absolute -bottom-1 sm:-bottom-1.5 left-0 right-0 h-1 sm:h-1.5 bg-[#003a6c]"
                             style={{ clipPath: 'polygon(0 0, 100% 0, 50% 100%)' }}
                           />
                         </div>
@@ -476,7 +470,7 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
                   </div>
 
                   {/* Lower Details Area */}
-                  <div className="p-2 sm:px-4 sm:pt-3 sm:pb-1.5 flex flex-col justify-between flex-1 bg-white">
+                  <div className="p-2.5 sm:px-4 sm:pt-3 sm:pb-2.5 flex flex-col justify-between flex-1 bg-white">
                     <div>
                       <h3 className="font-bold text-xs sm:text-[15px] text-plum-900 group-hover/link:text-teal-600 transition-colors leading-snug line-clamp-1">
                         {pack.title}
@@ -496,27 +490,25 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
                   </div>
                 </Link>
 
-                {/* Add to Cart Button Footer */}
-                <div className="px-2 pb-2 sm:px-4 sm:pb-3 pt-0 bg-white">
-                  <button
-                    type="button"
-                    onClick={(e) => handleQuickAddPack(e, pack)}
-                    className={`w-full py-2 sm:py-2.5 rounded text-xs sm:text-sm font-bold transition-all shadow-xs flex items-center justify-center gap-1 cursor-pointer active:scale-98 ${
-                      addedSlug === pack.slug
-                        ? 'bg-emerald-600 text-white'
-                        : 'bg-[#15aec0] hover:bg-[#0f8e9d] text-white shadow-sm'
-                    }`}
-                  >
-                    {addedSlug === pack.slug ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 stroke-[3]" />
-                        <span>Added</span>
-                      </>
-                    ) : (
-                      <span>Add to Cart</span>
-                    )}
-                  </button>
-                </div>
+                {/* Edge-to-Edge Add to Cart Button Footer */}
+                <button
+                  type="button"
+                  onClick={(e) => handleQuickAddPack(e, pack)}
+                  className={`w-full py-2.5 sm:py-3 rounded-none text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1 cursor-pointer active:scale-98 ${
+                    addedSlug === pack.slug
+                      ? 'bg-[#003a6c] text-white'
+                      : 'bg-[#0180a1] hover:bg-[#003a6c] text-white'
+                  }`}
+                >
+                  {addedSlug === pack.slug ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 stroke-[3]" />
+                      <span>Added</span>
+                    </>
+                  ) : (
+                    <span>Add to Cart</span>
+                  )}
+                </button>
               </div>
             );
           })}
@@ -550,7 +542,7 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
                   className="flex-1 flex flex-col justify-between focus:outline-none"
                 >
                   {/* Upper Image Area */}
-                  <div className="relative w-full h-[165px] sm:h-[240px] bg-[#faf6ed]/90 flex items-center justify-center overflow-hidden select-none border-b border-plum-900/5">
+                  <div className="relative w-full h-[165px] sm:h-[240px] bg-[#f3fafc] flex items-center justify-center overflow-hidden select-none border-b border-plum-900/5">
                     {/* Top-Left Discount Badge */}
                     <div className="absolute top-2 sm:top-2.5 left-2 sm:left-2.5 z-20">
                       <span className="text-[9px] sm:text-[11px] font-bold tracking-wider text-white bg-peach-500 px-1.5 sm:px-2.5 py-0.5 rounded-[3px] shadow-xs uppercase">
@@ -561,11 +553,11 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
                     {/* Top-Right Ribbon if Flagship */}
                     {pack.isFlagship && (
                       <div className="absolute top-0 right-2 sm:right-3 z-20">
-                        <div className="relative bg-amber-500 text-white text-[7px] sm:text-[8.5px] font-bold uppercase tracking-wider px-1.5 sm:px-2 pt-1 pb-1.5 sm:pt-1.5 sm:pb-2 shadow-xs text-center flex flex-col items-center leading-none">
+                        <div className="relative bg-[#003a6c] text-white text-[7px] sm:text-[8.5px] font-bold uppercase tracking-wider px-1.5 sm:px-2 pt-1 pb-1.5 sm:pt-1.5 sm:pb-2 shadow-xs text-center flex flex-col items-center leading-none">
                           <span>SUPER</span>
                           <span className="mt-0.5">•SAVER•</span>
                           <div
-                            className="absolute -bottom-1 sm:-bottom-1.5 left-0 right-0 h-1 sm:h-1.5 bg-amber-500"
+                            className="absolute -bottom-1 sm:-bottom-1.5 left-0 right-0 h-1 sm:h-1.5 bg-[#003a6c]"
                             style={{ clipPath: 'polygon(0 0, 100% 0, 50% 100%)' }}
                           />
                         </div>
@@ -592,7 +584,7 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
                   </div>
 
                   {/* Lower Details Area */}
-                  <div className="p-2 sm:px-4 sm:pt-3 sm:pb-1.5 flex flex-col justify-between flex-1 bg-white">
+                  <div className="p-2.5 sm:px-4 sm:pt-3 sm:pb-2.5 flex flex-col justify-between flex-1 bg-white">
                     <div>
                       <h3 className="font-bold text-xs sm:text-[15px] text-plum-900 group-hover:text-teal-600 transition-colors leading-snug line-clamp-1">
                         {pack.title}
@@ -617,15 +609,13 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
                   </div>
                 </Link>
 
-                {/* Action Button Footer */}
-                <div className="px-2 pb-2 sm:px-4 sm:pb-3 pt-0 bg-white">
-                  <Link
-                    href={`/shop/${pack.slug}`}
-                    className="w-full py-2 sm:py-2.5 rounded text-xs sm:text-sm font-bold transition-all shadow-xs flex items-center justify-center gap-1 cursor-pointer active:scale-98 bg-[#15aec0] hover:bg-[#0f8e9d] text-white shadow-sm"
-                  >
-                    <span>View Meals</span>
-                  </Link>
-                </div>
+                {/* Edge-to-Edge Action Button Footer */}
+                <Link
+                  href={`/shop/${pack.slug}`}
+                  className="w-full py-2.5 sm:py-3 rounded-none text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1 cursor-pointer active:scale-98 bg-[#0180a1] hover:bg-[#003a6c] text-white"
+                >
+                  <span>View Meals</span>
+                </Link>
               </div>
             );
           })}
@@ -643,7 +633,7 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
             {/* Modal Header */}
             <div className="flex items-start justify-between gap-3 pb-4 border-b border-plum-900/10">
               <div className="flex items-center gap-3">
-                <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#faf6ed] p-1 border border-plum-900/10 shrink-0 overflow-hidden">
+                <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#f3fafc] p-1 border border-plum-900/10 shrink-0 overflow-hidden">
                   <Image
                     src={selectedMealForOptions.image}
                     alt={selectedMealForOptions.name}
@@ -687,14 +677,14 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
                       pack.badge === 'POPULAR'
                         ? 'bg-teal-50/40 border-teal-600/40 shadow-xs'
                         : pack.badge === 'BEST VALUE'
-                        ? 'bg-amber-50/40 border-amber-500/40 shadow-xs'
+                        ? 'bg-[#f3fafc] border-[#003a6c]/30 shadow-xs'
                         : 'bg-white border-plum-900/15 hover:border-plum-900/30'
                     }`}
                   >
                     {pack.badge && (
                       <span
                         className={`absolute -top-2.5 right-4 text-[9px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider text-white shadow-2xs ${
-                          pack.badge === 'POPULAR' ? 'bg-teal-700' : 'bg-amber-600'
+                          pack.badge === 'POPULAR' ? 'bg-[#0180a1]' : 'bg-[#003a6c]'
                         }`}
                       >
                         {pack.badge}
@@ -732,7 +722,7 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
                       className={`px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs shrink-0 ${
                         isAdded
                           ? 'bg-emerald-600 text-white'
-                          : 'bg-[#15aec0] hover:bg-[#0f8e9d] text-white active:scale-95'
+                          : 'bg-[#0180a1] hover:bg-[#003a6c] text-white active:scale-95'
                       }`}
                     >
                       {isAdded ? (

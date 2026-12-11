@@ -290,7 +290,7 @@ export default function ComprehensiveFAQSection() {
 
           <Link
             href="/contact"
-            className="shrink-0 inline-flex items-center gap-2 bg-[#15aec0] hover:bg-[#0f8e9d] text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-lg shadow-sm transition-all active:scale-95 cursor-pointer"
+            className="shrink-0 inline-flex items-center gap-2 bg-[#0180a1] hover:bg-[#003a6c] text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-lg shadow-sm transition-all active:scale-95 cursor-pointer"
           >
             <MessageCircle className="w-4 h-4" />
             <span>Chat with us</span>

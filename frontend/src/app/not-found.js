@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import BottomNav from '@/components/layout/BottomNav';
-import { ShoppingBag, ArrowRight, Home, Sparkles } from 'lucide-react';
+import { ShoppingBag, ArrowRight, Home } from 'lucide-react';
 
 export const metadata = {
   title: 'Page Not Found — 404 | Praso',
@@ -23,11 +23,10 @@ export default function NotFound() {
       <Header />
       <main className="flex-1 flex items-center justify-center py-12 sm:py-20 px-4">
         <div className="max-w-2xl w-full text-center">
-          {/* Paw / Bowl graphic badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-peach-50 border border-peach-200/60 text-peach-700 text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-6">
-            <Sparkles className="w-4 h-4 text-peach-500" />
-            <span>404 — Page Not Found</span>
-          </div>
+          {/* Eyebrow label */}
+          <p className="text-peach-700 text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-6">
+            404 — Page Not Found
+          </p>
 
           <h1 className="text-3xl sm:text-5xl font-black text-plum-900 tracking-tight leading-tight mb-4">
             Oops! That bowl is completely empty.

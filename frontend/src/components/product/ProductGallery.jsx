@@ -14,7 +14,7 @@ export default function ProductGallery({ images, productName }) {
 
   if (!images || images.length === 0) {
     return (
-      <div className="w-full aspect-square bg-[#fbf8f2] rounded-2xl flex items-center justify-center text-plum-900/20 border border-plum-900/10 shadow-xs">
+      <div className="w-full aspect-square bg-[#f3fafc] rounded-2xl flex items-center justify-center text-plum-900/20 border border-plum-900/10 shadow-xs">
         <svg className="w-20 h-20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={0.8}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
         </svg>
@@ -27,7 +27,7 @@ export default function ProductGallery({ images, productName }) {
   return (
     <div className="space-y-2.5 sm:space-y-3 w-full min-w-0">
       {/* Main image — Compact ratio on mobile so title and details remain visible above fold */}
-      <div className="w-full aspect-[4/3] sm:aspect-square max-h-[235px] sm:max-h-[440px] bg-[#fbf8f2] rounded-2xl overflow-hidden border border-plum-900/10 shadow-xs relative p-2.5 sm:p-5 flex items-center justify-center">
+      <div className="w-full aspect-[4/3] sm:aspect-square max-h-[235px] sm:max-h-[440px] bg-[#f3fafc] rounded-2xl overflow-hidden border border-plum-900/10 shadow-xs relative p-2.5 sm:p-5 flex items-center justify-center">
         <Image
           src={activeImgUrl}
           alt={images[activeIndex]?.altText || productName}
@@ -92,7 +92,7 @@ export default function ProductGallery({ images, productName }) {
                 }`}
                 aria-label={`View image ${i + 1}`}
               >
-                <div className="relative w-full h-full bg-[#fbf8f2]">
+                <div className="relative w-full h-full bg-[#f3fafc]">
                   <Image
                     src={thumbUrl}
                     alt={img.altText || productName}

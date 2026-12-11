@@ -189,7 +189,7 @@ function PaymentSection({ address, onPlaceOrder }) {
             orderNumber: data.orderNumber,
           },
           theme: {
-            color: '#10727e', // Dark teal theme
+            color: '#003a6c', // Logo dark blue theme
           },
           modal: {
             ondismiss: () => {
@@ -340,7 +340,7 @@ function PaymentSection({ address, onPlaceOrder }) {
         onClick={handlePlaceOrder}
         disabled={placing}
         id="place-order-btn"
-        className="w-full bg-[#15aec0] hover:bg-[#0f8e9d] active:scale-[0.99] text-white py-4 rounded font-bold text-base shadow-md shadow-[#15aec0]/20 disabled:opacity-50 transition-all cursor-pointer flex items-center justify-center gap-2"
+        className="w-full bg-[#0180a1] hover:bg-[#003a6c] active:scale-[0.99] text-white py-4 rounded font-bold text-base shadow-md shadow-[#15aec0]/20 disabled:opacity-50 transition-all cursor-pointer flex items-center justify-center gap-2"
       >
         <Lock className="w-4 h-4 shrink-0" />
         <span>

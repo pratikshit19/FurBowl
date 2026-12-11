@@ -96,7 +96,7 @@ export default function ComparisonSection() {
             style={{ opacity: sliderPos > 25 ? 1 : Math.max(0, (sliderPos - 15) / 10) }}
           >
             <div className="flex flex-col gap-1 sm:gap-1.5 items-start">
-              <span className="text-lg sm:text-2xl md:text-3xl font-extrabold text-amber-200 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] tracking-tight">
+              <span className="text-lg sm:text-2xl md:text-3xl font-extrabold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] tracking-tight">
                 Commercial Pet Food
               </span>
               <span className="text-xs sm:text-base md:text-lg font-bold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] tracking-tight whitespace-nowrap">

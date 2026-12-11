@@ -153,7 +153,7 @@ export default function SearchDrawer({ isOpen, onClose }) {
         </div>
 
         {/* ─── Search Input Field ─── */}
-        <div className="p-5 border-b border-plum-900/10 bg-[#fdfcf9] shrink-0">
+        <div className="p-5 border-b border-plum-900/10 bg-[#f3fafc] shrink-0">
           <form onSubmit={handleFullSearchSubmit} className="relative">
             <div className="relative flex items-center h-12 rounded-xl border border-plum-900/20 bg-white shadow-xs px-3.5 focus-within:border-teal-700 focus-within:ring-2 focus-within:ring-teal-700/20 transition-all">
               <Search className="w-5 h-5 text-plum-900/40 mr-2.5 shrink-0 stroke-[2]" />
@@ -230,7 +230,7 @@ export default function SearchDrawer({ isOpen, onClose }) {
                       className="flex items-center gap-3.5 p-2.5 rounded-xl border border-plum-900/10 hover:border-teal-700/40 hover:bg-teal-50/40 transition-all group bg-white shadow-2xs"
                     >
                       {/* Thumbnail */}
-                      <div className="w-16 h-16 rounded-lg bg-[#fbf8f2] relative border border-plum-900/10 overflow-hidden shrink-0 flex items-center justify-center p-1">
+                      <div className="w-16 h-16 rounded-lg bg-[#f3fafc] relative border border-plum-900/10 overflow-hidden shrink-0 flex items-center justify-center p-1">
                         <Image
                           src={product.image}
                           alt={product.name}
@@ -301,7 +301,7 @@ export default function SearchDrawer({ isOpen, onClose }) {
                     onClick={onClose}
                     className="flex items-center gap-3.5 p-2.5 rounded-xl border border-plum-900/10 hover:border-teal-700/40 hover:bg-teal-50/40 transition-all group bg-white shadow-2xs"
                   >
-                    <div className="w-14 h-14 rounded-lg bg-[#fbf8f2] relative border border-plum-900/10 overflow-hidden shrink-0 flex items-center justify-center p-1">
+                    <div className="w-14 h-14 rounded-lg bg-[#f3fafc] relative border border-plum-900/10 overflow-hidden shrink-0 flex items-center justify-center p-1">
                       <Image
                         src={product.image}
                         alt={product.name}
@@ -339,11 +339,11 @@ export default function SearchDrawer({ isOpen, onClose }) {
         </div>
 
         {/* ─── Drawer Footer CTA ─── */}
-        <div className="p-4 border-t border-plum-900/10 bg-[#faf8f4] shrink-0">
+        <div className="p-4 border-t border-plum-900/10 bg-[#f3fafc] shrink-0">
           <Link
             href={trimmedQuery ? `/shop?search=${encodeURIComponent(trimmedQuery)}` : '/shop'}
             onClick={onClose}
-            className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#15aec0] hover:bg-[#0f8e9d] active:scale-95 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-[#15aec0]/20"
+            className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#0180a1] hover:bg-[#003a6c] active:scale-95 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-[#15aec0]/20"
           >
             <span>{trimmedQuery ? `View All Results for "${trimmedQuery}"` : 'Browse Complete Menu in Shop'}</span>
             <ArrowRight className="w-4 h-4" />

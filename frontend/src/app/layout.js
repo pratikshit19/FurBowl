@@ -8,17 +8,6 @@ export const metadata = {
     default: "Praso — Real Food. Pure Love. | Fresh Dog Food India",
     template: "%s | Praso",
   },
-  icons: {
-    icon: [
-      { url: '/icon.svg', type: 'image/svg+xml' },
-      { url: '/favicon.ico', sizes: 'any' },
-      { url: '/images/praso_logo.png', type: 'image/png' },
-    ],
-    shortcut: '/favicon.ico',
-    apple: [
-      { url: '/images/praso_logo.png', sizes: '180x180', type: 'image/png' },
-    ],
-  },
   description:
     "Fresh, ready-to-eat dog food made with real, human-grade ingredients. No fillers, no preservatives — just honest nutrition for your dog. Shop Praso.",
   keywords: [

@@ -1,108 +1,110 @@
 @import "tailwindcss";
 
-/* ─── Praso Design System — Cyan (#15aec0) + Slate (#57585a) + Ice (#cff0f3) + White ───────── */
+/* ─── Praso Design System — Teal (#15aec0) + Logo Blue (#0180a1) + Dark Blue (#003a6c) + White (#ffffff) ─── */
 
 @theme inline {
-  /* 🩵 Teal Accent — #15aec0 */
-  --color-teal-50: #f0fafb;
-  --color-teal-100: #dcf5f7;
-  --color-teal-200: #cff0f3;
-  --color-teal-300: #9be1e9;
-  --color-teal-400: #53c9d7;
+  /* 🩵 Original Teal (#15aec0) + Logo Blue (#0180a1) + Dark Blue (#003a6c) */
+  --color-teal-50: #f3fafc;
+  --color-teal-100: #e2f5f9;
+  --color-teal-200: #c8ecf4;
+  --color-teal-300: #98d5e7;
+  --color-teal-400: #4cc0d2;
   --color-teal-500: #15aec0;
-  --color-teal-600: #0f8e9d;
-  --color-teal-700: #10727e;
-  --color-teal-800: #135c66;
-  --color-teal-900: #144d55;
-  --color-teal-950: #083238;
+  --color-teal-600: #0180a1;
+  --color-teal-700: #016986;
+  --color-teal-800: #004f7a;
+  --color-teal-900: #003a6c;
+  --color-teal-950: #002648;
 
-  /* 🩵 Secondary Accent Tokens Unified to Teal — #15aec0 */
-  --color-peach-50: #f0fafb;
-  --color-peach-100: #dcf5f7;
-  --color-peach-200: #cff0f3;
-  --color-peach-300: #9be1e9;
-  --color-peach-400: #53c9d7;
-  --color-peach-500: #15aec0;
-  --color-peach-600: #0f8e9d;
-  --color-peach-700: #10727e;
-  --color-peach-800: #135c66;
-  --color-peach-900: #144d55;
+  /* 🌊 Logo Blue Accent — #0180a1 (Hover → #003a6c) */
+  --color-peach-50: #f3fafc;
+  --color-peach-100: #e2f5f9;
+  --color-peach-200: #c8ecf4;
+  --color-peach-300: #98d5e7;
+  --color-peach-400: #15aec0;
+  --color-peach-500: #0180a1;
+  --color-peach-600: #003a6c;
+  --color-peach-700: #003a6c;
+  --color-peach-800: #002a52;
+  --color-peach-900: #001f3d;
 
-  /* 🍦 Light Beige & Cream Palette */
-  --color-cream-50: #fdfbf7;
-  --color-cream-100: #faf6ed;
-  --color-cream-200: #f4efdf;
-  --color-cream-300: #ece4cd;
-  --color-beige-50: #fdfbf7;
-  --color-beige-100: #faf6ed;
-  --color-beige-200: #f4efdf;
-  --color-beige-300: #ece4cd;
+  /* 🤍 Clean White & Soft Ice-Blue Surfaces */
+  --color-cream-50: #ffffff;
+  --color-cream-100: #f4fafc;
+  --color-cream-200: #e6f5fa;
+  --color-cream-300: #cfeaf3;
+  --color-beige-50: #ffffff;
+  --color-beige-100: #f4fafc;
+  --color-beige-200: #e6f5fa;
+  --color-beige-300: #cfeaf3;
 
-  /* 🧈 Butter mapped to warm light cream */
-  --color-butter-50: #fdfbf7;
-  --color-butter-100: #faf6ed;
-  --color-butter-200: #f4efdf;
-  --color-butter-300: #ece4cd;
-  --color-butter-400: #e2d6b7;
+  /* 🤍 Butter mapped to Crisp White / Soft Ice-Blue */
+  --color-butter-50: #ffffff;
+  --color-butter-100: #f4fafc;
+  --color-butter-200: #e6f5fa;
+  --color-butter-300: #cfeaf3;
+  --color-butter-400: #98d5e7;
   --color-butter-500: #15aec0;
-  --color-butter-600: #0f8e9d;
+  --color-butter-600: #0180a1;
 
-  /* 🩵 Coral Mapped to Teal */
-  --color-coral-50: #f0fafb;
-  --color-coral-100: #dcf5f7;
-  --color-coral-200: #cff0f3;
-  --color-coral-300: #9be1e9;
-  --color-coral-400: #53c9d7;
-  --color-coral-500: #15aec0;
-  --color-coral-600: #0f8e9d;
-  --color-coral-700: #10727e;
+  /* 🌊 Coral mapped to Logo Blue & Dark Blue */
+  --color-coral-50: #f3fafc;
+  --color-coral-100: #e2f5f9;
+  --color-coral-200: #c8ecf4;
+  --color-coral-300: #98d5e7;
+  --color-coral-400: #15aec0;
+  --color-coral-500: #0180a1;
+  --color-coral-600: #003a6c;
+  --color-coral-700: #002a52;
 
-  /* 🩵 Cyan mapped to Teal */
-  --color-cyan-50: #f0fafb;
-  --color-cyan-100: #dcf5f7;
-  --color-cyan-200: #cff0f3;
-  --color-cyan-300: #9be1e9;
-  --color-cyan-400: #53c9d7;
+  /* 🩵 Cyan mapped to Original Teal & Logo Blue */
+  --color-cyan-50: #f3fafc;
+  --color-cyan-100: #e2f5f9;
+  --color-cyan-200: #c8ecf4;
+  --color-cyan-300: #98d5e7;
+  --color-cyan-400: #4cc0d2;
   --color-cyan-500: #15aec0;
-  --color-cyan-600: #0f8e9d;
-  --color-cyan-700: #10727e;
-  --color-cyan-800: #135c66;
-  --color-cyan-900: #144d55;
+  --color-cyan-600: #0180a1;
+  --color-cyan-700: #016986;
+  --color-cyan-800: #003a6c;
+  --color-cyan-900: #002648;
 
-  /* 🩵 Turquoise mapped to Teal */
-  --color-turquoise-50: #f0fafb;
-  --color-turquoise-100: #dcf5f7;
-  --color-turquoise-200: #cff0f3;
-  --color-turquoise-300: #9be1e9;
-  --color-turquoise-400: #53c9d7;
+  /* 🩵 Turquoise mapped to Original Teal & Logo Blue */
+  --color-turquoise-50: #f3fafc;
+  --color-turquoise-100: #e2f5f9;
+  --color-turquoise-200: #c8ecf4;
+  --color-turquoise-300: #98d5e7;
+  --color-turquoise-400: #4cc0d2;
   --color-turquoise-500: #15aec0;
-  --color-turquoise-600: #0f8e9d;
-  --color-turquoise-700: #10727e;
-  --color-turquoise-800: #135c66;
-  --color-turquoise-900: #144d55;
-  --color-turquoise-950: #083238;
+  --color-turquoise-600: #0180a1;
+  --color-turquoise-700: #016986;
+  --color-turquoise-800: #003a6c;
+  --color-turquoise-900: #003a6c;
+  --color-turquoise-950: #002648;
 
   /* Brand Accents */
   --color-praso-cyan: #15aec0;
   --color-praso-teal: #15aec0;
-  --color-praso-peach: #15aec0;
+  --color-praso-blue: #0180a1;
+  --color-praso-navy: #003a6c;
+  --color-praso-peach: #0180a1;
 
-  /* ☕ Neutral Dark Text (Warm Espresso for high readability) */
-  --color-plum-50: #fdfbf7;
-  --color-plum-100: #faf6ed;
-  --color-plum-200: #f4efdf;
-  --color-plum-300: #ded7ce;
-  --color-plum-400: #8a827d;
-  --color-plum-500: #6b635f;
-  --color-plum-600: #544d49;
-  --color-plum-700: #423b37;
-  --color-plum-800: #332d2a;
-  --color-plum-900: #25201d;
-  --color-plum-950: #191513;
+  /* 🌊 Neutral Dark Text — Logo Dark Blue (#003a6c) */
+  --color-plum-50: #ffffff;
+  --color-plum-100: #f4fafc;
+  --color-plum-200: #e2f0f7;
+  --color-plum-300: #bfd7e6;
+  --color-plum-400: #6b8fae;
+  --color-plum-500: #497296;
+  --color-plum-600: #295884;
+  --color-plum-700: #114777;
+  --color-plum-800: #003a6c;
+  --color-plum-900: #003a6c;
+  --color-plum-950: #002344;
 
   /* Neutrals */
   --color-offwhite: #ffffff;
-  --color-warm-brown: #25201d;
+  --color-warm-brown: #003a6c;
 
   /* Typography */
   --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -116,8 +118,8 @@
 }
 
 body {
-  background-color: #fdfbf7;
-  color: #25201d;
+  background-color: #ffffff;
+  color: #003a6c;
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
@@ -135,7 +137,7 @@ body {
   h5,
   h6 {
     font-weight: 700;
-    color: #25201d;
+    color: #003a6c;
   }
 }
 
@@ -157,7 +159,7 @@ html {
 /* ─── Focus Styles ───────────────────────────────────────────────────────── */
 
 :focus-visible {
-  outline: 2px solid #15aec0;
+  outline: 2px solid #0180a1;
   outline-offset: 2px;
 }
 
@@ -170,8 +172,8 @@ select:focus-visible {
 /* ─── Selection ──────────────────────────────────────────────────────────── */
 
 ::selection {
-  background-color: #cff0f3;
-  color: #10727e;
+  background-color: #98d5e7;
+  color: #003a6c;
 }
 
 /* ─── Scrollbar (subtle) ─────────────────────────────────────────────────── */
@@ -415,20 +417,20 @@ select:focus-visible {
 }
 
 /* ─── Minutely Rounded Buttons (Rectangular Action Triggers & CTAs) ──────── */
-button:not(.rounded-full):not([class*="rounded-full"]):not(.keep-round):not(.btn-circle),
-[role="button"]:not(.rounded-full):not([class*="rounded-full"]):not(.keep-round):not(.btn-circle),
-.btn:not(.rounded-full):not([class*="rounded-full"]):not(.btn-circle),
-.btn-primary:not(.rounded-full):not([class*="rounded-full"]),
-.btn-secondary:not(.rounded-full):not([class*="rounded-full"]),
-a[class*="bg-teal"]:not(.rounded-full):not([class*="rounded-full"]),
-a[class*="bg-peach"]:not(.rounded-full):not([class*="rounded-full"]),
-a[class*="bg-plum"]:not(.rounded-full):not([class*="rounded-full"]),
-a[class*="bg-coral"]:not(.rounded-full):not([class*="rounded-full"]),
-a[class*="bg-cyan"]:not(.rounded-full):not([class*="rounded-full"]),
-a[class*="bg-turquoise"]:not(.rounded-full):not([class*="rounded-full"]),
-a[class*="px-"][class*="py-"][class*="border"]:not(.rounded-full):not([class*="rounded-full"]),
-input[type="button"]:not(.rounded-full):not([class*="rounded-full"]),
-input[type="submit"]:not(.rounded-full):not([class*="rounded-full"]),
-input[type="reset"]:not(.rounded-full):not([class*="rounded-full"]) {
+button:not(.rounded-full):not([class*="rounded-full"]):not(.keep-round):not(.btn-circle):not(.rounded-none),
+[role="button"]:not(.rounded-full):not([class*="rounded-full"]):not(.keep-round):not(.btn-circle):not(.rounded-none),
+.btn:not(.rounded-full):not([class*="rounded-full"]):not(.btn-circle):not(.rounded-none),
+.btn-primary:not(.rounded-full):not([class*="rounded-full"]):not(.rounded-none),
+.btn-secondary:not(.rounded-full):not([class*="rounded-full"]):not(.rounded-none),
+a[class*="bg-teal"]:not(.rounded-full):not([class*="rounded-full"]):not(.rounded-none),
+a[class*="bg-peach"]:not(.rounded-full):not([class*="rounded-full"]):not(.rounded-none),
+a[class*="bg-plum"]:not(.rounded-full):not([class*="rounded-full"]):not(.rounded-none),
+a[class*="bg-coral"]:not(.rounded-full):not([class*="rounded-full"]):not(.rounded-none),
+a[class*="bg-cyan"]:not(.rounded-full):not([class*="rounded-full"]):not(.rounded-none),
+a[class*="bg-turquoise"]:not(.rounded-full):not([class*="rounded-full"]):not(.rounded-none),
+a[class*="px-"][class*="py-"][class*="border"]:not(.rounded-full):not([class*="rounded-full"]):not(.rounded-none),
+input[type="button"]:not(.rounded-full):not([class*="rounded-full"]):not(.rounded-none),
+input[type="submit"]:not(.rounded-full):not([class*="rounded-full"]):not(.rounded-none),
+input[type="reset"]:not(.rounded-full):not([class*="rounded-full"]):not(.rounded-none) {
   border-radius: 4px !important;
 }

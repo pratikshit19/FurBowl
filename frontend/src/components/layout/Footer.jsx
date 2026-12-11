@@ -78,7 +78,7 @@ export default function Footer() {
 
               {submitted ? (
                 <div className="bg-white/25 backdrop-blur-md border border-white/40 rounded-full px-5 py-3 text-xs sm:text-sm font-bold flex items-center justify-center lg:justify-start gap-2.5 max-w-md mx-auto lg:mx-0 shadow-lg !text-white" style={{ color: '#ffffff' }}>
-                  <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+                  <CheckCircle2 className="w-5 h-5 text-white shrink-0" />
                   <span>Welcome to the pack! Check your inbox for 15% off.</span>
                 </div>
               ) : (
@@ -97,7 +97,7 @@ export default function Footer() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="bg-peach-500 hover:bg-peach-600 !text-white font-bold text-xs sm:text-sm px-5 sm:px-7 py-3 sm:py-3.5 transition-all shrink-0 cursor-pointer shadow-none text-center rounded-none"
+                    className="bg-[#0180a1] hover:bg-[#003a6c] !text-white font-bold text-xs sm:text-sm px-5 sm:px-7 py-3 sm:py-3.5 transition-all shrink-0 cursor-pointer shadow-none text-center rounded-none"
                     style={{ color: '#ffffff' }}
                   >
                     {submitting ? 'Joining…' : 'Join the pack'}

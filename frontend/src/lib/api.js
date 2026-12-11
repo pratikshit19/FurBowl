@@ -11,67 +11,150 @@ export function getApiBaseUrl() {
   return CLOUD_API_URL;
 }
 
+const SKIP_REFRESH_ENDPOINTS = new Set([
+  '/auth/login',
+  '/auth/register',
+  '/auth/refresh',
+  '/auth/verify-otp',
+  '/auth/verify-email-otp',
+  '/auth/reset-password',
+  '/auth/google',
+]);
+
+let refreshPromise = null;
+
+async function attemptTokenRefresh(baseUrls) {
+  if (refreshPromise) return refreshPromise;
+
+  refreshPromise = (async () => {
+    for (const base of baseUrls) {
+      try {
+        const res = await fetch(`${base}/auth/refresh`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          signal: AbortSignal.timeout(10000),
+        });
+        if (!res.ok) {
+          if (res.status === 401) return null;
+          continue;
+        }
+        const data = await res.json().catch(() => null);
+        if (data?.token && data?.user) {
+          const { default: useAuthStore } = await import('@/store/authStore');
+          useAuthStore.getState().setUser(data.user, data.token);
+          return data.token;
+        }
+      } catch (_) {}
+    }
+    return null;
+  })().finally(() => {
+    refreshPromise = null;
+  });
+
+  return refreshPromise;
+}
+
+function getStoredToken() {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = localStorage.getItem('furbowl-auth');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return parsed?.state?.token || null;
+    }
+  } catch (_) {}
+  return null;
+}
+
 /**
  * Centralized API client for making requests to the backend.
- * Automatically supports both development (localhost with cloud failover) and production.
+ * Supports automatic token refresh on 401 and timeout resilience.
  */
 export async function apiFetch(endpoint, options = {}) {
-  const isLocal = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+  const isStandaloneNextDev =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') &&
+    window.location.port === '3000';
   const baseUrls = CLOUD_API_URL.startsWith('/')
-    ? (isLocal ? [CLOUD_API_URL, LOCAL_API_URL] : [CLOUD_API_URL])
-    : (isLocal ? [LOCAL_API_URL, CLOUD_API_URL] : [CLOUD_API_URL]);
+    ? (isStandaloneNextDev ? [CLOUD_API_URL, LOCAL_API_URL] : [CLOUD_API_URL])
+    : (isStandaloneNextDev ? [LOCAL_API_URL, CLOUD_API_URL] : [CLOUD_API_URL]);
 
-  let authToken = options.token;
-  if (!authToken && typeof window !== 'undefined') {
-    try {
-      const raw = localStorage.getItem('furbowl-auth');
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        authToken = parsed?.state?.token;
+  const execute = async (overrideToken) => {
+    const authToken = overrideToken || options.token || getStoredToken();
+    const config = {
+      headers: {
+        'Content-Type': 'application/json',
+        ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
+        ...options.headers,
+      },
+      credentials: 'include',
+      ...options,
+    };
+
+    if (options.body instanceof FormData) {
+      delete config.headers['Content-Type'];
+    }
+
+    let lastError = null;
+
+    for (const base of baseUrls) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => {
+        controller.abort(new DOMException('Request timed out', 'AbortError'));
+      }, 15000);
+
+      try {
+        const response = await fetch(`${base}${endpoint}`, {
+          ...config,
+          signal: options.signal || controller.signal,
+        });
+
+        if (!response.ok) {
+          const error = await response.json().catch(() => ({
+            error: 'An unexpected error occurred',
+          }));
+          throw new ApiError(error.error || 'Request failed', response.status, error);
+        }
+
+        if (response.status === 204) return null;
+        return response.json();
+      } catch (err) {
+        if (err instanceof ApiError) throw err;
+        lastError =
+          err?.name === 'AbortError' || String(err?.message || '').toLowerCase().includes('abort')
+            ? new Error('Request timed out. Please try again.')
+            : err;
+      } finally {
+        clearTimeout(timer);
       }
-    } catch (_) {}
-  }
+    }
 
-  const config = {
-    headers: {
-      'Content-Type': 'application/json',
-      ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
-      ...options.headers,
-    },
-    credentials: 'include', // Send cookies for auth
-    ...options,
+    throw lastError || new Error('Failed to connect to API server');
   };
 
-  // Don't set Content-Type for FormData (file uploads)
-  if (options.body instanceof FormData) {
-    delete config.headers['Content-Type'];
-  }
+  try {
+    return await execute();
+  } catch (err) {
+    const shouldRefresh =
+      err instanceof ApiError &&
+      err.status === 401 &&
+      !options._retried &&
+      !SKIP_REFRESH_ENDPOINTS.has(endpoint.split('?')[0]);
 
-  let lastError = null;
-
-  for (const base of baseUrls) {
-    try {
-      const response = await fetch(`${base}${endpoint}`, config);
-
-      if (!response.ok) {
-        const error = await response.json().catch(() => ({
-          error: 'An unexpected error occurred',
-        }));
-        throw new ApiError(error.error || 'Request failed', response.status, error);
+    if (shouldRefresh && typeof window !== 'undefined') {
+      const newToken = await attemptTokenRefresh(baseUrls);
+      if (newToken) {
+        return apiFetch(endpoint, { ...options, token: newToken, _retried: true });
       }
-
-      // Handle 204 No Content
-      if (response.status === 204) return null;
-
-      return response.json();
-    } catch (err) {
-      lastError = err;
-      // If server responded with an application error (4xx/5xx), don't retry alternate URL
-      if (err instanceof ApiError) throw err;
+      // Refresh failed: clear expired local session cleanly
+      if (getStoredToken()) {
+        const { default: useAuthStore } = await import('@/store/authStore');
+        useAuthStore.getState().logout();
+      }
     }
+    throw err;
   }
-
-  throw lastError || new Error('Failed to connect to API server');
 }
 
 class ApiError extends Error {
@@ -110,8 +193,14 @@ export const api = {
   // Auth
   sendOtp: (phone) => apiFetch('/auth/send-otp', { method: 'POST', body: JSON.stringify({ phone }) }),
   verifyOtp: (phone, otp) => apiFetch('/auth/verify-otp', { method: 'POST', body: JSON.stringify({ phone, otp }) }),
+  sendEmailOtp: (email) => apiFetch('/auth/send-email-otp', { method: 'POST', body: JSON.stringify({ email }) }),
+  verifyEmailOtp: (email, otp) => apiFetch('/auth/verify-email-otp', { method: 'POST', body: JSON.stringify({ email, otp }) }),
+  forgotPassword: (email) => apiFetch('/auth/forgot-password', { method: 'POST', body: JSON.stringify({ email }) }),
+  resetPassword: (data) => apiFetch('/auth/reset-password', { method: 'POST', body: JSON.stringify(data) }),
   register: (data) => apiFetch('/auth/register', { method: 'POST', body: JSON.stringify(data) }),
   login: (data) => apiFetch('/auth/login', { method: 'POST', body: JSON.stringify(data) }),
+  googleAuth: (payload) => apiFetch('/auth/google', { method: 'POST', body: JSON.stringify(payload) }),
+  refresh: () => apiFetch('/auth/refresh', { method: 'POST' }),
   logout: () => apiFetch('/auth/logout', { method: 'POST' }),
   getMe: () => apiFetch('/auth/me'),
   updateProfile: (data) => apiFetch('/auth/profile', { method: 'PUT', body: JSON.stringify(data) }),

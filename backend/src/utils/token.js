@@ -35,3 +35,12 @@ export function verifyAccessToken(token) {
   return jwt.verify(token, secret);
 }
 
+/**
+ * Verify a JWT refresh token
+ */
+export function verifyRefreshToken(token) {
+  const secret = process.env.JWT_SECRET || 'furbowlisthebest';
+  const refreshSecret = process.env.JWT_REFRESH_SECRET || secret || 'furbowlisthebestoutthere';
+  return jwt.verify(token, refreshSecret);
+}
+

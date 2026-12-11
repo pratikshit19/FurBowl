@@ -132,8 +132,8 @@ export default function ProductCard({ product, priority = false }) {
         </button>
       </Link>
 
-      {/* Info & Action Body */}
-      <div className="p-4 flex-1 flex flex-col justify-between">
+      {/* Info Body */}
+      <div className="px-4 pt-4 pb-3 flex-1 flex flex-col justify-between">
         <div>
           {/* Product Title */}
           <Link href={`/shop/${product.slug}`}>
@@ -150,62 +150,61 @@ export default function ProductCard({ product, priority = false }) {
           )}
         </div>
 
-        {/* Price & Action Button Footer */}
-        <div className="border-t border-plum-900/5 pt-2 mt-1 flex flex-col gap-2">
-          <div>
-            {primaryVariant ? (
-              <div className="flex items-baseline gap-1.5">
-                <span className="text-lg font-normal text-plum-900 leading-none">
-                  {formatPrice(primaryVariant.sellingPrice)}
-                </span>
-                {hasDiscount && (
-                  <span className="text-xs text-plum-900/30 line-through font-normal">
-                    {formatPrice(primaryVariant.mrp)}
-                  </span>
-                )}
-              </div>
-            ) : (
-              <span className="text-xs text-plum-900/30 font-normal">Price unavailable</span>
-            )}
-          </div>
-
-          {isHydrated && currentQty > 0 ? (
-            <div className="flex items-center justify-between bg-coral-500 text-white rounded-sm shadow-sm h-9 w-full overflow-hidden font-bold text-xs select-none">
-              <button
-                type="button"
-                onClick={handleDecrement}
-                className="w-9 h-full flex items-center justify-center hover:bg-coral-600 active:scale-90 transition-all cursor-pointer"
-                aria-label="Decrease quantity"
-              >
-                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M18 12H6" />
-                </svg>
-              </button>
-              <span className="flex-1 text-center font-extrabold text-xs">
-                {currentQty}
+        {/* Price */}
+        <div className="border-t border-plum-900/5 pt-2 mt-1">
+          {primaryVariant ? (
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-lg font-normal text-plum-900 leading-none">
+                {formatPrice(primaryVariant.sellingPrice)}
               </span>
-              <button
-                type="button"
-                onClick={handleIncrement}
-                className="w-9 h-full flex items-center justify-center hover:bg-coral-600 active:scale-90 transition-all cursor-pointer"
-                aria-label="Increase quantity"
-              >
-                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-                </svg>
-              </button>
+              {hasDiscount && (
+                <span className="text-xs text-plum-900/30 line-through font-normal">
+                  {formatPrice(primaryVariant.mrp)}
+                </span>
+              )}
             </div>
           ) : (
-            <button
-              type="button"
-              onClick={handleAddToCart}
-              className="w-full flex items-center justify-center gap-1.5 py-2 h-9 rounded-sm text-xs font-bold transition-all shadow-sm active:scale-95 bg-coral-500 hover:bg-coral-600 text-white shadow-coral-500/15 cursor-pointer"
-            >
-              <span>+ Add</span>
-            </button>
+            <span className="text-xs text-plum-900/30 font-normal">Price unavailable</span>
           )}
         </div>
       </div>
+
+      {/* Edge-to-Edge Action Button Footer */}
+      {isHydrated && currentQty > 0 ? (
+        <div className="flex items-center justify-between bg-coral-500 text-white rounded-none h-10 w-full overflow-hidden font-bold text-xs select-none">
+          <button
+            type="button"
+            onClick={handleDecrement}
+            className="w-10 h-full flex items-center justify-center hover:bg-coral-600 active:scale-90 transition-all cursor-pointer rounded-none"
+            aria-label="Decrease quantity"
+          >
+            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M18 12H6" />
+            </svg>
+          </button>
+          <span className="flex-1 text-center font-extrabold text-xs">
+            {currentQty}
+          </span>
+          <button
+            type="button"
+            onClick={handleIncrement}
+            className="w-10 h-full flex items-center justify-center hover:bg-coral-600 active:scale-90 transition-all cursor-pointer rounded-none"
+            aria-label="Increase quantity"
+          >
+            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+          </button>
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={handleAddToCart}
+          className="w-full flex items-center justify-center gap-1.5 py-2.5 h-10 rounded-none text-xs font-bold transition-all active:scale-98 bg-coral-500 hover:bg-coral-600 text-white cursor-pointer"
+        >
+          <span>+ Add</span>
+        </button>
+      )}
     </div>
   );
 }

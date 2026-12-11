@@ -92,7 +92,7 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
   };
 
   return (
-    <div className="relative w-full h-full overflow-hidden select-none bg-[#fdf3e2] flex items-center">
+    <div className="relative w-full h-full overflow-hidden select-none bg-[#f3fafc] flex items-center">
       {/* ─── 1. SEAMLESS STUDIO BACKDROP (BACKGROUND LAYER, Z-0) ─── */}
       <div className="absolute inset-0 z-0 pointer-events-none select-none">
         {/* Desktop 3:1 Studio Backdrop */}
@@ -122,17 +122,17 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
         <div className="relative w-full h-full flex items-center justify-center">
           {/* Wheel 3D Stand Foot behind wheel */}
           <div
-            className="absolute bottom-[-14%] left-1/2 -translate-x-1/2 w-[30%] h-[18%] bg-[#31102f] rounded-b-xl shadow-lg border border-[#31102f]/80 pointer-events-none z-0"
+            className="absolute bottom-[-14%] left-1/2 -translate-x-1/2 w-[30%] h-[18%] bg-[#003a6c] rounded-b-xl shadow-lg border border-[#003a6c]/80 pointer-events-none z-0"
             style={{
               clipPath: 'polygon(15% 0%, 85% 0%, 100% 100%, 0% 100%)',
             }}
           />
 
           {/* Outer Plum Rim with Crisp White Bevel */}
-          <div className="absolute inset-0 rounded-full bg-[#31102f] shadow-[0_12px_32px_rgba(49,16,47,0.3)] pointer-events-none z-5 border-[4px] border-white/95 ring-1 ring-black/10" />
+          <div className="absolute inset-0 rounded-full bg-[#003a6c] shadow-[0_12px_32px_rgba(49,16,47,0.3)] pointer-events-none z-5 border-[4px] border-white/95 ring-1 ring-black/10" />
 
           {/* Thin inner cream ring */}
-          <div className="absolute inset-[1.6%] rounded-full bg-[#fffaf0] pointer-events-none z-6" />
+          <div className="absolute inset-[1.6%] rounded-full bg-[#ffffff] pointer-events-none z-6" />
 
           {/* Top Pointer Pin (Plum with white core at 12 o'clock) */}
           <div
@@ -145,7 +145,7 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
             <svg viewBox="0 0 40 54" fill="none" className="w-full h-auto">
               <path
                 d="M20 52 C20 52, 38 31, 38 19 C38 8.5 29.9 0 20 0 C10.1 0 2 8.5 2 19 C2 31, 20 52, 20 52 Z"
-                fill="#31102f"
+                fill="#003a6c"
                 stroke="#ffffff"
                 strokeWidth="3.5"
                 strokeLinejoin="round"
@@ -169,15 +169,15 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
               <defs>
                 <linearGradient id="svgSliceTeal" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stopColor="#15aec0" />
-                  <stop offset="100%" stopColor="#0f8e9d" />
+                  <stop offset="100%" stopColor="#15aec0" />
                 </linearGradient>
                 <linearGradient id="svgSliceCoral" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#10727e" />
-                  <stop offset="100%" stopColor="#0a515a" />
+                  <stop offset="0%" stopColor="#0180a1" />
+                  <stop offset="100%" stopColor="#003a6c" />
                 </linearGradient>
                 <linearGradient id="svgSliceYellow" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#fff2b9" />
-                  <stop offset="100%" stopColor="#f7d96f" />
+                  <stop offset="0%" stopColor="#ffffff" />
+                  <stop offset="100%" stopColor="#dcf5f7" />
                 </linearGradient>
               </defs>
 
@@ -214,14 +214,14 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
                       ? 'url(#svgSliceCoral)'
                       : 'url(#svgSliceYellow)';
 
-                const textFill = i === 2 || i === 5 ? '#31102f' : '#ffffff';
+                const textFill = i === 2 || i === 5 ? '#003a6c' : '#ffffff';
 
                 return (
                   <g key={i}>
                     <path
                       d={`M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 0 1 ${x2} ${y2} Z`}
                       fill={fill}
-                      stroke="#fffaf0"
+                      stroke="#ffffff"
                       strokeWidth="3"
                       suppressHydrationWarning
                     />
@@ -272,7 +272,7 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
                     y1="200"
                     x2={x}
                     y2={y}
-                    stroke="#fffaf0"
+                    stroke="#ffffff"
                     strokeWidth="3.5"
                   />
                 );
@@ -289,7 +289,7 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
             style={{
               width: '28%',
               height: '28%',
-              background: '#31102f',
+              background: '#003a6c',
               boxShadow: '0 5px 15px rgba(49,16,47,0.35), inset 0 2px 4px rgba(255,255,255,0.2)',
             }}
             title="Click to Spin!"
@@ -324,13 +324,13 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
           </div>
 
           {/* Headline: Spin to Save! */}
-          <h2 className="text-xl sm:text-3xl md:text-[2.75rem] lg:text-[3.35rem] xl:text-[3.7rem] font-black text-[#31102f] leading-[0.95] tracking-tight">
+          <h2 className="text-xl sm:text-3xl md:text-[2.75rem] lg:text-[3.35rem] xl:text-[3.7rem] font-black text-[#003a6c] leading-[0.95] tracking-tight">
             Spin to Save!
           </h2>
 
           {/* Subheading: Up to 25% OFF */}
           <div className="flex items-center gap-1.5 sm:gap-2 mt-0.5 sm:mt-1.5 md:mt-2">
-            <span className="text-sm sm:text-xl md:text-[2.05rem] lg:text-[2.6rem] font-black text-[#31102f] uppercase tracking-tight leading-none">
+            <span className="text-sm sm:text-xl md:text-[2.05rem] lg:text-[2.6rem] font-black text-[#003a6c] uppercase tracking-tight leading-none">
               Up to <span className="text-[#15aec0]">25% OFF</span>
             </span>
             <div className="flex flex-col gap-0.5 sm:gap-1 items-start ml-0.5">
@@ -340,7 +340,7 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
           </div>
 
           {/* Description Paragraph */}
-          <p className="text-[9px] sm:text-xs md:text-sm lg:text-[0.95rem] text-[#31102f]/80 font-medium mt-1 sm:mt-2 md:mt-3 leading-tight sm:leading-snug max-w-sm md:max-w-md">
+          <p className="text-[9px] sm:text-xs md:text-sm lg:text-[0.95rem] text-[#003a6c]/80 font-medium mt-1 sm:mt-2 md:mt-3 leading-tight sm:leading-snug max-w-sm md:max-w-md">
             Every spin wins! Unlock exclusive discounts & free shipping.
           </p>
 
@@ -369,7 +369,7 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
 
             <Link
               href="/shop"
-              className="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2.5 md:py-3 border border-[#31102f]/30 bg-white/90 hover:bg-white text-[#31102f] font-bold text-[9px] sm:text-xs md:text-sm uppercase tracking-wider transition-all shadow-xs hover:border-[#31102f]"
+              className="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2.5 md:py-3 border border-[#003a6c]/30 bg-white/90 hover:bg-white text-[#003a6c] font-bold text-[9px] sm:text-xs md:text-sm uppercase tracking-wider transition-all shadow-xs hover:border-[#003a6c]"
             >
               <span>Shop Meals</span>
             </Link>
@@ -379,21 +379,21 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
           <div className="hidden md:grid mt-4 sm:mt-6 w-full grid-cols-4 gap-2 sm:gap-3">
             {/* 1. Human Grade Ingredients */}
             <div className="flex flex-col items-center text-center gap-1">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#dff4d8] flex items-center justify-center shadow-xs">
-                <svg viewBox="0 0 24 24" className="w-4 h-4 sm:w-5 sm:h-5 text-[#42a85f]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-[#15aec0]/25 flex items-center justify-center shadow-xs">
+                <svg viewBox="0 0 24 24" className="w-4 h-4 sm:w-5 sm:h-5 text-[#0180a1]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M20 4c-8 .5-13 4-13 10 0 3 2 5 5 5 6 0 9-6 8-15Z" />
                   <path d="M4 21c2-5 6-8 11-10" />
                 </svg>
               </div>
-              <span className="text-[8px] sm:text-[9.5px] font-bold leading-tight text-[#31102f]">
+              <span className="text-[8px] sm:text-[9.5px] font-bold leading-tight text-[#003a6c]">
                 Human Grade<br />Ingredients
               </span>
             </div>
 
             {/* 2. Balanced Nutrition */}
             <div className="flex flex-col items-center text-center gap-1">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#fff0c9] flex items-center justify-center shadow-xs">
-                <svg viewBox="0 0 24 24" className="w-4 h-4 sm:w-5 sm:h-5 text-[#eea52b]" fill="currentColor">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-[#0180a1]/25 flex items-center justify-center shadow-xs">
+                <svg viewBox="0 0 24 24" className="w-4 h-4 sm:w-5 sm:h-5 text-[#003a6c]" fill="currentColor">
                   <circle cx="8" cy="7" r="2.2" />
                   <circle cx="16" cy="7" r="2.2" />
                   <circle cx="5" cy="12" r="1.8" />
@@ -401,21 +401,21 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
                   <path d="M12 10c-3 0-5 2-5 5 0 2 2 3 5 3s5-1 5-3c0-3-2-5-5-5Z" />
                 </svg>
               </div>
-              <span className="text-[8px] sm:text-[9.5px] font-bold leading-tight text-[#31102f]">
+              <span className="text-[8px] sm:text-[9.5px] font-bold leading-tight text-[#003a6c]">
                 Balanced<br />Nutrition
               </span>
             </div>
 
             {/* 3. Free Shipping Above ₹499 */}
             <div className="flex flex-col items-center text-center gap-1">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#dff4d8] flex items-center justify-center shadow-xs">
-                <svg viewBox="0 0 24 24" className="w-4 h-4 sm:w-5 sm:h-5 text-teal-600" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-[#15aec0]/25 flex items-center justify-center shadow-xs">
+                <svg viewBox="0 0 24 24" className="w-4 h-4 sm:w-5 sm:h-5 text-[#15aec0]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z" />
                   <circle cx="7" cy="19" r="1.5" />
                   <circle cx="18" cy="19" r="1.5" />
                 </svg>
               </div>
-              <span className="text-[8px] sm:text-[9.5px] font-bold leading-tight text-[#31102f]">
+              <span className="text-[8px] sm:text-[9.5px] font-bold leading-tight text-[#003a6c]">
                 Free Shipping<br />Above ₹499
               </span>
             </div>
@@ -427,7 +427,7 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
                   <path d="M20.8 8.9c0 5.5-8.8 10.1-8.8 10.1S3.2 14.4 3.2 8.9A4.7 4.7 0 0 1 12 6.7a4.7 4.7 0 0 1 8.8 2.2Z" />
                 </svg>
               </div>
-              <span className="text-[8px] sm:text-[9.5px] font-bold leading-tight text-[#31102f]">
+              <span className="text-[8px] sm:text-[9.5px] font-bold leading-tight text-[#003a6c]">
                 Happier,<br />Healthier Dogs
               </span>
             </div>
@@ -464,7 +464,7 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
             </p>
 
             {/* Coupon Box */}
-            <div className="flex items-center justify-between bg-[#faf6ed] border-2 border-dashed border-teal-500/60 rounded-xl px-4 py-2.5 mb-4">
+            <div className="flex items-center justify-between bg-[#f3fafc] border-2 border-dashed border-[#0180a1]/50 rounded-xl px-4 py-2.5 mb-4">
               <div className="text-left">
                 <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Promo Code</span>
                 <span className="font-mono font-black text-lg sm:text-xl text-teal-700 tracking-wider">

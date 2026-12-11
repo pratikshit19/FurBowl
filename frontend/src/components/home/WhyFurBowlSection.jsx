@@ -10,7 +10,7 @@ const WHY_FURBOWL_CARDS = [
     id: 'fresh-ingredients',
     heading: 'Fresh, Real Ingredients',
     subheading: 'Real meat, fresh vegetables & wholesome superfoods — nothing artificial.',
-    bgColor: '#f0fafb',
+    bgColor: '#f3fafc',
     accentColor: '#15aec0',
     iconBg: '#15aec0',
     badge: '100% Whole Foods',
@@ -22,9 +22,9 @@ const WHY_FURBOWL_CARDS = [
     id: 'balanced-nutrition',
     heading: '0% Artificial Preservatives',
     subheading: 'Freshly cooked & flash-frozen. Zero synthetic chemicals or shelf-life extenders.',
-    bgColor: '#edf7f1',
-    accentColor: '#15aec0',
-    iconBg: '#15aec0',
+    bgColor: '#ffffff',
+    accentColor: '#0180a1',
+    iconBg: '#0180a1',
     badge: 'Steam-Cooked Fresh',
     image: '/images/why-furbowl/no-preservatives.jpg',
     objectPosition: 'object-[center_55%]',
@@ -34,9 +34,9 @@ const WHY_FURBOWL_CARDS = [
     id: 'human-grade',
     heading: '100% Human-Grade',
     subheading: 'Clean culinary kitchen standards. Food so safe and wholesome you could eat it.',
-    bgColor: '#f0fafb',
-    accentColor: '#0f8e9d',
-    iconBg: '#0f8e9d',
+    bgColor: '#f3fafc',
+    accentColor: '#003a6c',
+    iconBg: '#003a6c',
     badge: 'Table-Grade Quality',
     image: '/images/why-furbowl/human-grade.jpg',
     objectPosition: 'object-[center_50%]',
@@ -46,9 +46,9 @@ const WHY_FURBOWL_CARDS = [
     id: 'no-colours',
     heading: 'No Artificial Colours',
     subheading: 'Vibrant natural hues extracted purely from carrots, beets, spinach & turmeric.',
-    bgColor: '#eaf4f2',
-    accentColor: '#0c889a',
-    iconBg: '#0c889a',
+    bgColor: '#ffffff',
+    accentColor: '#0180a1',
+    iconBg: '#0180a1',
     badge: '0% Synthetic Dyes',
     image: '/images/why-furbowl/no-colours.jpg',
     objectPosition: 'object-center',
@@ -73,11 +73,11 @@ export default function WhyFurBowlSection() {
       <div className="container-main max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14 lg:mb-20 px-2">
-          <p className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#804a3e] mb-2 sm:mb-2.5">
+          <p className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#0180a1] mb-2 sm:mb-2.5">
             WHY PRASO?
           </p>
           <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-            <span className="text-[#0c889a] block sm:inline">Fresh Food,</span>{' '}
+            <span className="text-[#003a6c] block sm:inline">Fresh Food,</span>{' '}
             <span className="text-[#15aec0] block sm:inline">Made the Praso way</span>
           </h2>
           <p className="mt-2.5 sm:mt-3 text-xs sm:text-sm text-plum-900/65 font-normal max-w-lg mx-auto leading-relaxed">
@@ -128,10 +128,10 @@ export default function WhyFurBowlSection() {
                   >
                     {card.icon}
                   </div>
-                  <h3 className="font-semibold text-base sm:text-lg text-[#2d1723] tracking-tight leading-snug mt-3 sm:mt-3.5 group-hover:text-plum-950 transition-colors">
+                  <h3 className="font-semibold text-base sm:text-lg text-[#003a6c] tracking-tight leading-snug mt-3 sm:mt-3.5 group-hover:text-[#0180a1] transition-colors">
                     {card.heading}
                   </h3>
-                  <p className="text-xs sm:text-[12.5px] text-[#422834]/80 font-normal leading-relaxed mt-1 sm:mt-1.5">
+                  <p className="text-xs sm:text-[12.5px] text-[#003a6c]/75 font-normal leading-relaxed mt-1 sm:mt-1.5">
                     {card.subheading}
                   </p>
                 </div>
@@ -174,7 +174,7 @@ export default function WhyFurBowlSection() {
                 }
               }}
               aria-label={`Go to slide ${i + 1}`}
-              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${activeIndex === i ? 'w-5 bg-[#0c889a]' : 'w-1.5 bg-[#0c889a]/25'
+              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${activeIndex === i ? 'w-5 bg-[#0180a1]' : 'w-1.5 bg-[#0180a1]/25'
                 }`}
             />
           ))}

@@ -39,9 +39,10 @@ async function getTransporter() {
  * Send an OTP email to the given address.
  * @param {string} to  - recipient email
  * @param {string} otp - 6-digit OTP code
+ * @param {'login'|'reset'} [purpose='login'] - OTP purpose
  * @returns {{ success: boolean, error?: string, previewUrl?: string }}
  */
-export async function sendOtpEmail(to, otp) {
+export async function sendOtpEmail(to, otp, purpose = 'login') {
   const transporter = await getTransporter();
 
   if (!transporter) {
@@ -51,49 +52,58 @@ export async function sendOtpEmail(to, otp) {
     };
   }
 
+  const isReset = purpose === 'reset';
+  const subject = isReset
+    ? `${otp} — Reset your Praso password`
+    : `${otp} — Your Praso login code`;
+  const heading = isReset ? 'Reset your password' : 'Your login code';
+  const description = isReset
+    ? 'Use this code to reset your Praso account password. It expires in <strong>10 minutes</strong>.'
+    : 'Use this code to sign in to Praso. It expires in <strong>10 minutes</strong>.';
+
   try {
     const fromAddress = process.env.GMAIL_USER || 'support.praso@gmail.com';
 
     const info = await transporter.sendMail({
-      from: `"Praso 🐾" <${fromAddress}>`,
+      from: `"Praso" <${fromAddress}>`,
       to,
-      subject: `${otp} — Your Praso login code`,
-      text: `Your Praso verification code is: ${otp}\n\nValid for 10 minutes. Do not share it with anyone.\n\n– Praso Team`,
+      subject,
+      text: `Your Praso ${isReset ? 'password reset' : 'verification'} code is: ${otp}\n\nValid for 10 minutes. Do not share it with anyone.\n\n– Praso Team`,
       html: `<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/></head>
-<body style="margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#f5f5f5;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f5f5f5;padding:40px 16px;">
+<body style="margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#f4fafc;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4fafc;padding:40px 16px;">
     <tr><td align="center">
-      <table width="480" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,0.08);max-width:480px;width:100%;">
+      <table width="480" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 2px 16px rgba(0,58,108,0.08);max-width:480px;width:100%;">
         <!-- Header -->
         <tr>
           <td style="background:#15aec0;padding:28px 40px;text-align:center;">
-            <p style="margin:0;color:#fff;font-size:22px;font-weight:800;letter-spacing:-0.3px;">🐾 Praso</p>
-            <p style="margin:4px 0 0;color:rgba(255,255,255,0.8);font-size:12px;">Premium pet nutrition</p>
+            <p style="margin:0;color:#ffffff;font-size:22px;font-weight:800;letter-spacing:-0.3px;">Praso</p>
+            <p style="margin:4px 0 0;color:#ffffff;opacity:0.9;font-size:12px;">Goodness in every bowl</p>
           </td>
         </tr>
         <!-- Body -->
         <tr>
           <td style="padding:36px 40px 28px;">
-            <p style="margin:0 0 8px;font-size:18px;font-weight:700;color:#111;">Your login code</p>
-            <p style="margin:0 0 24px;font-size:14px;color:#666;line-height:1.6;">
-              Use this code to sign in to Praso. It expires in <strong>10 minutes</strong>.
+            <p style="margin:0 0 8px;font-size:18px;font-weight:700;color:#003a6c;">${heading}</p>
+            <p style="margin:0 0 24px;font-size:14px;color:#003a6c;opacity:0.75;line-height:1.6;">
+              ${description}
             </p>
             <!-- OTP Box -->
-            <div style="background:#f0fafb;border:2px solid #15aec0;border-radius:10px;padding:20px;text-align:center;margin-bottom:24px;">
-              <p style="margin:0 0 2px;font-size:11px;font-weight:600;color:#15aec0;letter-spacing:0.08em;text-transform:uppercase;">Verification Code</p>
-              <p style="margin:0;font-size:42px;font-weight:800;color:#111;letter-spacing:0.2em;font-family:'Courier New',monospace;">${otp}</p>
+            <div style="background:#f4fafc;border:2px solid #0180a1;border-radius:10px;padding:20px;text-align:center;margin-bottom:24px;">
+              <p style="margin:0 0 2px;font-size:11px;font-weight:700;color:#0180a1;letter-spacing:0.08em;text-transform:uppercase;">Verification Code</p>
+              <p style="margin:0;font-size:42px;font-weight:800;color:#003a6c;letter-spacing:0.2em;font-family:'Courier New',monospace;">${otp}</p>
             </div>
-            <p style="margin:0;font-size:12px;color:#999;line-height:1.6;">
-              🔒 Never share this code. Praso will never ask for it via call or message.
+            <p style="margin:0;font-size:12px;color:#003a6c;opacity:0.6;line-height:1.6;">
+              Never share this code. Praso will never ask for it via call or message.
             </p>
           </td>
         </tr>
         <!-- Footer -->
         <tr>
-          <td style="background:#fafafa;border-top:1px solid #f0f0f0;padding:16px 40px;text-align:center;">
-            <p style="margin:0;font-size:11px;color:#bbb;">© ${new Date().getFullYear()} Praso · <a href="https://praso.in" style="color:#15aec0;text-decoration:none;">praso.in</a></p>
+          <td style="background:#f4fafc;border-top:1px solid #e6f5fa;padding:16px 40px;text-align:center;">
+            <p style="margin:0;font-size:11px;color:#003a6c;opacity:0.65;">© ${new Date().getFullYear()} Praso · <a href="https://praso.in" style="color:#0180a1;text-decoration:none;">praso.in</a></p>
           </td>
         </tr>
       </table>

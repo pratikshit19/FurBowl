@@ -72,7 +72,7 @@ export default function WishlistPage() {
 
   if (!hydrated) {
     return (
-      <main className="min-h-[60vh] bg-[#fdfbf7] py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+      <main className="min-h-[60vh] bg-[#ffffff] py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
         <div className="container-main max-w-5xl mx-auto">
           <div className="animate-pulse space-y-6">
             <div className="h-8 bg-plum-900/10 rounded w-48 mx-auto sm:mx-0" />
@@ -88,7 +88,7 @@ export default function WishlistPage() {
   }
 
   return (
-    <main className="min-h-[70vh] bg-[#fdfbf7] py-10 sm:py-16 px-4 sm:px-6 lg:px-8">
+    <main className="min-h-[70vh] bg-[#ffffff] py-10 sm:py-16 px-4 sm:px-6 lg:px-8">
       <div className="container-main max-w-6xl mx-auto">
         
         {/* Breadcrumb */}
@@ -172,7 +172,7 @@ export default function WishlistPage() {
                 className="rounded-lg bg-white border border-plum-900/10 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between overflow-hidden group"
               >
                 {/* ─── Upper Image Area ─── */}
-                <div className="relative w-full h-[165px] sm:h-[230px] bg-[#faf6ed]/90 flex items-center justify-center overflow-hidden select-none border-b border-plum-900/5">
+                <div className="relative w-full h-[165px] sm:h-[230px] bg-[#f3fafc] flex items-center justify-center overflow-hidden select-none border-b border-plum-900/5">
                   
                   {/* Remove Button (Heart with active color or trash icon on hover) */}
                   <button
@@ -189,7 +189,7 @@ export default function WishlistPage() {
                   <div className="absolute top-2 left-2 z-20">
                     <span
                       className={`text-[9px] sm:text-[10.5px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-[3px] shadow-xs text-white ${
-                        item.isVeg ? 'bg-emerald-600' : 'bg-peach-500'
+                        item.isVeg ? 'bg-[#15aec0]' : 'bg-[#003a6c]'
                       }`}
                     >
                       {item.isVeg ? '100% Veg' : 'Real Meat'}
@@ -227,7 +227,7 @@ export default function WishlistPage() {
                 </div>
 
                 {/* ─── Lower Details Area ─── */}
-                <div className="p-2.5 sm:p-4 flex flex-col justify-between flex-1 bg-white">
+                <div className="p-2.5 sm:p-4 sm:pb-3 flex flex-col justify-between flex-1 bg-white">
                   <div>
                     <Link
                       href={`/shop/${item.slug}`}
@@ -243,7 +243,7 @@ export default function WishlistPage() {
                     )}
 
                     {/* Price */}
-                    <div className="flex items-baseline gap-1.5 sm:gap-2 mt-1 sm:mt-2 mb-1.5 sm:mb-2">
+                    <div className="flex items-baseline gap-1.5 sm:gap-2 mt-1 sm:mt-2">
                       <span className="text-sm sm:text-lg font-normal text-plum-900">
                         {formatPrice(item.price)}
                       </span>
@@ -254,30 +254,30 @@ export default function WishlistPage() {
                       )}
                     </div>
                   </div>
-
-                  {/* Move to Cart Action Button */}
-                  <button
-                    type="button"
-                    onClick={(e) => handleAddToCart(e, item)}
-                    className={`w-full py-2 sm:py-2.5 rounded text-xs sm:text-sm font-bold transition-all shadow-xs flex items-center justify-center gap-1.5 cursor-pointer active:scale-98 ${
-                      addedId === item.id
-                        ? 'bg-emerald-600 text-white'
-                        : 'bg-[#15aec0] hover:bg-[#0f8e9d] text-white shadow-sm'
-                    }`}
-                  >
-                    {addedId === item.id ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[3]" />
-                        <span>Added to Cart</span>
-                      </>
-                    ) : (
-                      <>
-                        <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                        <span>Move to Cart</span>
-                      </>
-                    )}
-                  </button>
                 </div>
+
+                {/* Edge-to-Edge Move to Cart Action Button */}
+                <button
+                  type="button"
+                  onClick={(e) => handleAddToCart(e, item)}
+                  className={`w-full py-2.5 sm:py-3 rounded-none text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-98 ${
+                    addedId === item.id
+                      ? 'bg-[#003a6c] text-white'
+                      : 'bg-[#0180a1] hover:bg-[#003a6c] text-white'
+                  }`}
+                >
+                  {addedId === item.id ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[3]" />
+                      <span>Added to Cart</span>
+                    </>
+                  ) : (
+                    <>
+                      <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                      <span>Move to Cart</span>
+                    </>
+                  )}
+                </button>
               </div>
             ))}
           </div>

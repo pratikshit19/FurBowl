@@ -1,18 +1,18 @@
-const buckets = new Map();
+import { incrementRateCounter } from '../utils/redis.js';
 
-/** A small safe default. Replace with a shared Redis limiter when scaling horizontally. */
+/** Rate limiter backed by Redis with automatic in-memory fallback. */
 export function rateLimit({ windowMs, max, key = (req) => req.ip }) {
-  return (req, res, next) => {
-    const now = Date.now();
-    const bucketKey = `${req.path}:${key(req)}`;
-    const bucket = buckets.get(bucketKey);
-    const active = !bucket || bucket.resetAt <= now ? { count: 0, resetAt: now + windowMs } : bucket;
-    active.count += 1;
-    buckets.set(bucketKey, active);
-    if (active.count > max) {
-      res.set('Retry-After', String(Math.ceil((active.resetAt - now) / 1000)));
-      return res.status(429).json({ error: 'Too many requests. Please try again shortly.' });
+  return async (req, res, next) => {
+    try {
+      const bucketKey = `rl:${req.path}:${key(req)}`;
+      const { count, resetAt } = await incrementRateCounter(bucketKey, windowMs);
+      if (count > max) {
+        res.set('Retry-After', String(Math.max(1, Math.ceil((resetAt - Date.now()) / 1000))));
+        return res.status(429).json({ error: 'Too many requests. Please try again shortly.' });
+      }
+      next();
+    } catch {
+      next();
     }
-    next();
   };
 }

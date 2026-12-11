@@ -203,14 +203,14 @@ export default function Header() {
                       <Link
                         href={link.href}
                         onClick={() => setProductsDropdownOpen(false)}
-                        className={`inline-flex items-center gap-1.5 text-[17.5px] xl:text-[18.5px] font-semibold transition-colors hover:text-peach-600 ${
-                          isActive || productsDropdownOpen ? 'text-peach-600' : 'text-plum-900'
+                        className={`inline-flex items-center gap-1.5 text-[17.5px] xl:text-[18.5px] font-semibold transition-colors hover:text-[#0180a1] ${
+                          isActive || productsDropdownOpen ? 'text-[#0180a1]' : 'text-[#003a6c]'
                         }`}
                       >
                         <span>{link.label}</span>
                         <svg
-                          className={`w-4 h-4 text-plum-900/50 transition-transform duration-200 ${
-                            productsDropdownOpen ? 'rotate-180 text-peach-600' : ''
+                          className={`w-4 h-4 text-[#003a6c]/50 transition-transform duration-200 ${
+                            productsDropdownOpen ? 'rotate-180 text-[#0180a1]' : ''
                           }`}
                           fill="none"
                           viewBox="0 0 24 24"
@@ -263,8 +263,8 @@ export default function Header() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`text-[17.5px] xl:text-[18.5px] font-semibold transition-colors hover:text-peach-600 ${
-                      isActive ? 'text-peach-600' : 'text-plum-900'
+                    className={`text-[17.5px] xl:text-[18.5px] font-semibold transition-colors hover:text-[#0180a1] ${
+                      isActive ? 'text-[#0180a1]' : 'text-[#003a6c]'
                     }`}
                   >
                     {link.label}
