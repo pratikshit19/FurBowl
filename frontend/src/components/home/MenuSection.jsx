@@ -160,7 +160,7 @@ export default function MenuSection() {
           <div
             ref={scrollRef}
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-            className="flex gap-4 sm:gap-5 lg:gap-6 overflow-x-auto pb-4 pt-1 px-1 scroll-smooth no-scrollbar [&::-webkit-scrollbar]:hidden snap-x snap-mandatory items-stretch"
+            className="flex gap-4 sm:gap-5 lg:gap-6 overflow-x-auto pb-4 pt-1 -mx-4 px-4 sm:mx-0 sm:px-0 scroll-pl-4 sm:scroll-pl-0 scroll-smooth no-scrollbar [&::-webkit-scrollbar]:hidden snap-x snap-mandatory items-stretch"
           >
             {PACKS.map((item) => (
               <div

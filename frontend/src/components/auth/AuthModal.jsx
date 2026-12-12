@@ -129,7 +129,7 @@ export default function AuthModal() {
       <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={closeAuthModal} />
 
       {/* Sheet / Modal */}
-      <div className="relative w-full sm:max-w-md bg-white sm:rounded-2xl rounded-t-3xl p-6 sm:p-8 shadow-2xl z-10 border border-[#003a6c]/10 animate-fade-in max-h-[95dvh] overflow-y-auto">
+      <div className="relative w-full sm:max-w-md bg-white sm:rounded-2xl rounded-t-3xl p-5 sm:p-8 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl z-10 border border-[#003a6c]/10 animate-fade-in max-h-[95dvh] overflow-y-auto">
         <button
           onClick={closeAuthModal}
           className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full text-[#003a6c]/45 hover:bg-[#f4fafc] hover:text-[#003a6c] transition-all cursor-pointer"

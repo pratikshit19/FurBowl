@@ -89,7 +89,7 @@ export const CORE_MEALS = [
     badge: 'Best Seller',
     accentColor: '#f0fafb',
     themeColor: '#15aec0',
-    image: '/images/products/chicken-harvest-front.jpg',
+    image: '/images/products/product boxes/chickenharvest-front.png',
     pouchOnly: '/images/products/only-chicken-harvest-front.jpg',
     dogType: 'Active & Everyday Pups',
     nutritionalInfo: {
@@ -142,7 +142,7 @@ export const CORE_MEALS = [
     badge: 'Classic Comfort',
     accentColor: '#f3fafc',
     themeColor: '#15aec0',
-    image: '/images/products/chicken-homestyle-front.jpg',
+    image: '/images/products/product boxes/chickenricefeast-front.png',
     pouchOnly: '/images/products/only-chicken-homestyle-front.jpg',
     dogType: 'Sensitive Stomach Pups',
     nutritionalInfo: {
@@ -197,7 +197,7 @@ export const CORE_MEALS = [
     badge: 'Superfood',
     accentColor: '#f3fafc',
     themeColor: '#0180a1',
-    image: '/images/products/golden-egg-quinoa-front.jpg',
+    image: '/images/products/product boxes/egg&ricefeast-front.png',
     pouchOnly: '/images/products/only-golden-egg-quinoa-front.jpg',
     dogType: 'High Energy & Active Pups',
     nutritionalInfo: {
@@ -251,7 +251,7 @@ export const CORE_MEALS = [
     badge: '100% Veg',
     accentColor: '#f3fafc',
     themeColor: '#15aec0',
-    image: '/images/products/paneer-greens-front.jpg',
+    image: '/images/products/product boxes/paneer&ricefeast-front.png',
     pouchOnly: '/images/products/only-paneer-greens-front.jpg',
     dogType: 'Vegetarian Households',
     nutritionalInfo: {
@@ -303,7 +303,7 @@ export const CORE_MEALS = [
     badge: 'High Protein',
     accentColor: '#f3fafc',
     themeColor: '#0180a1',
-    image: '/images/products/lamb-lentil-harvest-front.jpg',
+    image: '/images/products/product boxes/lam&lentil-front.png',
     pouchOnly: '/images/products/only-lamb-lentil-harvest-front.jpg',
     dogType: 'Pickiest Eaters & Muscle Building',
     nutritionalInfo: {

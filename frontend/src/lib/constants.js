@@ -28,7 +28,7 @@ export const PRODUCTS_NAV = [
     slug: 'chicken-vegetables',
     shortDescription: 'Whole chicken, liver, gizzard, pumpkin, carrot & peas.',
     isVeg: false,
-    image: '/images/products/chicken-harvest-front.jpg',
+    image: '/images/products/product boxes/chickenharvest-front.png',
   },
   {
     id: 'chicken-rice-vegetables',
@@ -36,7 +36,7 @@ export const PRODUCTS_NAV = [
     slug: 'chicken-rice-vegetables',
     shortDescription: 'Slow-cooked whole chicken, rice, carrots & sweet potato.',
     isVeg: false,
-    image: '/images/products/chicken-homestyle-front.jpg',
+    image: '/images/products/product boxes/chickenricefeast-front.png',
   },
   {
     id: 'egg-superfood',
@@ -44,7 +44,7 @@ export const PRODUCTS_NAV = [
     slug: 'egg-superfood',
     shortDescription: 'Farm eggs, organic quinoa, sweet potato, spinach & zucchini.',
     isVeg: true,
-    image: '/images/products/golden-egg-quinoa-front.jpg',
+    image: '/images/products/product boxes/egg&ricefeast-front.png',
   },
   {
     id: 'paneer-vegetables',
@@ -52,7 +52,7 @@ export const PRODUCTS_NAV = [
     slug: 'paneer-vegetables',
     shortDescription: 'Fresh paneer, rice, pumpkin, spinach & chia seeds.',
     isVeg: true,
-    image: '/images/products/paneer-greens-front.jpg',
+    image: '/images/products/product boxes/paneer&ricefeast-front.png',
   },
   {
     id: 'lamb-lentils',
@@ -60,7 +60,7 @@ export const PRODUCTS_NAV = [
     slug: 'lamb-lentils',
     shortDescription: 'Lean lamb, lamb liver, red lentils, broccoli & sweet potato.',
     isVeg: false,
-    image: '/images/products/lamb-lentil-harvest-front.jpg',
+    image: '/images/products/product boxes/lam&lentil-front.png',
   },
 ];
 
@@ -173,7 +173,7 @@ export const MOCKUP_RECIPES = [
     price: 199,
     weight: '100g Packet',
     dogType: 'Active & Everyday Pups',
-    image: '/images/products/chicken-harvest-front.jpg',
+    image: '/images/products/product boxes/chickenharvest-front.png',
     pouchOnly: '/images/products/only-chicken-harvest-front.jpg',
     description: 'A nutritious wet dog food made with whole chicken, chicken liver, heart and gizzard, combined with pumpkin, carrot, peas and sweet potato for a wholesome everyday meal.',
     keyIngredients: 'Whole Chicken • Chicken Liver • Chicken Heart • Chicken Gizzard • Pumpkin • Carrot • Peas • Sweet Potato',
@@ -197,7 +197,7 @@ export const MOCKUP_RECIPES = [
     price: 199,
     weight: '100g Packet',
     dogType: 'Sensitive Stomach Pups',
-    image: '/images/products/chicken-homestyle-front.jpg',
+    image: '/images/products/product boxes/chickenricefeast-front.png',
     pouchOnly: '/images/products/only-chicken-homestyle-front.jpg',
     description: 'A wholesome chicken and rice wet dog food made with whole chicken, chicken liver and heart, along with pumpkin, carrot, peas and sweet potato.',
     keyIngredients: 'Whole Chicken • Chicken Liver • Chicken Heart • Rice • Pumpkin • Carrot • Peas • Sweet Potato',
@@ -221,7 +221,7 @@ export const MOCKUP_RECIPES = [
     price: 189,
     weight: '100g Packet',
     dogType: 'High Energy Pups',
-    image: '/images/products/golden-egg-quinoa-front.jpg',
+    image: '/images/products/product boxes/egg&ricefeast-front.png',
     pouchOnly: '/images/products/only-golden-egg-quinoa-front.jpg',
     description: 'A nutrient-packed egg wet dog food combining egg and quinoa with sweet potato, pumpkin, spinach, carrots, green peas and zucchini for a delicious meal.',
     keyIngredients: 'Egg • Quinoa • Sweet Potato • Pumpkin • Carrot • Spinach • Green Peas • Zucchini',
@@ -245,7 +245,7 @@ export const MOCKUP_RECIPES = [
     price: 189,
     weight: '100g Packet',
     dogType: 'Gentle Digestion & Veg Pups',
-    image: '/images/products/paneer-greens-front.jpg',
+    image: '/images/products/product boxes/paneer&ricefeast-front.png',
     pouchOnly: '/images/products/only-paneer-greens-front.jpg',
     description: 'A wholesome vegetarian wet dog food made with paneer, rice and nutritious vegetables including pumpkin, carrot, green peas and spinach.',
     keyIngredients: 'Paneer • Rice • Pumpkin • Carrot • Green Peas • Spinach • Chia Seeds',
@@ -269,7 +269,7 @@ export const MOCKUP_RECIPES = [
     price: 229,
     weight: '100g Packet',
     dogType: 'Pickiest Eaters & Muscle Building',
-    image: '/images/products/lamb-lentil-harvest-front.jpg',
+    image: '/images/products/product boxes/lam&lentil-front.png',
     pouchOnly: '/images/products/only-lamb-lentil-harvest-front.jpg',
     description: 'A hearty lamb wet dog food made with lean lamb meat and lamb liver, combined with red lentils, sweet potato and wholesome vegetables.',
     keyIngredients: 'Lean Lamb • Lamb Liver • Red Lentils • Sweet Potato • Carrot • Green Beans • Broccoli • Cauliflower',
@@ -292,7 +292,7 @@ export const INGREDIENTS_EXPLORER = [
     description:
       'Lean, human-grade chicken provides essential amino acids for strong muscle development, healthy tissue repair, and irresistible natural aroma.',
     usedIn: ['Chicken Harvest', 'Chicken Homestyle', 'Golden Chicken Broth'],
-    image: '/images/products/chicken-harvest-front.jpg',
+    image: '/images/products/product boxes/chickenharvest-front.png',
     badge: 'Single Source Protein',
   },
   {

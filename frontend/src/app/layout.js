@@ -28,13 +28,13 @@ export const metadata = {
     title: "Praso — Real Food. Pure Love.",
     description:
       "Fresh, ready-to-eat dog food made with real, human-grade ingredients.",
-    images: [{ url: '/images/carousel_1.png', width: 1200, height: 675, alt: 'Praso fresh dog food' }],
+    images: [{ url: '/images/products/banners/natural_carousel2.png', width: 1200, height: 514, alt: 'Praso fresh dog food' }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Praso — Real Food. Pure Love.",
     description: "Fresh, ready-to-eat dog food made with real, human-grade ingredients.",
-    images: ['/images/carousel_1.png'],
+    images: ['/images/products/banners/natural_carousel2.png'],
   },
   alternates: { canonical: '/' },
   robots: {

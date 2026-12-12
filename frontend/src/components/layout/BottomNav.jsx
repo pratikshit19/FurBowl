@@ -96,26 +96,26 @@ export default function BottomNav() {
 
             <form onSubmit={handleSearchSubmit} className="flex items-center gap-2 mb-4">
               <div className="relative flex-1">
-                <Search className="w-4 h-4 text-plum-900/40 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-[#003a6c]/45 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search fresh meals, broths..."
                   autoFocus
-                  className="w-full pl-10 pr-4 py-3 rounded-2xl bg-cream-100/70 border border-plum-900/10 text-sm font-medium text-plum-900 placeholder:text-plum-900/40 focus:outline-none focus:border-teal-500"
+                  className="w-full pl-10 pr-4 py-3 rounded-2xl bg-[#f4fafc] border border-[#003a6c]/15 text-sm font-medium text-[#003a6c] placeholder:text-[#003a6c]/40 focus:outline-none focus:border-[#0180a1]"
                 />
               </div>
               <button
                 type="submit"
-                className="px-5 py-3 rounded bg-teal-500 text-white font-bold text-sm hover:bg-teal-600 transition-colors shrink-0"
+                className="px-5 py-3 rounded bg-[#0180a1] text-white font-bold text-sm hover:bg-[#003a6c] transition-colors shrink-0"
               >
                 Search
               </button>
             </form>
 
             <div className="space-y-2">
-              <p className="text-[11px] font-bold text-plum-900/50 uppercase tracking-wider">Popular Searches</p>
+              <p className="text-[11px] font-bold text-[#003a6c]/55 uppercase tracking-wider">Popular Searches</p>
               <div className="flex flex-wrap gap-2">
                 {['Chicken Harvest', 'Lamb & Lentils', 'Trial Packs', 'Value Packs', 'Bone Broth'].map((tag) => (
                   <button
@@ -125,7 +125,7 @@ export default function BottomNav() {
                       router.push(`/shop?q=${encodeURIComponent(tag)}`);
                       setSearchOpen(false);
                     }}
-                    className="px-3 py-1.5 rounded bg-cream-100 text-xs font-bold text-plum-900 hover:bg-peach-50 hover:text-peach-600 transition-colors"
+                    className="px-3 py-1.5 rounded bg-[#f4fafc] text-xs font-bold text-[#003a6c] hover:bg-[#e6f5fa] hover:text-[#0180a1] transition-colors"
                   >
                     {tag}
                   </button>
@@ -147,13 +147,13 @@ export default function BottomNav() {
             const content = (
               <div
                 className={`flex flex-col items-center justify-center py-1 transition-colors relative ${
-                  item.isActive ? 'text-peach-600 font-bold' : 'text-plum-900/70 hover:text-plum-900'
+                  item.isActive ? 'text-[#0180a1] font-bold' : 'text-[#003a6c]/70 hover:text-[#003a6c]'
                 }`}
               >
                 <div className="relative">
                   <Icon className={`w-5 h-5 transition-transform ${item.isActive ? 'scale-110 stroke-[2.4]' : 'stroke-[1.9]'}`} />
                   {item.isCart && hydrated && cartCount > 0 && (
-                    <span className="absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 bg-peach-500 text-white text-[10px] font-extrabold rounded-full flex items-center justify-center leading-none shadow-xs">
+                    <span className="absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 bg-[#0180a1] text-white text-[10px] font-extrabold rounded-full flex items-center justify-center leading-none shadow-xs">
                       {cartCount > 9 ? '9+' : cartCount}
                     </span>
                   )}
@@ -162,7 +162,7 @@ export default function BottomNav() {
                   {item.label}
                 </span>
                 {item.isActive && (
-                  <span className="w-1 h-1 rounded-full bg-peach-500 absolute bottom-0 left-1/2 -translate-x-1/2" />
+                  <span className="w-1 h-1 rounded-full bg-[#0180a1] absolute bottom-0 left-1/2 -translate-x-1/2" />
                 )}
               </div>
             );

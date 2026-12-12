@@ -75,11 +75,11 @@ export default function ProductCard({ product, priority = false }) {
   };
 
   return (
-    <div className="group relative flex flex-col justify-between bg-white rounded-md overflow-hidden border border-plum-900/10 hover:border-coral-500/40 shadow-xs hover:shadow-md transition-all duration-300 transform hover:-translate-y-0.5 h-full">
+    <div className="group relative flex flex-col justify-between bg-white rounded-md overflow-hidden border border-[#003a6c]/10 hover:border-[#0180a1]/40 shadow-xs hover:shadow-md transition-all duration-300 transform hover:-translate-y-0.5 h-full">
       {/* Image & Badges Container */}
       <Link
         href={`/shop/${product.slug}`}
-        className="relative block aspect-[4/3] bg-white overflow-hidden p-3 flex items-center justify-center border-b border-plum-900/5"
+        className="relative block aspect-[4/3] bg-[#f4fafc] overflow-hidden p-2.5 sm:p-3 flex items-center justify-center border-b border-[#003a6c]/5"
       >
         {imageUrl ? (
           <Image
@@ -100,14 +100,14 @@ export default function ProductCard({ product, priority = false }) {
 
         {/* Discount Badge */}
         {hasDiscount && discountPercent > 0 && (
-          <div className="absolute top-3 left-3 bg-coral-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-sm shadow-sm tracking-wide">
+          <div className="absolute top-2 left-2 sm:top-3 sm:left-3 bg-[#0180a1] text-white text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-sm shadow-sm tracking-wide">
             {discountPercent}% OFF
           </div>
         )}
 
         {/* Broth / Special Badge */}
         {product.foodType === 'BROTH' && (
-          <div className="absolute top-3 right-10 bg-butter-300 text-plum-900 text-[10px] font-bold px-2 py-0.5 rounded-sm shadow-sm">
+          <div className="absolute bottom-2 left-2 sm:bottom-2.5 sm:left-2.5 bg-[#15aec0] text-white text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-sm shadow-sm">
             Bone Broth
           </div>
         )}
@@ -122,60 +122,60 @@ export default function ProductCard({ product, priority = false }) {
           }}
           aria-label={wishlisted ? "Remove from wishlist" : "Add to wishlist"}
           title={wishlisted ? "Remove from Wishlist" : "Add to Wishlist"}
-          className={`absolute top-2.5 right-2.5 z-20 w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer active:scale-90 ${
+          className={`absolute top-2 right-2 sm:top-2.5 sm:right-2.5 z-20 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all cursor-pointer active:scale-90 ${
             wishlisted
-              ? 'bg-coral-50 text-coral-600 shadow-sm ring-1 ring-coral-400/50'
-              : 'bg-white/85 backdrop-blur-xs text-plum-900/40 hover:text-coral-500 hover:bg-white shadow-2xs'
+              ? 'bg-[#f4fafc] text-[#0180a1] shadow-sm ring-1 ring-[#0180a1]/40'
+              : 'bg-white/85 backdrop-blur-xs text-[#003a6c]/45 hover:text-[#0180a1] hover:bg-white shadow-2xs'
           }`}
         >
-          <Heart className={`w-4 h-4 transition-transform duration-200 ${wishlisted ? 'fill-coral-500 text-coral-500 scale-110' : ''}`} />
+          <Heart className={`w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-200 ${wishlisted ? 'fill-[#0180a1] text-[#0180a1] scale-110' : ''}`} />
         </button>
       </Link>
 
       {/* Info Body */}
-      <div className="px-4 pt-4 pb-3 flex-1 flex flex-col justify-between">
+      <div className="px-2.5 sm:px-4 pt-3 sm:pt-4 pb-2.5 sm:pb-3 flex-1 flex flex-col justify-between">
         <div>
           {/* Product Title */}
           <Link href={`/shop/${product.slug}`}>
-            <h3 className="font-bold text-plum-900 text-base leading-snug mb-1 group-hover:text-coral-500 transition-colors line-clamp-2 min-h-[44px]">
+            <h3 className="font-bold text-[#003a6c] text-xs sm:text-base leading-snug mb-1 group-hover:text-[#0180a1] transition-colors line-clamp-2 min-h-[34px] sm:min-h-[44px]">
               {product.name}
             </h3>
           </Link>
 
           {/* Description */}
           {product.shortDescription && (
-            <p className="text-xs text-plum-900/60 line-clamp-2 leading-relaxed font-normal mb-2 min-h-[34px]">
+            <p className="text-[11px] sm:text-xs text-[#003a6c]/60 line-clamp-2 leading-relaxed font-normal mb-2 min-h-[30px] sm:min-h-[34px]">
               {product.shortDescription}
             </p>
           )}
         </div>
 
         {/* Price */}
-        <div className="border-t border-plum-900/5 pt-2 mt-1">
+        <div className="border-t border-[#003a6c]/5 pt-2 mt-1">
           {primaryVariant ? (
             <div className="flex items-baseline gap-1.5">
-              <span className="text-lg font-normal text-plum-900 leading-none">
+              <span className="text-sm sm:text-lg font-bold text-[#003a6c] leading-none">
                 {formatPrice(primaryVariant.sellingPrice)}
               </span>
               {hasDiscount && (
-                <span className="text-xs text-plum-900/30 line-through font-normal">
+                <span className="text-[10px] sm:text-xs text-[#003a6c]/35 line-through font-normal">
                   {formatPrice(primaryVariant.mrp)}
                 </span>
               )}
             </div>
           ) : (
-            <span className="text-xs text-plum-900/30 font-normal">Price unavailable</span>
+            <span className="text-xs text-[#003a6c]/35 font-normal">Price unavailable</span>
           )}
         </div>
       </div>
 
       {/* Edge-to-Edge Action Button Footer */}
       {isHydrated && currentQty > 0 ? (
-        <div className="flex items-center justify-between bg-coral-500 text-white rounded-none h-10 w-full overflow-hidden font-bold text-xs select-none">
+        <div className="flex items-center justify-between bg-[#003a6c] text-white rounded-none h-9 sm:h-10 w-full overflow-hidden font-bold text-xs select-none">
           <button
             type="button"
             onClick={handleDecrement}
-            className="w-10 h-full flex items-center justify-center hover:bg-coral-600 active:scale-90 transition-all cursor-pointer rounded-none"
+            className="w-10 h-full flex items-center justify-center hover:bg-[#0180a1] active:scale-90 transition-all cursor-pointer rounded-none"
             aria-label="Decrease quantity"
           >
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -188,7 +188,7 @@ export default function ProductCard({ product, priority = false }) {
           <button
             type="button"
             onClick={handleIncrement}
-            className="w-10 h-full flex items-center justify-center hover:bg-coral-600 active:scale-90 transition-all cursor-pointer rounded-none"
+            className="w-10 h-full flex items-center justify-center hover:bg-[#0180a1] active:scale-90 transition-all cursor-pointer rounded-none"
             aria-label="Increase quantity"
           >
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -200,7 +200,7 @@ export default function ProductCard({ product, priority = false }) {
         <button
           type="button"
           onClick={handleAddToCart}
-          className="w-full flex items-center justify-center gap-1.5 py-2.5 h-10 rounded-none text-xs font-bold transition-all active:scale-98 bg-coral-500 hover:bg-coral-600 text-white cursor-pointer"
+          className="w-full flex items-center justify-center gap-1.5 py-2.5 h-9 sm:h-10 rounded-none text-xs sm:text-sm font-bold transition-all active:scale-98 bg-[#0180a1] hover:bg-[#003a6c] text-white cursor-pointer"
         >
           <span>+ Add</span>
         </button>

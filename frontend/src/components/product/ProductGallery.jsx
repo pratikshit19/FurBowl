@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 function getSinglePacketImage(url) {
-  if (!url) return '/images/products/chicken-harvest-front.jpg';
+  if (!url) return '/images/products/product boxes/chickenharvest-front.png';
   return url;
 }
 
@@ -27,13 +27,13 @@ export default function ProductGallery({ images, productName }) {
   return (
     <div className="space-y-2.5 sm:space-y-3 w-full min-w-0">
       {/* Main image — Compact ratio on mobile so title and details remain visible above fold */}
-      <div className="w-full aspect-[4/3] sm:aspect-square max-h-[235px] sm:max-h-[440px] bg-[#f3fafc] rounded-2xl overflow-hidden border border-plum-900/10 shadow-xs relative p-2.5 sm:p-5 flex items-center justify-center">
+      <div className="w-full aspect-[4/3] sm:aspect-square max-h-[255px] sm:max-h-[460px] bg-[#f4fafc] rounded-2xl overflow-hidden border border-plum-900/10 shadow-xs relative p-1 sm:p-2 flex items-center justify-center">
         <Image
           src={activeImgUrl}
           alt={images[activeIndex]?.altText || productName}
           fill
           priority
-          className="object-contain p-2 sm:p-4 transition-all duration-300"
+          className="object-contain p-1 sm:p-2 transition-all duration-300"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 520px"
         />
       </div>

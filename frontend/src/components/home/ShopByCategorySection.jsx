@@ -144,7 +144,7 @@ export default function ShopByCategorySection() {
 
                 {/* ─── Lower Details Area (Clean, Compact Spacing) ─── */}
                 <div className="flex flex-col justify-between flex-1 bg-white border-t border-plum-900/5">
-                  <div className="px-4 pt-4 pb-3 sm:px-4.5 sm:pt-4.5 sm:pb-3.5 lg:px-5 lg:pt-5 lg:pb-4 flex flex-col justify-between flex-1">
+                  <div className="px-3 sm:px-4 md:px-4.5 lg:px-5 pt-3.5 sm:pt-4.5 pb-3 sm:pb-3.5 lg:pb-4 flex flex-col justify-between flex-1">
                     <div className="space-y-1">
                       {/* Title */}
                       <h3 className="font-bold text-base sm:text-lg text-plum-900 group-hover:text-teal-700 transition-colors leading-snug">
@@ -159,7 +159,7 @@ export default function ShopByCategorySection() {
 
                     {/* Price */}
                     <div className="mt-3.5 pt-2.5 border-t border-plum-900/6">
-                      <div className="flex items-baseline justify-between">
+                      <div className="flex flex-wrap items-baseline justify-between gap-1.5">
                         <div className="flex items-baseline gap-1.5">
                           <span className="text-xs text-plum-900/70 font-medium">From</span>
                           <span className="text-base sm:text-lg font-bold text-plum-900">

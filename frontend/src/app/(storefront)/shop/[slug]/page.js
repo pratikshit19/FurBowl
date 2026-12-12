@@ -43,7 +43,11 @@ const MOCK_PRODUCTS = {
     isVeg: false,
     foodType: 'WET',
     category: { name: 'Meals', slug: 'meals' },
-    images: [{ url: '/images/products/chicken-harvest-front.jpg', altText: 'Chicken Harvest' }],
+    images: [
+      { url: '/images/products/product boxes/chickenharvest-front.png', altText: 'Chicken Harvest' },
+      { url: '/images/products/product boxes/chickenharvest-sideways.png', altText: 'Chicken Harvest — Side View' },
+      { url: '/images/products/product boxes/chickenharvest-back.png', altText: 'Chicken Harvest — Ingredients & Nutrition' },
+    ],
     variants: [
       { id: 'v1-7', name: 'Pack of 7', count: 7, badge: 'Save 17%', subtitle: '7 × 100g • 1-Week Starter', mrp: 839, sellingPrice: 699, stockQuantity: 100 },
       { id: 'v1-14', name: 'Pack of 14', count: 14, badge: 'Save 20% • Popular', subtitle: '14 × 100g • 2-Week Routine', mrp: 1679, sellingPrice: 1349, stockQuantity: 100 },
@@ -88,7 +92,11 @@ const MOCK_PRODUCTS = {
     isVeg: false,
     foodType: 'WET',
     category: { name: 'Meals', slug: 'meals' },
-    images: [{ url: '/images/products/chicken-homestyle-front.jpg', altText: 'Chicken Homestyle' }],
+    images: [
+      { url: '/images/products/product boxes/chickenricefeast-front.png', altText: 'Chicken Homestyle' },
+      { url: '/images/products/product boxes/chickenricefeast-sideways.png', altText: 'Chicken Homestyle — Side View' },
+      { url: '/images/products/product boxes/chickenricefeast-back.png', altText: 'Chicken Homestyle — Ingredients & Nutrition' },
+    ],
     variants: [
       { id: 'v2-7', name: 'Pack of 7', count: 7, badge: 'Save 17%', subtitle: '7 × 100g • 1-Week Starter', mrp: 839, sellingPrice: 699, stockQuantity: 100 },
       { id: 'v2-14', name: 'Pack of 14', count: 14, badge: 'Save 20% • Popular', subtitle: '14 × 100g • 2-Week Routine', mrp: 1679, sellingPrice: 1349, stockQuantity: 100 },
@@ -136,7 +144,10 @@ const MOCK_PRODUCTS = {
     isVeg: true,
     foodType: 'WET',
     category: { name: 'Meals', slug: 'meals' },
-    images: [{ url: '/images/products/golden-egg-quinoa-front.jpg', altText: 'Golden Egg & Quinoa' }],
+    images: [
+      { url: '/images/products/product boxes/egg&ricefeast-front.png', altText: 'Golden Egg & Quinoa' },
+      { url: '/images/products/product boxes/egg&ricefeast-back.png', altText: 'Golden Egg & Quinoa — Ingredients & Nutrition' },
+    ],
     variants: [
       { id: 'v3-7', name: 'Pack of 7', count: 7, badge: 'Save 17%', subtitle: '7 × 100g • 1-Week Starter', mrp: 839, sellingPrice: 699, stockQuantity: 100 },
       { id: 'v3-14', name: 'Pack of 14', count: 14, badge: 'Save 20% • Popular', subtitle: '14 × 100g • 2-Week Routine', mrp: 1679, sellingPrice: 1349, stockQuantity: 100 },
@@ -179,7 +190,11 @@ const MOCK_PRODUCTS = {
     isVeg: true,
     foodType: 'WET',
     category: { name: 'Meals', slug: 'meals' },
-    images: [{ url: '/images/products/paneer-greens-front.jpg', altText: 'Paneer & Greens' }],
+    images: [
+      { url: '/images/products/product boxes/paneerdelight-front.png', altText: 'Paneer & Greens' },
+      { url: '/images/products/product boxes/paneerdelight-angle2.png', altText: 'Paneer & Greens — Angle View' },
+      { url: '/images/products/product boxes/paneerdelight-back.png', altText: 'Paneer & Greens — Ingredients & Nutrition' },
+    ],
     variants: [
       { id: 'v4-7', name: 'Pack of 7', count: 7, badge: 'Save 17%', subtitle: '7 × 100g • 1-Week Starter', mrp: 839, sellingPrice: 699, stockQuantity: 100 },
       { id: 'v4-14', name: 'Pack of 14', count: 14, badge: 'Save 20% • Popular', subtitle: '14 × 100g • 2-Week Routine', mrp: 1679, sellingPrice: 1349, stockQuantity: 100 },
@@ -225,7 +240,10 @@ const MOCK_PRODUCTS = {
     isVeg: false,
     foodType: 'WET',
     category: { name: 'Meals', slug: 'meals' },
-    images: [{ url: '/images/products/lamb-lentil-harvest-front.jpg', altText: 'Lamb Lentil Harvest' }],
+    images: [
+      { url: '/images/products/product boxes/lam&lentil-front.png', altText: 'Lamb Lentil Harvest' },
+      { url: '/images/products/product boxes/lam&lentil-back.png', altText: 'Lamb Lentil Harvest — Ingredients & Nutrition' },
+    ],
     variants: [
       { id: 'v5-7', name: 'Pack of 7', count: 7, badge: 'Save 17%', subtitle: '7 × 100g • 1-Week Starter', mrp: 899, sellingPrice: 749, stockQuantity: 100 },
       { id: 'v5-14', name: 'Pack of 14', count: 14, badge: 'Save 20% • Popular', subtitle: '14 × 100g • 2-Week Routine', mrp: 1799, sellingPrice: 1449, stockQuantity: 100 },
@@ -271,7 +289,11 @@ const MOCK_PRODUCTS = {
     isVeg: false,
     foodType: 'WET',
     category: { name: 'Meals', slug: 'meals' },
-    images: [{ url: '/images/products/chicken-harvest-front.jpg', altText: 'Chicken & Vegetables Wet Dog Food' }],
+    images: [
+      { url: '/images/products/product boxes/chickenharvest-front.png', altText: 'Chicken & Vegetables Wet Dog Food' },
+      { url: '/images/products/product boxes/chickenharvest-sideways.png', altText: 'Chicken & Vegetables — Side View' },
+      { url: '/images/products/product boxes/chickenharvest-back.png', altText: 'Chicken & Vegetables — Ingredients & Nutrition' },
+    ],
     variants: [
       { id: 'v-cv-7', name: 'Pack of 7', count: 7, badge: 'Save 17%', subtitle: '7 × 100g • 1-Week Starter', mrp: 839, sellingPrice: 699, stockQuantity: 100 },
       { id: 'v-cv-14', name: 'Pack of 14', count: 14, badge: 'Save 20% • Popular', subtitle: '14 × 100g • 2-Week Routine', mrp: 1679, sellingPrice: 1349, stockQuantity: 100 },
@@ -316,7 +338,11 @@ const MOCK_PRODUCTS = {
     isVeg: false,
     foodType: 'WET',
     category: { name: 'Meals', slug: 'meals' },
-    images: [{ url: '/images/products/chicken-homestyle-front.jpg', altText: 'Chicken Rice & Vegetables Wet Dog Food' }],
+    images: [
+      { url: '/images/products/product boxes/chickenricefeast-front.png', altText: 'Chicken Rice & Vegetables Wet Dog Food' },
+      { url: '/images/products/product boxes/chickenricefeast-sideways.png', altText: 'Chicken Rice & Vegetables — Side View' },
+      { url: '/images/products/product boxes/chickenricefeast-back.png', altText: 'Chicken Rice & Vegetables — Ingredients & Nutrition' },
+    ],
     variants: [
       { id: 'v-crv-7', name: 'Pack of 7', count: 7, badge: 'Save 17%', subtitle: '7 × 100g • 1-Week Starter', mrp: 839, sellingPrice: 699, stockQuantity: 100 },
       { id: 'v-crv-14', name: 'Pack of 14', count: 14, badge: 'Save 20% • Popular', subtitle: '14 × 100g • 2-Week Routine', mrp: 1679, sellingPrice: 1349, stockQuantity: 100 },
@@ -364,7 +390,10 @@ const MOCK_PRODUCTS = {
     isVeg: true,
     foodType: 'WET',
     category: { name: 'Meals', slug: 'meals' },
-    images: [{ url: '/images/products/golden-egg-quinoa-front.jpg', altText: 'Egg Superfood Wet Dog Food' }],
+    images: [
+      { url: '/images/products/product boxes/egg&ricefeast-front.png', altText: 'Egg Superfood Wet Dog Food' },
+      { url: '/images/products/product boxes/egg&ricefeast-back.png', altText: 'Egg Superfood — Ingredients & Nutrition' },
+    ],
     variants: [
       { id: 'v-es-7', name: 'Pack of 7', count: 7, badge: 'Save 17%', subtitle: '7 × 100g • 1-Week Starter', mrp: 839, sellingPrice: 699, stockQuantity: 100 },
       { id: 'v-es-14', name: 'Pack of 14', count: 14, badge: 'Save 20% • Popular', subtitle: '14 × 100g • 2-Week Routine', mrp: 1679, sellingPrice: 1349, stockQuantity: 100 },
@@ -407,7 +436,10 @@ const MOCK_PRODUCTS = {
     isVeg: true,
     foodType: 'WET',
     category: { name: 'Meals', slug: 'meals' },
-    images: [{ url: '/images/products/paneer-greens-front.jpg', altText: 'Paneer & Vegetables Wet Dog Food' }],
+    images: [
+      { url: '/images/products/product boxes/paneer&ricefeast-front.png', altText: 'Paneer & Vegetables Wet Dog Food' },
+      { url: '/images/products/product boxes/paneer&ricefeast-back.png', altText: 'Paneer & Vegetables — Ingredients & Nutrition' },
+    ],
     variants: [
       { id: 'v-pv-7', name: 'Pack of 7', count: 7, badge: 'Save 17%', subtitle: '7 × 100g • 1-Week Starter', mrp: 839, sellingPrice: 699, stockQuantity: 100 },
       { id: 'v-pv-14', name: 'Pack of 14', count: 14, badge: 'Save 20% • Popular', subtitle: '14 × 100g • 2-Week Routine', mrp: 1679, sellingPrice: 1349, stockQuantity: 100 },
@@ -453,7 +485,10 @@ const MOCK_PRODUCTS = {
     isVeg: false,
     foodType: 'WET',
     category: { name: 'Meals', slug: 'meals' },
-    images: [{ url: '/images/products/lamb-lentil-harvest-front.jpg', altText: 'Lamb & Lentils Wet Dog Food' }],
+    images: [
+      { url: '/images/products/product boxes/lam&lentil-front.png', altText: 'Lamb & Lentils Wet Dog Food' },
+      { url: '/images/products/product boxes/lam&lentil-back.png', altText: 'Lamb & Lentils — Ingredients & Nutrition' },
+    ],
     variants: [
       { id: 'v-ll-7', name: 'Pack of 7', count: 7, badge: 'Save 17%', subtitle: '7 × 100g • 1-Week Starter', mrp: 899, sellingPrice: 749, stockQuantity: 100 },
       { id: 'v-ll-14', name: 'Pack of 14', count: 14, badge: 'Save 20% • Popular', subtitle: '14 × 100g • 2-Week Routine', mrp: 1799, sellingPrice: 1449, stockQuantity: 100 },
@@ -497,10 +532,10 @@ const MOCK_PRODUCTS = {
     category: { name: 'Trial Packs', slug: 'trial-packs' },
     images: [
       { url: '/images/products/bundles/furbowl-bundle-all-three.jpg', altText: 'All Recipes Wet Dog Food Pack – 7 x 100g' },
-      { url: '/images/products/chicken-harvest-front.jpg', altText: 'Chicken & Vegetables' },
-      { url: '/images/products/lamb-lentil-harvest-front.jpg', altText: 'Lamb & Lentils' },
-      { url: '/images/products/golden-egg-quinoa-front.jpg', altText: 'Egg Superfood' },
-      { url: '/images/products/paneer-greens-front.jpg', altText: 'Paneer & Vegetables' },
+      { url: '/images/products/product boxes/chickenharvest-front.png', altText: 'Chicken & Vegetables' },
+      { url: '/images/products/product boxes/lam&lentil-front.png', altText: 'Lamb & Lentils' },
+      { url: '/images/products/product boxes/egg&ricefeast-front.png', altText: 'Egg Superfood' },
+      { url: '/images/products/product boxes/paneer&ricefeast-front.png', altText: 'Paneer & Vegetables' },
     ],
     variants: [
       { id: 'v-tp-7a', name: 'Pack of 7 (7 x 100g)', mrp: 839, sellingPrice: 699, stockQuantity: 100 },
@@ -541,8 +576,8 @@ const MOCK_PRODUCTS = {
     category: { name: 'Trial Packs', slug: 'trial-packs' },
     images: [
       { url: '/images/products/bundles/furbowl-bundle-chicken.jpg', altText: 'Chicken Wet Dog Food Pack – 7 x 100g' },
-      { url: '/images/products/chicken-harvest-front.jpg', altText: 'Chicken & Vegetables' },
-      { url: '/images/products/chicken-homestyle-front.jpg', altText: 'Chicken Rice & Vegetables' },
+      { url: '/images/products/product boxes/chickenharvest-front.png', altText: 'Chicken & Vegetables' },
+      { url: '/images/products/product boxes/chickenricefeast-front.png', altText: 'Chicken Rice & Vegetables' },
     ],
     variants: [
       { id: 'v-tp-7c', name: 'Pack of 7 (7 x 100g)', mrp: 779, sellingPrice: 649, stockQuantity: 100 },
@@ -584,8 +619,8 @@ const MOCK_PRODUCTS = {
     category: { name: 'Trial Packs', slug: 'trial-packs' },
     images: [
       { url: '/images/products/bundles/furbowl-bundle-lamb.jpg', altText: 'Chicken & Lamb Wet Dog Food Pack – 7 x 100g' },
-      { url: '/images/products/lamb-lentil-harvest-front.jpg', altText: 'Lamb & Lentils' },
-      { url: '/images/products/chicken-harvest-front.jpg', altText: 'Chicken & Vegetables' },
+      { url: '/images/products/product boxes/lam&lentil-front.png', altText: 'Lamb & Lentils' },
+      { url: '/images/products/product boxes/chickenharvest-front.png', altText: 'Chicken & Vegetables' },
     ],
     variants: [
       { id: 'v-tp-7cl', name: 'Pack of 7 (7 x 100g)', mrp: 839, sellingPrice: 699, stockQuantity: 100 },
@@ -626,9 +661,9 @@ const MOCK_PRODUCTS = {
     foodType: 'TRIAL_PACK',
     category: { name: 'Trial Packs', slug: 'trial-packs' },
     images: [
-      { url: '/images/products/golden-egg-quinoa-front.jpg', altText: 'Chicken & Egg Wet Dog Food Pack – 7 x 100g' },
-      { url: '/images/products/chicken-harvest-front.jpg', altText: 'Chicken & Vegetables' },
-      { url: '/images/products/chicken-homestyle-front.jpg', altText: 'Chicken Rice & Vegetables' },
+      { url: '/images/products/product boxes/egg&ricefeast-front.png', altText: 'Chicken & Egg Wet Dog Food Pack – 7 x 100g' },
+      { url: '/images/products/product boxes/chickenharvest-front.png', altText: 'Chicken & Vegetables' },
+      { url: '/images/products/product boxes/chickenricefeast-front.png', altText: 'Chicken Rice & Vegetables' },
     ],
     variants: [
       { id: 'v-tp-7ce', name: 'Pack of 7 (7 x 100g)', mrp: 779, sellingPrice: 649, stockQuantity: 100 },
@@ -672,9 +707,9 @@ const MOCK_PRODUCTS = {
     category: { name: 'Trial Packs', slug: 'trial-packs' },
     images: [
       { url: '/images/products/bundles/furbowl-bundle-all-three.jpg', altText: 'Meat & Veggie Wet Dog Food Pack – 7 x 100g' },
-      { url: '/images/products/chicken-harvest-front.jpg', altText: 'Chicken & Vegetables' },
-      { url: '/images/products/lamb-lentil-harvest-front.jpg', altText: 'Lamb & Lentils' },
-      { url: '/images/products/paneer-greens-front.jpg', altText: 'Paneer & Vegetables' },
+      { url: '/images/products/product boxes/chickenharvest-front.png', altText: 'Chicken & Vegetables' },
+      { url: '/images/products/product boxes/lam&lentil-front.png', altText: 'Lamb & Lentils' },
+      { url: '/images/products/product boxes/paneer&ricefeast-front.png', altText: 'Paneer & Vegetables' },
     ],
     variants: [
       { id: 'v-tp-7mv', name: 'Pack of 7 (7 x 100g)', mrp: 839, sellingPrice: 699, stockQuantity: 100 },
@@ -717,8 +752,8 @@ const MOCK_PRODUCTS = {
     category: { name: 'Multi-Packs', slug: 'multi-packs' },
     images: [
       { url: '/images/products/bundles/furbowl-bundle-chicken.jpg', altText: 'Pack of 7 Fresh Dog Food' },
-      { url: '/images/products/chicken-harvest-front.jpg', altText: 'Chicken & Vegetables' },
-      { url: '/images/products/lamb-lentil-harvest-front.jpg', altText: 'Lamb & Lentils' },
+      { url: '/images/products/product boxes/chickenharvest-front.png', altText: 'Chicken & Vegetables' },
+      { url: '/images/products/product boxes/lam&lentil-front.png', altText: 'Lamb & Lentils' },
     ],
     variants: [{ id: 'v-mp-7', name: 'Pack of 7 (7 x 100g)', mrp: 839, sellingPrice: 699, stockQuantity: 100 }],
   },
@@ -756,8 +791,8 @@ const MOCK_PRODUCTS = {
     category: { name: 'Multi-Packs', slug: 'multi-packs' },
     images: [
       { url: '/images/products/bundles/furbowl-bundle-chicken.jpg', altText: 'Pack of 7 Fresh Dog Food' },
-      { url: '/images/products/chicken-harvest-front.jpg', altText: 'Chicken & Vegetables' },
-      { url: '/images/products/lamb-lentil-harvest-front.jpg', altText: 'Lamb & Lentils' },
+      { url: '/images/products/product boxes/chickenharvest-front.png', altText: 'Chicken & Vegetables' },
+      { url: '/images/products/product boxes/lam&lentil-front.png', altText: 'Lamb & Lentils' },
     ],
     variants: [{ id: 'v-mp-7', name: 'Pack of 7 (7 x 100g)', mrp: 839, sellingPrice: 699, stockQuantity: 100 }],
   },
@@ -795,9 +830,9 @@ const MOCK_PRODUCTS = {
     category: { name: 'Multi-Packs', slug: 'multi-packs' },
     images: [
       { url: '/images/products/bundles/furbowl-bundle-all-three.jpg', altText: 'Pack of 14 Fresh Dog Food' },
-      { url: '/images/products/chicken-harvest-front.jpg', altText: 'Chicken & Vegetables' },
-      { url: '/images/products/lamb-lentil-harvest-front.jpg', altText: 'Lamb & Lentils' },
-      { url: '/images/products/paneer-greens-front.jpg', altText: 'Paneer & Vegetables' },
+      { url: '/images/products/product boxes/chickenharvest-front.png', altText: 'Chicken & Vegetables' },
+      { url: '/images/products/product boxes/lam&lentil-front.png', altText: 'Lamb & Lentils' },
+      { url: '/images/products/product boxes/paneer&ricefeast-front.png', altText: 'Paneer & Vegetables' },
     ],
     variants: [{ id: 'v-mp-14', name: 'Pack of 14 (14 x 100g)', mrp: 1679, sellingPrice: 1349, stockQuantity: 100 }],
   },
@@ -836,7 +871,7 @@ const MOCK_PRODUCTS = {
     images: [
       { url: '/images/products/bundles/furbowl-bundle-lamb.jpg', altText: 'Pack of 21 Fresh Dog Food' },
       { url: '/images/products/bundles/furbowl-bundle-all-three.jpg', altText: 'All Recipes Multi-Pack' },
-      { url: '/images/products/chicken-harvest-front.jpg', altText: 'Chicken & Vegetables' },
+      { url: '/images/products/product boxes/chickenharvest-front.png', altText: 'Chicken & Vegetables' },
     ],
     variants: [{ id: 'v-mp-21', name: 'Pack of 21 (21 x 100g)', mrp: 2519, sellingPrice: 1949, stockQuantity: 100 }],
   },
@@ -875,8 +910,8 @@ const MOCK_PRODUCTS = {
     images: [
       { url: '/images/products/bundles/bundle-all-three.jpg', altText: 'Pack of 28 Fresh Dog Food' },
       { url: '/images/products/bundles/furbowl-bundle-all-three.jpg', altText: 'All Recipes Multi-Pack' },
-      { url: '/images/products/chicken-harvest-front.jpg', altText: 'Chicken & Vegetables' },
-      { url: '/images/products/lamb-lentil-harvest-front.jpg', altText: 'Lamb & Lentils' },
+      { url: '/images/products/product boxes/chickenharvest-front.png', altText: 'Chicken & Vegetables' },
+      { url: '/images/products/product boxes/lam&lentil-front.png', altText: 'Lamb & Lentils' },
     ],
     variants: [{ id: 'v-mp-28', name: 'Pack of 28 (28 x 100g)', mrp: 3359, sellingPrice: 2499, stockQuantity: 100 }],
   },
@@ -966,9 +1001,9 @@ const MOCK_PRODUCTS = {
     category: { name: 'Multi-Packs', slug: 'multi-packs' },
     images: [
       { url: '/images/products/bundles/furbowl-bundle-all-three.jpg', altText: 'All Recipes Dog Food Monthly Pack' },
-      { url: '/images/products/chicken-harvest-front.jpg', altText: 'Chicken & Vegetables' },
-      { url: '/images/products/lamb-lentil-harvest-front.jpg', altText: 'Lamb & Lentils' },
-      { url: '/images/products/paneer-greens-front.jpg', altText: 'Paneer & Vegetables' },
+      { url: '/images/products/product boxes/chickenharvest-front.png', altText: 'Chicken & Vegetables' },
+      { url: '/images/products/product boxes/lam&lentil-front.png', altText: 'Lamb & Lentils' },
+      { url: '/images/products/product boxes/paneer&ricefeast-front.png', altText: 'Paneer & Vegetables' },
     ],
     variants: [{ id: 'v-mp-30', name: '30 x 100g Pack', mrp: 3599, sellingPrice: 2699, stockQuantity: 100 }],
   },
@@ -993,7 +1028,10 @@ const MOCK_PRODUCTS = {
     isVeg: false,
     foodType: 'BROTH',
     category: { name: 'Broth', slug: 'broth' },
-    images: [{ url: '/images/products/golden-chicken-broth-front.jpg', altText: 'Golden Chicken Broth' }],
+    images: [
+      { url: '/images/products/product boxes/chickenbroth-front.png', altText: 'Golden Chicken Broth' },
+      { url: '/images/products/product boxes/chickenbroth-back.png', altText: 'Golden Chicken Broth — Ingredients & Nutrition' },
+    ],
     variants: [{ id: 'v-gcb', name: '250ml Packet', mrp: 149, sellingPrice: 129, stockQuantity: 100 }],
   },
   'slow-cooked-bone-broth': {
@@ -1016,7 +1054,10 @@ const MOCK_PRODUCTS = {
     isVeg: false,
     foodType: 'BROTH',
     category: { name: 'Broth', slug: 'broth' },
-    images: [{ url: '/images/products/golden-chicken-broth-front.jpg', altText: 'Slow-Cooked Bone Broth' }],
+    images: [
+      { url: '/images/products/product boxes/chickenbroth-front.png', altText: 'Slow-Cooked Bone Broth' },
+      { url: '/images/products/product boxes/chickenbroth-back.png', altText: 'Slow-Cooked Bone Broth — Ingredients & Nutrition' },
+    ],
     variants: [{ id: 'v-scbb', name: '250ml Packet', mrp: 149, sellingPrice: 129, stockQuantity: 100 }],
   },
 };
@@ -1057,7 +1098,7 @@ export async function generateMetadata({ params }) {
   const product = data?.product;
   if (!product) return { title: 'Product Not Found | Praso' };
 
-  const ogImageUrl = product.images?.[0]?.url || '/images/carousel_1.png';
+  const ogImageUrl = product.images?.[0]?.url || '/images/products/banners/natural_carousel2.png';
 
   return {
     title: product.metaTitle || `${product.name} | Fresh Dog Food`,

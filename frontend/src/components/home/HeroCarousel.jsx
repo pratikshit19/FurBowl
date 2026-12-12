@@ -12,24 +12,21 @@ const DEFAULT_BANNERS = [
     type: 'wheel',
   },
   {
+    id: 'carousel-1',
+    image: '/images/products/banners/cantpickone_carousel1.png',
+    alt: "Praso — Can't Pick Just One? Let them try them all. Try the trial pack.",
+    link: '/shop?tab=trial-packs',
+  },
+  {
     id: 'carousel-2',
-    image: '/images/carousel_2_3to1.png',
-    imageMobile: '/images/carousel_2.png',
-    alt: 'Praso — Can\'t Pick Just One? Let them try them all. Try the trial pack.',
+    image: '/images/products/banners/natural_carousel2.png',
+    alt: 'Praso — 100% Natural, 0% Compromise. Shop fresh dog food now.',
     link: '/shop',
   },
   {
     id: 'carousel-3',
-    image: '/images/carousel_3_3to1.png',
-    imageMobile: '/images/carousel_3.png',
-    alt: 'Praso — A Meal for Every Mood. Discover their next favourite.',
-    link: '/shop',
-  },
-  {
-    id: 'carousel-1',
-    image: '/images/carousel_1_3to1.png',
-    imageMobile: '/images/carousel_1.png',
-    alt: 'Praso — 100% Natural, 0% Compromise. Shop fresh dog food now.',
+    image: '/images/products/banners/freshmeals_carousel3.png',
+    alt: 'Praso — Fresh Meals for Happy Dogs. Shop now.',
     link: '/shop',
   },
 ];
@@ -86,9 +83,13 @@ export default function HeroCarousel() {
 
   return (
     <div className="w-full">
-      {/* Interactive Carousel Section — 16:9 on mobile/small screens, 3:1 on desktop */}
+      {/* Interactive Carousel Section — matches 7:3 banner ratio across mobile/tablet/desktop with comfortable mobile wheel height */}
       <section
-        className="relative overflow-hidden bg-butter-50/50 w-full select-none aspect-[16/9] md:aspect-[3/1] focus:outline-none"
+        className={`relative overflow-hidden bg-[#f4fafc] w-full select-none focus:outline-none ${
+          banners[current]?.type === 'wheel'
+            ? 'min-h-[235px] sm:min-h-0 aspect-[16/9] md:aspect-[7/3]'
+            : 'aspect-[7/3]'
+        }`}
         aria-label="Featured promotions carousel"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}

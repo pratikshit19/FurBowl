@@ -7,7 +7,7 @@ export const metadata = {
   openGraph: {
     title: 'Praso Finder — Personalized Dog Nutrition Quiz',
     description: 'Calculate your pet’s exact daily calories and get a custom recipe recommendation.',
-    images: ['/images/carousel_1.png'],
+    images: ['/images/products/banners/natural_carousel2.png'],
   },
 };
 

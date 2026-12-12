@@ -104,22 +104,22 @@ export default function MobileNav({ isOpen, onClose }) {
               onClick={() => setProductsOpen(!productsOpen)}
               className="w-full flex items-center justify-between py-4 text-left group"
             >
-              <span className="text-lg font-bold tracking-tight text-plum-900 group-hover:text-peach-600 transition-colors uppercase">
+              <span className="text-lg font-bold tracking-tight text-[#003a6c] group-hover:text-[#0180a1] transition-colors uppercase">
                 Our Products
               </span>
-              <div className="w-7 h-7 rounded-full bg-cream-100 flex items-center justify-center text-plum-900/60 group-hover:text-peach-600 transition-colors">
+              <div className="w-7 h-7 rounded-full bg-[#f4fafc] flex items-center justify-center text-[#003a6c]/60 group-hover:text-[#0180a1] transition-colors">
                 <ChevronDown
-                  className={`w-4 h-4 transition-transform duration-200 ${productsOpen ? 'rotate-180 text-peach-600' : ''}`}
+                  className={`w-4 h-4 transition-transform duration-200 ${productsOpen ? 'rotate-180 text-[#0180a1]' : ''}`}
                 />
               </div>
             </button>
 
             {productsOpen && (
-              <div className="pb-4 pt-1 pl-3 pr-1 space-y-1.5 border-l-2 border-peach-400 ml-2">
+              <div className="pb-4 pt-1 pl-3 pr-1 space-y-1.5 border-l-2 border-[#0180a1] ml-2">
                 <Link
                   href="/shop"
                   onClick={onClose}
-                  className="block py-2 px-3 rounded text-xs font-bold uppercase tracking-wider text-peach-600 bg-peach-50 hover:bg-peach-100 transition-colors"
+                  className="block py-2 px-3 rounded text-xs font-bold uppercase tracking-wider text-[#0180a1] bg-[#f4fafc] hover:bg-[#e6f5fa] transition-colors"
                 >
                   View All Products →
                 </Link>
@@ -129,8 +129,8 @@ export default function MobileNav({ isOpen, onClose }) {
                     href={`/shop/${product.slug}`}
                     onClick={onClose}
                     className={`block py-2 px-3 rounded text-sm font-semibold transition-colors ${pathname === `/shop/${product.slug}`
-                      ? 'text-teal-600 bg-teal-50'
-                      : 'text-plum-900/80 hover:text-teal-600 hover:bg-cream-100/60'
+                      ? 'text-[#0180a1] bg-[#f4fafc]'
+                      : 'text-[#003a6c]/80 hover:text-[#0180a1] hover:bg-[#f4fafc]'
                       }`}
                   >
                     {product.name}
@@ -176,10 +176,10 @@ export default function MobileNav({ isOpen, onClose }) {
             <Link
               href="/about"
               onClick={onClose}
-              className="flex items-center justify-between py-4 text-lg font-bold tracking-tight text-plum-900 hover:text-peach-600 transition-colors uppercase"
+              className="flex items-center justify-between py-4 text-lg font-bold tracking-tight text-[#003a6c] hover:text-[#0180a1] transition-colors uppercase"
             >
               <span>About Us</span>
-              <ChevronRight className="w-5 h-5 text-plum-900/30" />
+              <ChevronRight className="w-5 h-5 text-[#003a6c]/30" />
             </Link>
           </div>
 
@@ -188,10 +188,10 @@ export default function MobileNav({ isOpen, onClose }) {
             <Link
               href="/faq"
               onClick={onClose}
-              className="flex items-center justify-between py-4 text-lg font-bold tracking-tight text-plum-900 hover:text-peach-600 transition-colors uppercase"
+              className="flex items-center justify-between py-4 text-lg font-bold tracking-tight text-[#003a6c] hover:text-[#0180a1] transition-colors uppercase"
             >
               <span>FAQs</span>
-              <ChevronRight className="w-5 h-5 text-plum-900/30" />
+              <ChevronRight className="w-5 h-5 text-[#003a6c]/30" />
             </Link>
           </div>
 
@@ -200,13 +200,13 @@ export default function MobileNav({ isOpen, onClose }) {
             <Link
               href="/wishlist"
               onClick={onClose}
-              className="flex items-center justify-between py-4 text-lg font-bold tracking-tight text-plum-900 hover:text-coral-600 transition-colors uppercase"
+              className="flex items-center justify-between py-4 text-lg font-bold tracking-tight text-[#003a6c] hover:text-[#0180a1] transition-colors uppercase"
             >
               <span className="flex items-center gap-2">
-                <Heart className={`w-5 h-5 ${wishlistCount > 0 ? 'text-coral-500 fill-coral-500' : 'text-plum-900/60'}`} />
+                <Heart className={`w-5 h-5 ${wishlistCount > 0 ? 'text-[#0180a1] fill-[#0180a1]' : 'text-[#003a6c]/60'}`} />
                 <span>My Wishlist</span>
               </span>
-              <ChevronRight className="w-5 h-5 text-plum-900/30" />
+              <ChevronRight className="w-5 h-5 text-[#003a6c]/30" />
             </Link>
           </div>
 
@@ -230,14 +230,14 @@ export default function MobileNav({ isOpen, onClose }) {
           </div>
         </nav>
 
-        {/* Bottom Bar: Login Button on Left + Social Media Icons on Right (Matches Reference Image 3) */}
-        <div className="px-6 py-4 bg-cream-50/70 border-t border-plum-900/10 flex items-center justify-between gap-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        {/* Bottom Bar: Login Button on Left + Social Media Icons on Right */}
+        <div className="px-6 py-4 bg-[#f4fafc] border-t border-[#003a6c]/10 flex items-center justify-between gap-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
           {hydrated && isAuthenticated ? (
             <div className="flex items-center gap-2">
               <Link
                 href="/account"
                 onClick={onClose}
-                className="inline-flex items-center gap-2 bg-peach-500 hover:bg-peach-600 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded shadow-xs transition-colors"
+                className="inline-flex items-center gap-2 bg-[#0180a1] hover:bg-[#003a6c] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded shadow-xs transition-colors"
               >
                 <User className="w-4 h-4" />
                 <span>{user?.name?.split(' ')[0] || 'My Account'}</span>
@@ -247,7 +247,7 @@ export default function MobileNav({ isOpen, onClose }) {
                   logout();
                   onClose();
                 }}
-                className="text-xs font-bold text-peach-600 px-2 py-1 hover:underline"
+                className="text-xs font-bold text-[#0180a1] hover:text-[#003a6c] px-2 py-1 hover:underline"
               >
                 Logout
               </button>
@@ -259,7 +259,7 @@ export default function MobileNav({ isOpen, onClose }) {
                 onClose();
                 useAuthModalStore.getState().openAuthModal();
               }}
-              className="inline-flex items-center gap-2 bg-peach-500 hover:bg-peach-600 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded shadow-xs transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 bg-[#0180a1] hover:bg-[#003a6c] text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded shadow-xs transition-colors cursor-pointer"
             >
               <User className="w-4 h-4" />
               <span>Login</span>

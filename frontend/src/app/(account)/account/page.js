@@ -15,7 +15,7 @@ const CORE_RECIPES = [
     slug: 'chicken-harvest',
     price: 179,
     size: '100g Packet',
-    image: '/images/products/chicken-harvest-front.jpg',
+    image: '/images/products/product boxes/chickenharvest-front.png',
     description: 'Farm fresh chicken, garden carrots, pumpkin & spinach — protein-packed daily nourishment.',
   },
   {
@@ -23,7 +23,7 @@ const CORE_RECIPES = [
     slug: 'chicken-homestyle',
     price: 189,
     size: '100g Packet',
-    image: '/images/products/chicken-homestyle-front.jpg',
+    image: '/images/products/product boxes/chickenricefeast-front.png',
     description: 'Tender simmered chicken, sweet potato & peas — gentle on sensitive stomachs.',
   },
   {
@@ -31,7 +31,7 @@ const CORE_RECIPES = [
     slug: 'golden-egg-quinoa',
     price: 189,
     size: '100g Packet',
-    image: '/images/products/golden-egg-quinoa-front.jpg',
+    image: '/images/products/product boxes/egg&ricefeast-front.png',
     description: 'Farm eggs, ancient Andean quinoa, and pumpkin — perfect for next week’s superfood energy boost.',
   },
   {
@@ -39,7 +39,7 @@ const CORE_RECIPES = [
     slug: 'paneer-greens',
     price: 179,
     size: '100g Packet',
-    image: '/images/products/paneer-greens-front.jpg',
+    image: '/images/products/product boxes/paneerdelight-front.png',
     description: 'Fresh dairy paneer, spinach & peas — rich in calcium and vegetarian goodness.',
   },
   {
@@ -47,7 +47,7 @@ const CORE_RECIPES = [
     slug: 'lamb-lentil-harvest',
     price: 219,
     size: '100g Packet',
-    image: '/images/products/lamb-lentil-harvest-front.jpg',
+    image: '/images/products/product boxes/lam&lentil-front.png',
     description: 'Slow-cooked lamb with sprouted lentils & zucchini for peak stamina and muscle recovery.',
   },
   {
@@ -55,7 +55,7 @@ const CORE_RECIPES = [
     slug: 'golden-chicken-broth',
     price: 149,
     size: '200ml Bottle',
-    image: '/images/products/golden-chicken-broth-front.jpg',
+    image: '/images/products/product boxes/chickenbroth-front.png',
     description: 'Slow-simmered bone broth packed with collagen, turmeric, and joint support.',
   },
 ];

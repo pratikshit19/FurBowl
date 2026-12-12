@@ -118,7 +118,7 @@ export default function Header() {
             {/* Left: Hamburger Menu Button (opens bottom drawer) */}
             <button
               type="button"
-              className="flex items-center justify-center w-10 h-10 -ml-1.5 rounded-full text-plum-900 hover:text-peach-600 active:scale-95 transition-all"
+              className="flex items-center justify-center w-10 h-10 -ml-1.5 rounded-full text-[#003a6c] hover:text-[#0180a1] active:scale-95 transition-all"
               onClick={() => setMobileNavOpen(true)}
               aria-label="Open menu"
               aria-expanded={mobileNavOpen}
@@ -146,7 +146,7 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => setSearchDrawerOpen(true)}
-                className="flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full text-plum-900 hover:text-teal-600 active:scale-95 transition-all cursor-pointer"
+                className="flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full text-[#003a6c] hover:text-[#0180a1] active:scale-95 transition-all cursor-pointer"
                 aria-label="Search products"
               >
                 <svg className="w-6 h-6 sm:w-6.5 sm:h-6.5 stroke-[2.2]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -156,14 +156,14 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => useCartStore.getState().openDrawer()}
-                className="flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full text-plum-900 hover:text-teal-600 relative active:scale-95 transition-all cursor-pointer"
+                className="flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full text-[#003a6c] hover:text-[#0180a1] relative active:scale-95 transition-all cursor-pointer"
                 aria-label={`Cart${hydrated && cartCount > 0 ? ` (${cartCount} items)` : ''}`}
               >
                 <svg className="w-6.5 h-6.5 sm:w-7 sm:h-7 stroke-[2]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
                 </svg>
                 {hydrated && cartCount > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 min-w-[19px] h-5 px-1 bg-peach-500 text-white text-[11px] font-extrabold rounded-full flex items-center justify-center leading-none shadow-xs">
+                  <span className="absolute -top-0.5 -right-0.5 min-w-[19px] h-5 px-1 bg-[#0180a1] text-white text-[11px] font-extrabold rounded-full flex items-center justify-center leading-none shadow-xs">
                     {cartCount > 9 ? '9+' : cartCount}
                   </span>
                 )}
@@ -188,7 +188,7 @@ export default function Header() {
             </Link>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center gap-6 xl:gap-8 2xl:gap-10" aria-label="Main navigation">
+            <nav className="hidden lg:flex items-center gap-4 xl:gap-8 2xl:gap-10" aria-label="Main navigation">
               {NAV_LINKS.map((link) => {
                 const isActive = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href));
 
@@ -203,7 +203,7 @@ export default function Header() {
                       <Link
                         href={link.href}
                         onClick={() => setProductsDropdownOpen(false)}
-                        className={`inline-flex items-center gap-1.5 text-[17.5px] xl:text-[18.5px] font-semibold transition-colors hover:text-[#0180a1] ${
+                        className={`inline-flex items-center gap-1.5 text-[15px] xl:text-[18px] whitespace-nowrap font-semibold transition-colors hover:text-[#0180a1] ${
                           isActive || productsDropdownOpen ? 'text-[#0180a1]' : 'text-[#003a6c]'
                         }`}
                       >
@@ -263,7 +263,7 @@ export default function Header() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`text-[17.5px] xl:text-[18.5px] font-semibold transition-colors hover:text-[#0180a1] ${
+                    className={`text-[15px] xl:text-[18px] whitespace-nowrap font-semibold transition-colors hover:text-[#0180a1] ${
                       isActive ? 'text-[#0180a1]' : 'text-[#003a6c]'
                     }`}
                   >
@@ -308,13 +308,13 @@ export default function Header() {
             */}
 
             {/* Right Actions */}
-            <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+            <div className="flex items-center gap-1.5 xl:gap-4 shrink-0">
               
               {/* Search Button -> Opens Right Slide-Out Search Drawer */}
               <button
                 type="button"
                 onClick={() => setSearchDrawerOpen(true)}
-                className="relative flex items-center justify-center w-10 h-10 rounded-full text-plum-900 hover:text-teal-600 hover:bg-plum-900/5 transition-colors cursor-pointer"
+                className="relative flex items-center justify-center w-10 h-10 rounded-full text-[#003a6c] hover:text-[#0180a1] hover:bg-[#f4fafc] transition-colors cursor-pointer"
                 aria-label="Search products"
                 title="Search products"
               >
@@ -327,7 +327,7 @@ export default function Header() {
               <button
                 type="button"
                 onClick={openAuthModal}
-                className="relative flex items-center justify-center w-10 h-10 rounded-full text-plum-900 hover:text-coral-500 hover:bg-plum-900/5 transition-colors cursor-pointer focus:outline-none"
+                className="relative flex items-center justify-center w-10 h-10 rounded-full text-[#003a6c] hover:text-[#0180a1] hover:bg-[#f4fafc] transition-colors cursor-pointer focus:outline-none"
                 aria-label="Account profile"
               >
                 <User className="w-6 h-6 stroke-[2]" />
@@ -336,10 +336,10 @@ export default function Header() {
               {/* Wishlist Icon */}
               <Link
                 href="/wishlist"
-                className="relative flex items-center justify-center w-10 h-10 rounded-full text-plum-900 hover:text-peach-600 hover:bg-plum-900/5 transition-colors"
+                className="relative flex items-center justify-center w-10 h-10 rounded-full text-[#003a6c] hover:text-[#0180a1] hover:bg-[#f4fafc] transition-colors"
                 aria-label={`Wishlist${hydrated && wishlistCount > 0 ? ` (${wishlistCount} items)` : ''}`}
               >
-                <svg className={`w-6 h-6 stroke-[2] ${hydrated && wishlistCount > 0 ? 'text-coral-600 fill-coral-50' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className={`w-6 h-6 stroke-[2] ${hydrated && wishlistCount > 0 ? 'text-[#0180a1] fill-[#f4fafc]' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
                 </svg>
               </Link>
@@ -348,20 +348,20 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => useCartStore.getState().openDrawer()}
-                className="flex items-center gap-2.5 px-3 py-2 rounded text-plum-900 hover:text-teal-600 hover:bg-plum-900/5 transition-all group cursor-pointer"
+                className="flex items-center gap-2 px-2.5 xl:px-3 py-2 rounded text-[#003a6c] hover:text-[#0180a1] hover:bg-[#f4fafc] transition-all group cursor-pointer"
                 aria-label={`Cart${hydrated && cartCount > 0 ? ` (${cartCount} items)` : ''}`}
               >
                 <div className="relative flex items-center justify-center">
-                  <svg className="w-7 h-7 text-plum-900 group-hover:text-teal-600 transition-colors stroke-[2]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className="w-7 h-7 text-[#003a6c] group-hover:text-[#0180a1] transition-colors stroke-[2]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
                   </svg>
                   {hydrated && cartCount > 0 && (
-                    <span className="absolute -top-1.5 -right-2 min-w-[18px] h-4.5 px-1 bg-peach-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center leading-none shadow-xs">
+                    <span className="absolute -top-1.5 -right-2 min-w-[18px] h-4.5 px-1 bg-[#0180a1] text-white text-[10px] font-bold rounded-full flex items-center justify-center leading-none shadow-xs">
                       {cartCount > 9 ? '9+' : cartCount}
                     </span>
                   )}
                 </div>
-                <span className="text-[17.5px] font-semibold text-plum-900 group-hover:text-teal-600 transition-colors hidden sm:inline">
+                <span className="text-[15px] xl:text-[17.5px] font-semibold text-[#003a6c] group-hover:text-[#0180a1] transition-colors hidden sm:inline">
                   Cart
                 </span>
               </button>

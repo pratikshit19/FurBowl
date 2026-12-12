@@ -116,18 +116,17 @@ async function main() {
     },
   });
 
-  await prisma.productImage.upsert({
-    where: { id: 'img-ch-1' },
-    update: {},
-    create: {
-      id: 'img-ch-1',
-      productId: chickenHarvest.id,
-      url: '/images/products/chicken-harvest-front.jpg',
-      altText: 'Praso Chicken Harvest - Front',
-      sortOrder: 1,
-      isPrimary: true,
-    },
-  });
+  for (const img of [
+    { id: 'img-ch-1', url: '/images/products/product boxes/chickenharvest-front.png', altText: 'Praso Chicken Harvest - Front', sortOrder: 1, isPrimary: true },
+    { id: 'img-ch-2', url: '/images/products/product boxes/chickenharvest-sideways.png', altText: 'Praso Chicken Harvest - Side', sortOrder: 2, isPrimary: false },
+    { id: 'img-ch-3', url: '/images/products/product boxes/chickenharvest-back.png', altText: 'Praso Chicken Harvest - Back', sortOrder: 3, isPrimary: false },
+  ]) {
+    await prisma.productImage.upsert({
+      where: { id: img.id },
+      update: { url: img.url, altText: img.altText, sortOrder: img.sortOrder, isPrimary: img.isPrimary },
+      create: { ...img, productId: chickenHarvest.id },
+    });
+  }
 
   // 2. Chicken Homestyle
   const chickenHomestyle = await prisma.product.upsert({
@@ -196,18 +195,17 @@ async function main() {
     },
   });
 
-  await prisma.productImage.upsert({
-    where: { id: 'img-chs-1' },
-    update: {},
-    create: {
-      id: 'img-chs-1',
-      productId: chickenHomestyle.id,
-      url: '/images/products/chicken-homestyle-front.jpg',
-      altText: 'Praso Chicken Homestyle - Front',
-      sortOrder: 1,
-      isPrimary: true,
-    },
-  });
+  for (const img of [
+    { id: 'img-chs-1', url: '/images/products/product boxes/chickenricefeast-front.png', altText: 'Praso Chicken Homestyle - Front', sortOrder: 1, isPrimary: true },
+    { id: 'img-chs-2', url: '/images/products/product boxes/chickenricefeast-sideways.png', altText: 'Praso Chicken Homestyle - Side', sortOrder: 2, isPrimary: false },
+    { id: 'img-chs-3', url: '/images/products/product boxes/chickenricefeast-back.png', altText: 'Praso Chicken Homestyle - Back', sortOrder: 3, isPrimary: false },
+  ]) {
+    await prisma.productImage.upsert({
+      where: { id: img.id },
+      update: { url: img.url, altText: img.altText, sortOrder: img.sortOrder, isPrimary: img.isPrimary },
+      create: { ...img, productId: chickenHomestyle.id },
+    });
+  }
 
   // 3. Golden Egg & Quinoa
   const goldenEggQuinoa = await prisma.product.upsert({
@@ -276,18 +274,16 @@ async function main() {
     },
   });
 
-  await prisma.productImage.upsert({
-    where: { id: 'img-geq-1' },
-    update: {},
-    create: {
-      id: 'img-geq-1',
-      productId: goldenEggQuinoa.id,
-      url: '/images/products/golden-egg-quinoa-front.jpg',
-      altText: 'Praso Golden Egg & Quinoa - Front',
-      sortOrder: 1,
-      isPrimary: true,
-    },
-  });
+  for (const img of [
+    { id: 'img-geq-1', url: '/images/products/product boxes/egg&ricefeast-front.png', altText: 'Praso Golden Egg & Quinoa - Front', sortOrder: 1, isPrimary: true },
+    { id: 'img-geq-2', url: '/images/products/product boxes/egg&ricefeast-back.png', altText: 'Praso Golden Egg & Quinoa - Back', sortOrder: 2, isPrimary: false },
+  ]) {
+    await prisma.productImage.upsert({
+      where: { id: img.id },
+      update: { url: img.url, altText: img.altText, sortOrder: img.sortOrder, isPrimary: img.isPrimary },
+      create: { ...img, productId: goldenEggQuinoa.id },
+    });
+  }
 
   // 4. Paneer & Greens
   const paneerGreens = await prisma.product.upsert({
@@ -356,18 +352,17 @@ async function main() {
     },
   });
 
-  await prisma.productImage.upsert({
-    where: { id: 'img-pg-1' },
-    update: {},
-    create: {
-      id: 'img-pg-1',
-      productId: paneerGreens.id,
-      url: '/images/products/paneer-greens-front.jpg',
-      altText: 'Praso Paneer & Greens - Front',
-      sortOrder: 1,
-      isPrimary: true,
-    },
-  });
+  for (const img of [
+    { id: 'img-pg-1', url: '/images/products/product boxes/paneerdelight-front.png', altText: 'Praso Paneer & Greens - Front', sortOrder: 1, isPrimary: true },
+    { id: 'img-pg-2', url: '/images/products/product boxes/paneerdelight-angle2.png', altText: 'Praso Paneer & Greens - Angle', sortOrder: 2, isPrimary: false },
+    { id: 'img-pg-3', url: '/images/products/product boxes/paneerdelight-back.png', altText: 'Praso Paneer & Greens - Back', sortOrder: 3, isPrimary: false },
+  ]) {
+    await prisma.productImage.upsert({
+      where: { id: img.id },
+      update: { url: img.url, altText: img.altText, sortOrder: img.sortOrder, isPrimary: img.isPrimary },
+      create: { ...img, productId: paneerGreens.id },
+    });
+  }
 
   // 5. Lamb Lentil Harvest
   const lambLentilHarvest = await prisma.product.upsert({
@@ -436,18 +431,16 @@ async function main() {
     },
   });
 
-  await prisma.productImage.upsert({
-    where: { id: 'img-llh-1' },
-    update: {},
-    create: {
-      id: 'img-llh-1',
-      productId: lambLentilHarvest.id,
-      url: '/images/products/lamb-lentil-harvest-front.jpg',
-      altText: 'Praso Lamb Lentil Harvest - Front',
-      sortOrder: 1,
-      isPrimary: true,
-    },
-  });
+  for (const img of [
+    { id: 'img-llh-1', url: '/images/products/product boxes/lam&lentil-front.png', altText: 'Praso Lamb Lentil Harvest - Front', sortOrder: 1, isPrimary: true },
+    { id: 'img-llh-2', url: '/images/products/product boxes/lam&lentil-back.png', altText: 'Praso Lamb Lentil Harvest - Back', sortOrder: 2, isPrimary: false },
+  ]) {
+    await prisma.productImage.upsert({
+      where: { id: img.id },
+      update: { url: img.url, altText: img.altText, sortOrder: img.sortOrder, isPrimary: img.isPrimary },
+      create: { ...img, productId: lambLentilHarvest.id },
+    });
+  }
 
   // 6. Golden Chicken Broth
   const goldenChickenBroth = await prisma.product.upsert({
@@ -516,18 +509,16 @@ async function main() {
     },
   });
 
-  await prisma.productImage.upsert({
-    where: { id: 'img-gcb-1' },
-    update: {},
-    create: {
-      id: 'img-gcb-1',
-      productId: goldenChickenBroth.id,
-      url: '/images/products/golden-chicken-broth-front.jpg',
-      altText: 'Praso Golden Chicken Broth - Front',
-      sortOrder: 1,
-      isPrimary: true,
-    },
-  });
+  for (const img of [
+    { id: 'img-gcb-1', url: '/images/products/product boxes/chickenbroth-front.png', altText: 'Praso Golden Chicken Broth - Front', sortOrder: 1, isPrimary: true },
+    { id: 'img-gcb-2', url: '/images/products/product boxes/chickenbroth-back.png', altText: 'Praso Golden Chicken Broth - Back', sortOrder: 2, isPrimary: false },
+  ]) {
+    await prisma.productImage.upsert({
+      where: { id: img.id },
+      update: { url: img.url, altText: img.altText, sortOrder: img.sortOrder, isPrimary: img.isPrimary },
+      create: { ...img, productId: goldenChickenBroth.id },
+    });
+  }
 
   console.log('✅ All 6 packaging lineup products created with variants and images');
 
@@ -595,15 +586,18 @@ async function main() {
   // ─── Hero Banners ───────────────────────────────────────────────────────
   await prisma.heroBanner.upsert({
     where: { id: 'banner-1' },
-    update: {},
+    update: {
+      desktopImageUrl: '/images/products/banners/cantpickone_carousel1.png',
+      mobileImageUrl: '/images/products/banners/cantpickone_carousel1.png',
+    },
     create: {
       id: 'banner-1',
-      title: 'Real Food. Pure Love.',
-      subtitle: 'Fresh, ready-to-eat meals made with human-grade ingredients your dog will love.',
-      ctaText: 'Shop Now',
-      ctaLink: '/shop',
-      desktopImageUrl: '/images/banners/hero-desktop-1.jpg',
-      mobileImageUrl: '/images/banners/hero-mobile-1.jpg',
+      title: 'Can’t Pick Just One? Let them try them all.',
+      subtitle: 'Real Human-Grade Ingredients. Try the trial pack.',
+      ctaText: 'Try The Trial Pack',
+      ctaLink: '/shop?tab=trial-packs',
+      desktopImageUrl: '/images/products/banners/cantpickone_carousel1.png',
+      mobileImageUrl: '/images/products/banners/cantpickone_carousel1.png',
       sortOrder: 1,
       isActive: true,
     },
@@ -611,16 +605,38 @@ async function main() {
 
   await prisma.heroBanner.upsert({
     where: { id: 'banner-2' },
-    update: {},
+    update: {
+      desktopImageUrl: '/images/products/banners/natural_carousel2.png',
+      mobileImageUrl: '/images/products/banners/natural_carousel2.png',
+    },
     create: {
       id: 'banner-2',
-      title: 'Find the Perfect Food',
-      subtitle: 'Take our quick quiz and discover the ideal Praso meal for your dog.',
-      ctaText: 'Take the Quiz',
-      ctaLink: '/find-food',
-      desktopImageUrl: '/images/banners/hero-desktop-2.jpg',
-      mobileImageUrl: '/images/banners/hero-mobile-2.jpg',
+      title: '100% Natural. 0% Compromise.',
+      subtitle: 'Fresh, ready-to-eat meals made with human-grade ingredients your dog will love.',
+      ctaText: 'Shop Now',
+      ctaLink: '/shop',
+      desktopImageUrl: '/images/products/banners/natural_carousel2.png',
+      mobileImageUrl: '/images/products/banners/natural_carousel2.png',
       sortOrder: 2,
+      isActive: true,
+    },
+  });
+
+  await prisma.heroBanner.upsert({
+    where: { id: 'banner-3' },
+    update: {
+      desktopImageUrl: '/images/products/banners/freshmeals_carousel3.png',
+      mobileImageUrl: '/images/products/banners/freshmeals_carousel3.png',
+    },
+    create: {
+      id: 'banner-3',
+      title: 'Fresh Meals for Happy Dogs',
+      subtitle: 'Complete ready-to-eat nutrition across chicken, lamb, egg, paneer, and bone broth.',
+      ctaText: 'Shop Now',
+      ctaLink: '/shop',
+      desktopImageUrl: '/images/products/banners/freshmeals_carousel3.png',
+      mobileImageUrl: '/images/products/banners/freshmeals_carousel3.png',
+      sortOrder: 3,
       isActive: true,
     },
   });

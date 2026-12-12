@@ -92,12 +92,12 @@ export default function Footer() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email"
-                    className="px-4 py-3 sm:py-3.5 text-xs sm:text-sm text-plum-900 placeholder-plum-900/40 bg-white flex-1 outline-none font-medium min-w-0 border-0"
+                    className="px-3 sm:px-4 py-3 sm:py-3.5 text-xs sm:text-sm text-plum-900 placeholder-plum-900/40 bg-white flex-1 outline-none font-medium min-w-0 border-0"
                   />
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="bg-[#0180a1] hover:bg-[#003a6c] !text-white font-bold text-xs sm:text-sm px-5 sm:px-7 py-3 sm:py-3.5 transition-all shrink-0 cursor-pointer shadow-none text-center rounded-none"
+                    className="bg-[#0180a1] hover:bg-[#003a6c] !text-white font-bold text-xs sm:text-sm px-4 sm:px-7 py-3 sm:py-3.5 transition-all shrink-0 cursor-pointer shadow-none text-center rounded-none whitespace-nowrap"
                     style={{ color: '#ffffff' }}
                   >
                     {submitting ? 'Joining…' : 'Join the pack'}

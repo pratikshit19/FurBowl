@@ -615,7 +615,7 @@ export default function AuthFlow({
 
           <form onSubmit={handleVerifySmsOtp}>
             <div
-              className="flex gap-2 sm:gap-2.5 mb-4 justify-center"
+              className="flex gap-1.5 sm:gap-2.5 mb-4 justify-center"
               onPaste={(e) => handleOtpPaste(setSmsOtp, smsOtpRefs, e)}
             >
               {smsOtp.map((digit, i) => (
@@ -629,7 +629,7 @@ export default function AuthFlow({
                   onChange={(e) => handleOtpChange(smsOtp, setSmsOtp, smsOtpRefs, i, e.target.value)}
                   onKeyDown={(e) => handleOtpKey(smsOtp, smsOtpRefs, i, e)}
                   autoFocus={i === 0}
-                  className={`w-10 h-12 sm:w-12 sm:h-14 text-center text-lg font-black border rounded-xl focus:outline-none transition-all ${
+                  className={`flex-1 max-w-[44px] sm:max-w-[48px] h-11 sm:h-14 text-center text-base sm:text-lg font-black border rounded-xl focus:outline-none transition-all ${
                     digit
                       ? 'border-[#0180a1] bg-[#f4fafc] text-[#003a6c]'
                       : 'border-[#003a6c]/15 bg-white text-[#003a6c] focus:border-[#0180a1] focus:ring-2 focus:ring-[#0180a1]/15'
@@ -685,7 +685,7 @@ export default function AuthFlow({
         <div>
           {/* Email Sub-mode Tabs: Email Code vs Password */}
           {emailMode !== 'forgot' && (
-            <div className="flex items-center justify-between text-xs mb-4 pb-2.5 border-b border-[#003a6c]/10">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs mb-4 pb-2.5 border-b border-[#003a6c]/10">
               <button
                 type="button"
                 onClick={() => {
@@ -784,7 +784,7 @@ export default function AuthFlow({
 
               <form onSubmit={handleVerifyEmailOtp}>
                 <div
-                  className="flex gap-2 sm:gap-2.5 mb-4 justify-center"
+                  className="flex gap-1.5 sm:gap-2.5 mb-4 justify-center"
                   onPaste={(e) => handleOtpPaste(setEmailOtp, emailOtpRefs, e)}
                 >
                   {emailOtp.map((digit, i) => (
@@ -800,7 +800,7 @@ export default function AuthFlow({
                       }
                       onKeyDown={(e) => handleOtpKey(emailOtp, emailOtpRefs, i, e)}
                       autoFocus={i === 0}
-                      className={`w-10 h-12 sm:w-12 sm:h-14 text-center text-lg font-black border rounded-xl focus:outline-none transition-all ${
+                      className={`flex-1 max-w-[44px] sm:max-w-[48px] h-11 sm:h-14 text-center text-base sm:text-lg font-black border rounded-xl focus:outline-none transition-all ${
                         digit
                           ? 'border-[#0180a1] bg-[#f4fafc] text-[#003a6c]'
                           : 'border-[#003a6c]/15 bg-white text-[#003a6c] focus:border-[#0180a1] focus:ring-2 focus:ring-[#0180a1]/15'
@@ -1037,7 +1037,7 @@ export default function AuthFlow({
               ) : (
                 <form onSubmit={handleResetPasswordSubmit} className="space-y-4">
                   <div
-                    className="flex gap-2 justify-center"
+                    className="flex gap-1.5 sm:gap-2.5 justify-center"
                     onPaste={(e) => handleOtpPaste(setResetOtp, resetOtpRefs, e)}
                   >
                     {resetOtp.map((digit, i) => (
@@ -1052,7 +1052,7 @@ export default function AuthFlow({
                           handleOtpChange(resetOtp, setResetOtp, resetOtpRefs, i, e.target.value)
                         }
                         onKeyDown={(e) => handleOtpKey(resetOtp, resetOtpRefs, i, e)}
-                        className={`w-10 h-12 text-center text-lg font-black border rounded-xl focus:outline-none transition-all ${
+                        className={`flex-1 max-w-[44px] sm:max-w-[48px] h-11 sm:h-13 text-center text-base sm:text-lg font-black border rounded-xl focus:outline-none transition-all ${
                           digit
                             ? 'border-[#0180a1] bg-[#f4fafc] text-[#003a6c]'
                             : 'border-[#003a6c]/15 bg-white text-[#003a6c] focus:border-[#0180a1]'

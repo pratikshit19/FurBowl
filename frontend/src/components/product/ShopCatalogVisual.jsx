@@ -52,11 +52,11 @@ const TABS = [
 ];
 
 const POUCH_IMAGE_MAP = {
-  'chicken-vegetables': '/images/products/chicken-harvest-front.jpg',
-  'chicken-rice-vegetables': '/images/products/chicken-homestyle-front.jpg',
-  'egg-superfood': '/images/products/golden-egg-quinoa-front.jpg',
-  'paneer-vegetables': '/images/products/paneer-greens-front.jpg',
-  'lamb-lentils': '/images/products/lamb-lentil-harvest-front.jpg',
+  'chicken-vegetables': '/images/products/product boxes/chickenharvest-front.png',
+  'chicken-rice-vegetables': '/images/products/product boxes/chickenricefeast-front.png',
+  'egg-superfood': '/images/products/product boxes/egg&ricefeast-front.png',
+  'paneer-vegetables': '/images/products/product boxes/paneer&ricefeast-front.png',
+  'lamb-lentils': '/images/products/product boxes/lam&lentil-front.png',
 };
 
 const RECIPE_VISUALS = {
@@ -160,7 +160,7 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
     e.stopPropagation();
     const primaryImg =
       (pack.breakdown && pack.breakdown[0] && POUCH_IMAGE_MAP[pack.breakdown[0].mealId]) ||
-      '/images/products/chicken-harvest-front.jpg';
+      '/images/products/product boxes/chickenharvest-front.png';
 
     addItem(
       {
@@ -183,13 +183,13 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
   };
 
   const getPackPouches = (pack) => {
-    const list = [];
+            const list = [];
     if (pack.breakdown) {
       pack.breakdown.forEach((item) => {
         for (let i = 0; i < item.count; i++) {
           list.push({
             name: item.name,
-            img: POUCH_IMAGE_MAP[item.mealId] || '/images/products/chicken-harvest-front.jpg',
+            img: POUCH_IMAGE_MAP[item.mealId] || '/images/products/product boxes/chickenharvest-front.png',
           });
         }
       });
@@ -201,9 +201,9 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
 
   return (
     <div className="w-full">
-      {/* Top Controls: Joined Segmented Category Tabs */}
+      {/* Top Controls: Joined Segmented Category Tabs across mobile, tablet, and desktop */}
       <div className="mb-7 sm:mb-8">
-        <div className="inline-flex flex-wrap sm:flex-nowrap items-stretch rounded-md border border-plum-900/15 bg-white overflow-hidden divide-x divide-plum-900/10 shadow-2xs">
+        <div className="w-full sm:w-auto grid grid-cols-3 sm:inline-flex items-stretch rounded-md border border-plum-900/15 bg-white overflow-hidden divide-x divide-plum-900/10 shadow-2xs">
           {TABS.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
@@ -211,7 +211,7 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`rounded-none px-3.5 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold transition-colors duration-150 cursor-pointer inline-flex items-center gap-1.5 ${
+                className={`rounded-none px-2 sm:px-5 py-2 sm:py-2.5 text-[11px] sm:text-sm font-semibold transition-colors duration-150 cursor-pointer flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 text-center leading-tight ${
                   isActive
                     ? 'bg-[#0180a1] text-white'
                     : 'bg-white text-[#003a6c]/75 hover:bg-[#f3fafc] hover:text-[#0180a1]'
@@ -219,7 +219,7 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
               >
                 <span>{tab.label}</span>
                 <span
-                  className={`text-[11px] font-medium ${
+                  className={`text-[10px] sm:text-[11px] font-medium ${
                     isActive ? 'text-white/85' : 'text-plum-900/45'
                   }`}
                 >
@@ -298,7 +298,7 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
                       }}
                       aria-label={isWishlisted(recipe.id) ? "Remove from wishlist" : "Add to wishlist"}
                       title={isWishlisted(recipe.id) ? "In your Wishlist" : "Add to Wishlist"}
-                      className={`absolute top-2 right-2 z-30 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all cursor-pointer active:scale-90 ${
+                      className={`absolute top-2 ${visual.isSuperSaver ? 'right-14 sm:right-16' : 'right-2'} z-30 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all cursor-pointer active:scale-90 ${
                         isWishlisted(recipe.id)
                           ? 'bg-coral-50 text-coral-600 shadow-sm ring-1 ring-coral-400/40'
                           : 'bg-white/85 backdrop-blur-xs text-plum-900/40 hover:text-coral-500 hover:bg-white shadow-2xs'
@@ -422,7 +422,7 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
                           id: pack.id,
                           name: pack.title,
                           slug: pack.slug,
-                          image: pouches[0]?.img || '/images/products/chicken-harvest-front.jpg',
+                          image: pouches[0]?.img || '/images/products/product boxes/chickenharvest-front.png',
                           price: pack.price,
                           originalPrice: pack.originalPrice,
                           size: `Pack of ${pack.packCount}`,
@@ -430,7 +430,7 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
                       }}
                       aria-label={isWishlisted(pack.id) ? "Remove from wishlist" : "Add to wishlist"}
                       title={isWishlisted(pack.id) ? "In your Wishlist" : "Add to Wishlist"}
-                      className={`absolute top-2 right-2 z-30 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all cursor-pointer active:scale-90 ${
+                      className={`absolute top-2 ${pack.flagship ? 'right-14 sm:right-16' : 'right-2'} z-30 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all cursor-pointer active:scale-90 ${
                         isWishlisted(pack.id)
                           ? 'bg-coral-50 text-coral-600 shadow-sm ring-1 ring-coral-400/40'
                           : 'bg-white/85 backdrop-blur-xs text-plum-900/40 hover:text-coral-500 hover:bg-white shadow-2xs'
@@ -478,7 +478,7 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
                       <p className="text-[10px] sm:text-xs text-plum-900/60 font-medium mt-0.5 line-clamp-1">
                         {pack.tagline}
                       </p>
-                      <div className="flex items-baseline gap-1.5 sm:gap-2 mt-1 sm:mt-1.5 mb-0.5">
+                      <div className="flex flex-wrap items-baseline gap-1 sm:gap-2 mt-1 sm:mt-1.5 mb-0.5">
                         <span className="text-sm sm:text-lg font-bold text-plum-900">
                           ₹{pack.price.toLocaleString('en-IN')}
                         </span>
@@ -592,7 +592,7 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
                       <p className="text-[10px] sm:text-xs text-plum-900/60 font-medium mt-0.5 line-clamp-1">
                         {pack.popularFor}
                       </p>
-                      <div className="flex items-baseline gap-1.5 sm:gap-2 mt-1 sm:mt-1.5 mb-0.5">
+                      <div className="flex flex-wrap items-baseline gap-1 sm:gap-2 mt-1 sm:mt-1.5 mb-0.5">
                         <span className="text-sm sm:text-lg font-bold text-plum-900">
                           {pack.price ? `₹${pack.price.toLocaleString('en-IN')}` : savings}
                         </span>
