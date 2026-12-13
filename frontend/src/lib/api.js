@@ -102,7 +102,7 @@ export async function apiFetch(endpoint, options = {}) {
       const controller = new AbortController();
       const timer = setTimeout(() => {
         controller.abort(new DOMException('Request timed out', 'AbortError'));
-      }, 15000);
+      }, 30000);
 
       try {
         const response = await fetch(`${base}${endpoint}`, {

@@ -2,6 +2,19 @@
 const nextConfig = {
   // Vercel handles its own build tracing; keep standalone only for Docker/custom servers
   ...(process.env.VERCEL ? {} : { output: 'standalone' }),
+  async rewrites() {
+    const backendOrigin =
+      process.env.BACKEND_ORIGIN ||
+      (process.env.VERCEL ? 'https://furbowl.onrender.com' : '');
+    if (!backendOrigin) return [];
+    const normalizedOrigin = backendOrigin.replace(/\/+$/, '');
+    return [
+      {
+        source: '/api/:path*',
+        destination: `${normalizedOrigin}/api/:path*`,
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       {

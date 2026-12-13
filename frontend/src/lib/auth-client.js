@@ -54,8 +54,8 @@ function formatFetchError(err, fallback = 'Could not connect to server. Please t
   return msg || fallback;
 }
 
-/** Fetch with an explicit AbortError reason and timeout (default 15s) */
-async function fetchWithTimeout(url, options, timeoutMs = 15000) {
+/** Fetch with an explicit AbortError reason and timeout (default 30s for Render cold starts) */
+async function fetchWithTimeout(url, options, timeoutMs = 30000) {
   const controller = new AbortController();
   const timer = setTimeout(() => {
     controller.abort(new DOMException('Request timed out', 'AbortError'));
@@ -81,18 +81,30 @@ async function postAuth(path, body, fallbackError, { requireUser = false } = {})
         credentials: 'include',
       });
 
-      const data = await res.json().catch(() => ({}));
+      const contentType = res.headers.get('content-type') || '';
+      const isJson = contentType.includes('application/json');
+      const data = isJson ? await res.json().catch(() => ({})) : {};
 
       if (res.ok && (!requireUser || data.user)) {
         return { success: true, ...data };
       }
 
+      if (!res.ok && !isJson) {
+        lastError =
+          res.status === 404
+            ? 'Authentication endpoint could not be reached (404).'
+            : `Authentication service temporarily unavailable (${res.status}). Please try again.`;
+        continue;
+      }
+
       const apiMsg =
         typeof data.error === 'string'
           ? data.error
-          : data.message || fallbackError;
+          : typeof data.message === 'string'
+          ? data.message
+          : fallbackError;
 
-      // Do not retry alternate endpoint on explicit 4xx validation/auth errors
+      // Do not retry alternate endpoint on explicit 4xx JSON validation/auth errors
       if (res.status >= 400 && res.status < 500) {
         return { success: false, error: apiMsg, status: res.status };
       }
