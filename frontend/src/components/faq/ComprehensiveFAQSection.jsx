@@ -7,7 +7,7 @@ import {
   ChevronDown,
   MessageCircle,
   Info,
-  Sparkles,
+  Leaf,
   Package,
   ShieldCheck,
   ArrowDown,
@@ -49,7 +49,7 @@ export const FAQ_CATEGORIES = [
     id: 'ingredients',
     label: 'Ingredients & Recipes',
     badge: 'INGREDIENTS & RECIPES',
-    icon: Sparkles,
+    icon: Leaf,
     description: 'Fresh meats, vegetables, superfoods, and custom recipe options.',
     faqs: [
       {

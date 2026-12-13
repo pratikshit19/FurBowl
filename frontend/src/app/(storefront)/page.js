@@ -4,6 +4,7 @@ import WhyFurBowlSection from '@/components/home/WhyFurBowlSection';
 import IngredientsSection from '@/components/home/IngredientsSection';
 import MenuSection from '@/components/home/MenuSection';
 import ComparisonSection from '@/components/home/ComparisonSection';
+import KitchenProcessSection from '@/components/home/KitchenProcessSection';
 import DogStatsSection from '@/components/home/DogStatsSection';
 import FAQSection from '@/components/home/FAQSection';
 
@@ -34,7 +35,10 @@ export default function HomePage() {
       {/* 5. Comparison Section */}
       <ComparisonSection />
 
-      {/* 6. Section where there are some stats for dogs */}
+      {/* 6. From Kitchen to Bowl (3 Steps + Estimator) */}
+      <KitchenProcessSection />
+
+      {/* 7. Section where there are some stats for dogs */}
       <DogStatsSection />
 
       {/* 7. FAQs — Before Choosing PRASO (Last section) */}

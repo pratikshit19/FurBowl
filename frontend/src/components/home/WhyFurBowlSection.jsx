@@ -1,183 +1,131 @@
 'use client';
 
-import { useState, useRef } from 'react';
 import Image from 'next/image';
-import { Leaf, ShieldCheck, Utensils, Sparkles } from 'lucide-react';
-import Parallax, { ParallaxFloat } from '@/components/common/Parallax';
+import Link from 'next/link';
+import { ArrowRight, CheckCircle2, Leaf, ShieldCheck, Utensils } from 'lucide-react';
 
-const WHY_FURBOWL_CARDS = [
-  {
-    id: 'fresh-ingredients',
-    heading: 'Fresh, Real Ingredients',
-    subheading: 'Real meat, fresh vegetables & wholesome superfoods — nothing artificial.',
-    bgColor: '#f3fafc',
-    accentColor: '#15aec0',
-    iconBg: '#15aec0',
-    badge: '100% Whole Foods',
-    image: '/images/why-furbowl/fresh-ingredients.jpg',
-    objectPosition: 'object-[center_62%]',
-    icon: <Leaf className="w-5 h-5 text-white" strokeWidth={2.2} />,
-  },
-  {
-    id: 'balanced-nutrition',
-    heading: '0% Artificial Preservatives',
-    subheading: 'Freshly cooked & flash-frozen. Zero synthetic chemicals or shelf-life extenders.',
-    bgColor: '#ffffff',
-    accentColor: '#0180a1',
-    iconBg: '#0180a1',
-    badge: 'Steam-Cooked Fresh',
-    image: '/images/why-furbowl/no-preservatives.jpg',
-    objectPosition: 'object-[center_55%]',
-    icon: <ShieldCheck className="w-5 h-5 text-white" strokeWidth={2.2} />,
-  },
-  {
-    id: 'human-grade',
-    heading: '100% Human-Grade',
-    subheading: 'Clean culinary kitchen standards. Food so safe and wholesome you could eat it.',
-    bgColor: '#f3fafc',
-    accentColor: '#003a6c',
-    iconBg: '#003a6c',
-    badge: 'Table-Grade Quality',
-    image: '/images/why-furbowl/human-grade.jpg',
-    objectPosition: 'object-[center_50%]',
-    icon: <Utensils className="w-5 h-5 text-white" strokeWidth={2.2} />,
-  },
-  {
-    id: 'no-colours',
-    heading: 'No Artificial Colours',
-    subheading: 'Vibrant natural hues extracted purely from carrots, beets, spinach & turmeric.',
-    bgColor: '#ffffff',
-    accentColor: '#0180a1',
-    iconBg: '#0180a1',
-    badge: '0% Synthetic Dyes',
-    image: '/images/why-furbowl/no-colours.jpg',
-    objectPosition: 'object-center',
-    icon: <Sparkles className="w-5 h-5 text-white" strokeWidth={2.2} />,
-  },
-];
-
-export default function WhyFurBowlSection() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const scrollRef = useRef(null);
-
-  const handleScroll = () => {
-    if (!scrollRef.current) return;
-    const { scrollLeft, offsetWidth } = scrollRef.current;
-    const cardWidth = offsetWidth * 0.78;
-    const index = Math.round(scrollLeft / (cardWidth || 1));
-    setActiveIndex(Math.min(Math.max(0, index), WHY_FURBOWL_CARDS.length - 1));
-  };
+export default function WhyFurBowlSection({ asPageHero = false }) {
+  const HeadingTag = asPageHero ? 'h1' : 'h2';
 
   return (
-    <section id="why-furbowl-section" className="py-14 sm:py-18 lg:py-24 bg-white border-b border-plum-900/5 relative overflow-hidden">
-      <div className="container-main max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14 lg:mb-20 px-2">
-          <p className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#0180a1] mb-2 sm:mb-2.5">
-            WHY PRASO?
-          </p>
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-            <span className="text-[#003a6c] block sm:inline">Fresh Food,</span>{' '}
-            <span className="text-[#15aec0] block sm:inline">Made the Praso way</span>
-          </h2>
-          <p className="mt-2.5 sm:mt-3 text-xs sm:text-sm text-plum-900/65 font-normal max-w-lg mx-auto leading-relaxed">
-            Every bowl is crafted with real meat, human-grade produce, and scientifically balanced nutrients — pure wellness in every bite.
-          </p>
-        </div>
+    <section
+      id="why-furbowl-section"
+      className="relative overflow-hidden bg-gradient-to-br from-[#fffdf2] via-[#ffffff] to-[#f3fafc] border-b border-[#003a6c]/10"
+    >
+      <div className="container-main max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Copy Column */}
+          <div className="lg:col-span-6 text-left">
+            {/* Pill Eyebrow */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e2f5f9] border border-[#98d5e7]/70 text-[#016986] text-xs font-extrabold uppercase tracking-wider mb-5">
+              <span className="w-2 h-2 rounded-full bg-[#15aec0]" />
+              <span>WHY PRASO?</span>
+            </div>
 
-        {/* Responsive Track: Swipeable Carousel on Mobile, 4-Col Grid on Desktop */}
-        <div
-          ref={scrollRef}
-          onScroll={handleScroll}
-          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-          className="flex lg:grid lg:grid-cols-4 gap-4 sm:gap-5 overflow-x-auto lg:overflow-visible pb-4 pt-2 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 scroll-smooth no-scrollbar [&::-webkit-scrollbar]:hidden snap-x snap-mandatory items-stretch scroll-pl-4 sm:scroll-pl-6 lg:scroll-pl-0"
-        >
-          {WHY_FURBOWL_CARDS.map((card) => (
-            <div
-              key={card.id}
-              className="w-[80vw] max-w-[300px] sm:w-[320px] lg:max-w-none lg:w-full shrink-0 snap-start flex flex-col relative group"
-            >
-              {/* Desktop: Dog peeking over Card 4 with Parallax Motion */}
-              {card.id === 'no-colours' && (
-                <div className="hidden lg:block absolute -top-[195px] xl:-top-[235px] left-1/2 -translate-x-1/2 w-[200px] h-[245px] xl:w-[240px] xl:h-[294px] pointer-events-none z-30">
-                  <Parallax speed={-0.12}>
-                    <div className="relative w-[200px] h-[245px] xl:w-[240px] xl:h-[294px] transition-transform duration-300 group-hover:-translate-y-1">
-                      <Image
-                        src="/images/why-furbowl/dog-perfect-peeking.png"
-                        alt="Happy Dog with sunglasses taking support on card"
-                        fill
-                        sizes="(min-width: 1280px) 240px, 200px"
-                        className="object-contain object-bottom drop-shadow-md"
-                        priority
-                      />
-                    </div>
-                  </Parallax>
-                </div>
-              )}
+            {/* Headline */}
+            <HeadingTag className="text-4xl sm:text-5xl lg:text-[3.4rem] font-black tracking-tight leading-[1.05] text-[#003a6c]">
+              Fresh Food, <span className="text-[#0180a1]">Made</span>
+              <br />
+              <span className="text-[#0180a1]">the Praso Way.</span>
+            </HeadingTag>
 
-              {/* Card Container */}
-              <div
-                className="relative rounded-2xl p-4 sm:p-5 h-full flex flex-col justify-between border border-plum-900/10 shadow-xs hover:shadow-xl transition-all duration-300 group-hover:-translate-y-1 overflow-hidden"
-                style={{ backgroundColor: card.bgColor }}
+            {/* Subtitle */}
+            <p className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-[17px] text-[#003a6c]/75 font-normal leading-relaxed max-w-xl">
+              Every bowl is crafted with real meat, human-grade produce, and scientifically balanced nutrients — pure wellness in every bite.
+            </p>
+
+            {/* CTA Buttons */}
+            <div className="mt-6 sm:mt-7 flex flex-wrap items-center gap-3 sm:gap-4">
+              <Link
+                href="/shop"
+                className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-[#003a6c] hover:bg-[#0180a1] text-white font-bold text-sm transition-all shadow-md hover:shadow-lg active:scale-95"
               >
-                {/* Upper Content */}
-                <div>
-                  <div
-                    className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shadow-xs transition-transform duration-300 group-hover:scale-105"
-                    style={{ backgroundColor: card.iconBg }}
-                  >
-                    {card.icon}
-                  </div>
-                  <h3 className="font-semibold text-base sm:text-lg text-[#003a6c] tracking-tight leading-snug mt-3 sm:mt-3.5 group-hover:text-[#0180a1] transition-colors">
-                    {card.heading}
-                  </h3>
-                  <p className="text-xs sm:text-[12.5px] text-[#003a6c]/75 font-normal leading-relaxed mt-1 sm:mt-1.5">
-                    {card.subheading}
-                  </p>
-                </div>
+                <span>Explore Our Meals</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
 
-                {/* Bottom High-Quality Photography Frame */}
-                <div className="relative w-full h-[175px] sm:h-[195px] lg:h-[210px] mt-4 rounded-xl overflow-hidden shadow-xs border border-plum-900/10 group-hover:border-plum-900/20 transition-all duration-300 bg-white/40">
-                  <Image
-                    src={card.image}
-                    alt={card.heading}
-                    fill
-                    sizes="(min-width: 1024px) 25vw, 80vw"
-                    className={`object-cover ${card.objectPosition} transition-transform duration-700 ease-out group-hover:scale-108`}
-                  />
-                  {/* Gentle gradient overlay for contrast */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent pointer-events-none transition-opacity duration-300 group-hover:from-black/45" />
+              <Link
+                href="/shop?tab=trial-packs"
+                className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-white hover:bg-[#fef9c3]/45 text-[#003a6c] border border-[#98d5e7] font-bold text-sm transition-all shadow-xs active:scale-95"
+              >
+                <span>Try the 7-Day Trial Pack</span>
+              </Link>
+            </div>
 
-                  {/* Floating Micro-Badge */}
-                  <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between pointer-events-none">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-md text-plum-950 text-[10px] sm:text-[10.5px] font-semibold shadow-sm border border-white/60">
-                      <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: card.accentColor }} />
-                      <span>{card.badge}</span>
-                    </span>
-                  </div>
-                </div>
+            {/* 3 Trust Checkmarks */}
+            <div className="mt-7 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 max-w-md text-xs sm:text-[13px] font-semibold text-[#003a6c]/80">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-[#15aec0] shrink-0" />
+                <span>100% Human-Grade Kitchens</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-[#15aec0] shrink-0" />
+                <span>Vet-Formulated Nutrition</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-[#15aec0] shrink-0" />
+                <span>0% Preservatives</span>
               </div>
             </div>
-          ))}
-        </div>
+          </div>
 
-        {/* Mobile Dot Indicators */}
-        <div className="flex lg:hidden justify-center items-center gap-1.5 mt-4">
-          {WHY_FURBOWL_CARDS.map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              onClick={() => {
-                if (scrollRef.current) {
-                  const cardWidth = scrollRef.current.offsetWidth * 0.78;
-                  scrollRef.current.scrollTo({ left: i * cardWidth, behavior: 'smooth' });
-                }
-              }}
-              aria-label={`Go to slide ${i + 1}`}
-              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${activeIndex === i ? 'w-5 bg-[#0180a1]' : 'w-1.5 bg-[#0180a1]/25'
-                }`}
-            />
-          ))}
+          {/* Right Hero Framed Card */}
+          <div className="lg:col-span-6 relative pt-4 sm:pt-6 px-1 sm:px-3">
+            {/* Top-Left Floating Callout Card */}
+            <div className="relative sm:absolute sm:-top-1 sm:left-0 z-20 mb-3 sm:mb-0 inline-flex items-center gap-2.5 bg-white rounded-2xl px-3.5 py-2.5 shadow-[0_10px_28px_rgba(0,58,108,0.12)] border border-[#003a6c]/8">
+              <span className="w-8 h-8 rounded-full bg-[#e2f5f9] flex items-center justify-center shrink-0">
+                <Leaf className="w-4 h-4 text-[#0180a1]" />
+              </span>
+              <div>
+                <p className="text-xs font-extrabold text-[#003a6c] leading-tight">100% Human-Grade</p>
+                <p className="text-[11px] text-[#003a6c]/65 leading-tight">Zero meat meals or fillers</p>
+              </div>
+            </div>
+
+            {/* Top-Right Dark Navy Floating Badge */}
+            <div className="hidden sm:flex items-center gap-2.5 absolute top-8 -right-1 lg:-right-3 z-20 bg-[#003a6c] text-white rounded-2xl px-3.5 py-2.5 shadow-[0_12px_28px_rgba(0,58,108,0.22)] border border-white/15">
+              <ShieldCheck className="w-4 h-4 text-[#fef08a] shrink-0" />
+              <div>
+                <p className="text-xs font-extrabold leading-tight">0% Preservatives</p>
+                <p className="text-[10.5px] text-white/80 leading-tight">Gently steam-cooked</p>
+              </div>
+            </div>
+
+            {/* Framed Dog Image */}
+            <div className="relative rounded-3xl overflow-hidden border-[6px] sm:border-[8px] border-[#fef9c3]/80 shadow-[0_20px_48px_rgba(0,58,108,0.12)] bg-[#f3fafc] aspect-[4/3]">
+              <Image
+                src="/images/why-praso-hero-dog.jpg"
+                alt="Happy smiling dog enjoying fresh human-grade Praso nutrition"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover object-[center_25%]"
+              />
+
+              {/* Bottom Overlay Standard Card */}
+              <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 z-20 bg-white/95 backdrop-blur-md rounded-2xl p-3 sm:p-4 shadow-lg border border-white flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div className="flex items-center gap-3">
+                  <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#e2f5f9] flex items-center justify-center shrink-0">
+                    <Utensils className="w-4 h-4 sm:w-5 sm:h-5 text-[#0180a1]" />
+                  </span>
+                  <div>
+                    <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#0180a1]">
+                      REAL BOWL STANDARD
+                    </p>
+                    <p className="text-xs sm:text-sm font-extrabold text-[#003a6c] leading-snug">
+                      Chicken Harvest &amp; Garden Veggies
+                    </p>
+                    <p className="text-[10.5px] sm:text-[11px] text-[#003a6c]/65 font-medium">
+                      72% Natural Moisture • High Bio-Available Protein
+                    </p>
+                  </div>
+                </div>
+                <span className="self-start sm:self-center shrink-0 inline-flex items-center px-3 py-1 rounded-full bg-[#003a6c] text-white text-[11px] font-bold">
+                  FSSAI Certified
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

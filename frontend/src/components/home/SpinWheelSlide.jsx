@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Gift, RotateCcw, Check, Copy, ArrowRight, Tag, ShieldCheck, X, PartyPopper } from 'lucide-react';
@@ -93,42 +94,26 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
 
   return (
     <div className="relative w-full h-full overflow-hidden select-none bg-[#f3fafc] flex items-center">
-      {/* ─── 1. SEAMLESS STUDIO BACKDROP (BACKGROUND LAYER, Z-0) ─── */}
+      {/* ─── 1. STUDIO SCENE BACKDROP + DOG + BOWL (BACKGROUND LAYER, Z-0) ─── */}
       <div className="absolute inset-0 z-0 pointer-events-none select-none">
-        {/* Desktop 3:1 Studio Backdrop */}
         <Image
-          src="/images/furbowl_studio_backdrop_3to1.png"
-          alt="Praso Studio Backdrop"
+          src="/images/home/spinning wheel carousel image.png"
+          alt="Praso smiling dog with fresh dog food bowl, chicken, carrots, peas, spinach, and sweet potato"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center hidden md:block"
+          className="object-cover object-[56%_58%] sm:object-[54%_58%] md:object-[52%_60%] lg:object-[50%_58%]"
         />
-        {/* Mobile 16:9 Studio Backdrop */}
-        <Image
-          src="/images/furbowl_studio_backdrop_mobile.png"
-          alt="Praso Studio Backdrop"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center md:hidden"
-        />
+        {/* Subtle left-edge readability wash on smaller screens so dark navy text stays crisp */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#f8f1e4]/90 via-[#f8f1e4]/55 to-transparent sm:from-[#f8f1e4]/75 sm:via-[#f8f1e4]/25 lg:from-[#f8f1e4]/45 lg:via-transparent" />
       </div>
 
-      {/* ─── 2. INTERACTIVE SPINNING WHEEL (BEHIND THE DOG IMAGE, Z-10) ─── */}
+      {/* ─── 2. INTERACTIVE SPINNING WHEEL (RIGHT STUDIO SPACE, Z-20) ─── */}
       <div
-        className="absolute z-10 pointer-events-auto aspect-square -translate-x-1/2 -translate-y-1/2 left-[76%] sm:left-[79%] md:left-[82.5%] top-[43%] sm:top-[40%] md:top-[38%] h-[68%] sm:h-[65%] md:h-[63%]"
+        className="absolute z-20 pointer-events-auto aspect-square -translate-y-1/2 right-[3.5%] sm:right-[7.5%] md:right-[8%] lg:right-[7%] top-[44%] sm:top-[44%] md:top-[43%] h-[49%] sm:h-[58%] md:h-[63%] lg:h-[67%]"
       >
         <div className="relative w-full h-full flex items-center justify-center">
-          {/* Wheel 3D Stand Foot behind wheel */}
-          <div
-            className="absolute bottom-[-14%] left-1/2 -translate-x-1/2 w-[30%] h-[18%] bg-[#003a6c] rounded-b-xl shadow-lg border border-[#003a6c]/80 pointer-events-none z-0"
-            style={{
-              clipPath: 'polygon(15% 0%, 85% 0%, 100% 100%, 0% 100%)',
-            }}
-          />
-
-          {/* Outer Plum Rim with Crisp White Bevel */}
+          {/* Outer Rim with Crisp White Bevel */}
           <div className="absolute inset-0 rounded-full bg-[#003a6c] shadow-[0_12px_32px_rgba(49,16,47,0.3)] pointer-events-none z-5 border-[4px] border-white/95 ring-1 ring-black/10" />
 
           {/* Thin inner cream ring */}
@@ -301,37 +286,24 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
         </div>
       </div>
 
-      {/* ─── 3. USER SUPPLIED ASSET: DOG + BOWL + INGREDIENTS (IN FRONT OF WHEEL, Z-20) ─── */}
-      <div className="absolute right-[-6%] sm:right-[0%] md:right-[2%] bottom-0 h-[86%] sm:h-[92%] md:h-[98%] aspect-[1774/887] pointer-events-none z-20">
-        <Image
-          src="/images/border_collie_spin.png"
-          alt="Happy smiling dog with Praso fresh dog food bowl, chicken, carrots, and sweet potato"
-          fill
-          priority
-          sizes="(max-width: 768px) 95vw, 68vw"
-          className="object-contain object-bottom drop-shadow-sm"
-        />
-      </div>
-
-
-      {/* ─── 5. PURE LIVE HTML & CSS TYPOGRAPHY, BUTTONS & VALUE PROPS (LEFT COLUMN, Z-30) ─── */}
-      <div className="relative z-30 w-full h-full flex items-center pointer-events-none px-3 sm:px-6 md:px-12 lg:px-[5.5%]">
-        <div className="w-full max-w-[48%] sm:max-w-[45%] md:max-w-[43%] lg:max-w-[41%] flex flex-col items-start pointer-events-auto -translate-y-[1%] sm:-translate-y-[2%]">
+      {/* ─── 3. PURE LIVE HTML & CSS TYPOGRAPHY, BUTTONS & VALUE PROPS (LEFT COLUMN, Z-30) ─── */}
+      <div className="relative z-30 w-full h-full flex items-center pointer-events-none px-3.5 sm:px-14 md:px-16 lg:px-[6.5%]">
+        <div className="w-full max-w-[54%] sm:max-w-[44%] md:max-w-[40%] lg:max-w-[38%] flex flex-col items-start pointer-events-auto -translate-y-[1%] sm:-translate-y-[2%]">
           {/* Pill Badge */}
-          <div className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-teal-50 border border-teal-300/40 text-teal-700 text-[8px] sm:text-xs font-bold uppercase tracking-wider mb-1 sm:mb-2 md:mb-3 shadow-xs">
+          <div className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white/85 border border-teal-300/50 text-teal-800 text-[8px] sm:text-[10px] md:text-xs font-bold uppercase tracking-wider mb-1 sm:mb-2 md:mb-2.5 shadow-xs backdrop-blur-xs">
             <Tag className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" />
             <span>EXCLUSIVE OFFER</span>
           </div>
 
           {/* Headline: Spin to Save! */}
-          <h2 className="text-xl sm:text-3xl md:text-[2.75rem] lg:text-[3.35rem] xl:text-[3.7rem] font-black text-[#003a6c] leading-[0.95] tracking-tight">
+          <h2 className="text-xl sm:text-3xl md:text-[2.35rem] lg:text-[3rem] xl:text-[3.5rem] font-black text-[#003a6c] leading-[0.95] tracking-tight">
             Spin to Save!
           </h2>
 
           {/* Subheading: Up to 25% OFF */}
           <div className="flex items-center gap-1.5 sm:gap-2 mt-0.5 sm:mt-1.5 md:mt-2">
-            <span className="text-sm sm:text-xl md:text-[2.05rem] lg:text-[2.6rem] font-black text-[#003a6c] uppercase tracking-tight leading-none">
-              Up to <span className="text-[#15aec0]">25% OFF</span>
+            <span className="text-sm sm:text-xl md:text-[1.75rem] lg:text-[2.25rem] xl:text-[2.5rem] font-black text-[#003a6c] uppercase tracking-tight leading-none">
+              Up to <span className="text-[#0180a1]">25% OFF</span>
             </span>
             <div className="flex flex-col gap-0.5 sm:gap-1 items-start ml-0.5">
               <span className="w-2.5 sm:w-4 h-0.5 sm:h-1 bg-[#15aec0] rounded-full rotate-[20deg]" />
@@ -340,17 +312,17 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
           </div>
 
           {/* Description Paragraph */}
-          <p className="text-[9px] sm:text-xs md:text-sm lg:text-[0.95rem] text-[#003a6c]/80 font-medium mt-1 sm:mt-2 md:mt-3 leading-tight sm:leading-snug max-w-sm md:max-w-md">
+          <p className="text-[9.5px] sm:text-xs md:text-sm lg:text-[0.95rem] text-[#003a6c]/85 font-medium mt-1 sm:mt-2 md:mt-2.5 leading-tight sm:leading-snug max-w-xs sm:max-w-sm md:max-w-md">
             Every spin wins! Unlock exclusive discounts & free shipping.
           </p>
 
           {/* CTA Buttons */}
-          <div className="mt-2 sm:mt-3 md:mt-4 flex flex-wrap items-center gap-1.5 sm:gap-2.5 md:gap-3">
+          <div className="mt-2 sm:mt-3 md:mt-3.5 lg:mt-4 flex flex-wrap items-center gap-1.5 sm:gap-2.5 md:gap-3">
             <button
               type="button"
               onClick={spinWheel}
               disabled={spinning}
-              className="inline-flex items-center gap-1 sm:gap-2 px-2.5 sm:px-5 md:px-6 py-1.5 sm:py-2.5 md:py-3 rounded-none bg-[#0180a1] hover:bg-[#003a6c] active:scale-95 text-white font-extrabold text-[9px] sm:text-xs md:text-sm uppercase tracking-wider transition-all shadow-md sm:shadow-lg shadow-[#0180a1]/30 cursor-pointer disabled:opacity-80 whitespace-nowrap"
+              className="inline-flex items-center gap-1 sm:gap-2 px-2.5 sm:px-4 md:px-5 lg:px-6 py-1.5 sm:py-2 md:py-2.5 lg:py-3 rounded-none bg-[#0180a1] hover:bg-[#003a6c] active:scale-95 text-white font-extrabold text-[9px] sm:text-xs md:text-[13px] lg:text-sm uppercase tracking-wider transition-all shadow-md sm:shadow-lg shadow-[#0180a1]/30 cursor-pointer disabled:opacity-80 whitespace-nowrap"
               aria-label="Spin the wheel"
             >
               {spinning ? (
@@ -369,14 +341,14 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
 
             <Link
               href="/shop"
-              className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2.5 md:py-3 border border-[#003a6c]/30 bg-white/90 hover:bg-white text-[#003a6c] font-bold text-[9px] sm:text-xs md:text-sm uppercase tracking-wider transition-all shadow-xs hover:border-[#003a6c] whitespace-nowrap"
+              className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 md:py-2.5 lg:py-3 border border-[#003a6c]/30 bg-white/90 hover:bg-white text-[#003a6c] font-bold text-[9px] sm:text-xs md:text-[13px] lg:text-sm uppercase tracking-wider transition-all shadow-xs hover:border-[#003a6c] whitespace-nowrap"
             >
               <span>Shop Meals</span>
             </Link>
           </div>
 
-          {/* 4 Feature Badges row matching the reference image */}
-          <div className="hidden md:grid mt-4 sm:mt-6 w-full grid-cols-4 gap-2 sm:gap-3">
+          {/* 4 Feature Badges row (desktop only so tablets never clip vertically) */}
+          <div className="hidden lg:grid mt-4 xl:mt-5 w-full grid-cols-4 gap-2 xl:gap-3">
             {/* 1. Human Grade Ingredients */}
             <div className="flex flex-col items-center text-center gap-1">
               <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-[#15aec0]/25 flex items-center justify-center shadow-xs">
@@ -435,15 +407,21 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
         </div>
       </div>
 
-      {/* ─── 6. WINNING CELEBRATION MODAL (Z-100) ─── */}
-      {wonOffer && (
-        <div className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-300 pointer-events-auto">
-          <div className="relative bg-white rounded-2xl p-5 sm:p-7 md:p-8 max-w-sm sm:max-w-md w-full shadow-2xl border-2 border-teal-500 text-center animate-in zoom-in-95 duration-300 max-h-[90vh] overflow-y-auto">
+      {/* ─── 4. WINNING CELEBRATION MODAL (PORTALED TO BODY AT Z-100) ─── */}
+      {wonOffer && typeof document !== 'undefined' && createPortal(
+        <div
+          className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-300 pointer-events-auto"
+          onClick={() => setWonOffer(null)}
+        >
+          <div
+            className="relative bg-white rounded-2xl p-5 sm:p-7 md:p-8 max-w-sm sm:max-w-md w-full shadow-2xl border-2 border-teal-500 text-center animate-in zoom-in-95 duration-300 max-h-[90vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
             {/* Close Button */}
             <button
               type="button"
               onClick={() => setWonOffer(null)}
-              className="absolute top-3 right-3 p-1 rounded-full text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer"
+              className="absolute top-3 right-3 p-1.5 rounded-full text-gray-500 hover:text-gray-800 hover:bg-gray-100 transition-colors cursor-pointer"
               aria-label="Close discount popup"
             >
               <X className="w-5 h-5" />
@@ -510,7 +488,8 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
               <span>Spin Again</span>
             </button>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

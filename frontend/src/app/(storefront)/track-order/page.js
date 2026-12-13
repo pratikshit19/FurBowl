@@ -19,7 +19,6 @@ import {
   Snowflake,
   ExternalLink,
   ChevronRight,
-  Sparkles,
   HelpCircle,
 } from 'lucide-react';
 import useAuthStore from '@/store/authStore';

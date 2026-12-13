@@ -497,15 +497,15 @@ export default function IngredientsSection() {
         </Parallax>
       </div>
 
-      {/* ═══ BOWL — Absolute Bottom-Right (Desktop only with Parallax) ════ */}
-      <div className="hidden sm:block absolute bottom-0 right-0 z-20 pointer-events-none">
+      {/* ═══ BOWL — Absolute Bottom-Right (Desktop/Tablet with Parallax) ════ */}
+      <div className="hidden sm:block absolute bottom-1 right-1 sm:right-3 lg:right-5 z-20 pointer-events-none">
         <Parallax speed={-0.18}>
           <div className="relative w-48 h-36 sm:w-56 sm:h-42 md:w-68 md:h-50 lg:w-80 lg:h-60 xl:w-92 xl:h-68">
             <Image
-              src="/images/ingredients/furbowl_bowl_shadow.png"
-              alt="Praso fresh food bowl"
+              src="/images/home/praso bowl.png"
+              alt="Praso fresh dog food bowl"
               fill
-              className="object-contain object-bottom-right drop-shadow-lg"
+              className="object-contain object-bottom drop-shadow-lg"
               sizes="(max-width: 768px) 224px, (max-width: 1024px) 272px, (max-width: 1280px) 320px, 368px"
               priority
             />

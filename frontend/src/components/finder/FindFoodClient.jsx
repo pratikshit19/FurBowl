@@ -14,7 +14,6 @@ import {
   ArrowRight,
   ArrowLeft,
   Check,
-  Sparkles,
 } from 'lucide-react';
 import { MOCKUP_RECIPES } from '@/lib/constants';
 import ScrollReveal from '@/components/common/ScrollReveal';

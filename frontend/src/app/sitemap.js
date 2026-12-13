@@ -8,6 +8,7 @@ export default function sitemap() {
     { path: '/plans', priority: 0.85, changeFrequency: 'weekly' },
     { path: '/find-food', priority: 0.85, changeFrequency: 'weekly' },
     { path: '/why-praso', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/comparison', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/about', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/faq', priority: 0.75, changeFrequency: 'weekly' },
     { path: '/contact', priority: 0.7, changeFrequency: 'monthly' },
