@@ -21,7 +21,7 @@ const PACKS = [
     isSuperSaver: false,
     price: 699,
     originalPrice: 839,
-    image: '/images/products/bundles/furbowl-bundle-chicken.jpg',
+    image: '/images/products/bundles/bundle-x7.png',
   },
   {
     id: 'plan-pack-14',
@@ -36,7 +36,7 @@ const PACKS = [
     isSuperSaver: true,
     price: 1349,
     originalPrice: 1679,
-    image: '/images/products/bundles/furbowl-bundle-all-three.jpg',
+    image: '/images/products/bundles/bundle-x14.png',
   },
   {
     id: 'plan-pack-21',
@@ -51,7 +51,7 @@ const PACKS = [
     isSuperSaver: false,
     price: 1949,
     originalPrice: 2519,
-    image: '/images/products/bundles/furbowl-bundle-lamb.jpg',
+    image: '/images/products/bundles/bundle-x21.png',
   },
   {
     id: 'plan-pack-28',
@@ -66,7 +66,7 @@ const PACKS = [
     isSuperSaver: true,
     price: 2499,
     originalPrice: 3359,
-    image: '/images/products/bundles/bundle-all-three.jpg',
+    image: '/images/products/bundles/bundle-x28.png',
   },
 ];
 

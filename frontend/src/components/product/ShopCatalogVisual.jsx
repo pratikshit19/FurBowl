@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ShoppingBag, Check, Package, Star, ShieldCheck, Filter, Heart, X } from 'lucide-react';
 import { MOCKUP_RECIPES } from '@/lib/constants';
-import { TRIAL_PACKS, MULTI_PACK_SIZES } from '@/lib/furbowl-data';
+import { TRIAL_PACKS, MULTI_PACK_SIZES } from '@/lib/praso-data';
 import useCartStore from '@/store/cartStore';
 import useWishlistStore from '@/store/wishlistStore';
 
@@ -46,7 +46,7 @@ const FRESH_MEAL_PACKS = [
 ];
 
 const TABS = [
-  { id: 'meals', label: 'Fresh Meals', count: 5 },
+  { id: 'meals', label: 'All Products', count: 7 },
   { id: 'trial-packs', label: 'Trial Packs', count: 5 },
   { id: 'multi-packs', label: 'Value Bundles', count: 4 },
 ];
@@ -57,43 +57,59 @@ const POUCH_IMAGE_MAP = {
   'egg-superfood': '/images/products/product boxes/egg&ricefeast-front.png',
   'paneer-vegetables': '/images/products/product boxes/paneer&ricefeast-front.png',
   'lamb-lentils': '/images/products/product boxes/lam&lentil-front.png',
+  'paneer-delight': '/images/products/product boxes/paneerdelight-front.png',
+  'chicken-broth': '/images/products/product boxes/chickenbroth-front.png',
 };
 
 const RECIPE_VISUALS = {
   'chicken-vegetables': {
-    name: 'Chicken & Vegetables',
+    name: 'Chicken Harvest',
     subtitle: 'Whole chicken, liver, pumpkin & peas',
     isVeg: false,
     badge: 'BEST SELLER',
     isSuperSaver: true,
   },
   'chicken-rice-vegetables': {
-    name: 'Chicken Rice & Veggies',
+    name: 'Chicken Rice Feast',
     subtitle: 'Slow-cooked chicken, rice & sweet potato',
     isVeg: false,
     badge: 'GENTLE BELLY',
     isSuperSaver: false,
   },
   'egg-superfood': {
-    name: 'Egg Superfood & Quinoa',
-    subtitle: 'Farm eggs, organic quinoa & spinach',
+    name: 'Egg & Rice Feast',
+    subtitle: 'Egg, rice, carrots, peas & corn',
     isVeg: true,
     badge: 'SUPERFOOD',
     isSuperSaver: false,
   },
   'paneer-vegetables': {
-    name: 'Paneer & Vegetables',
-    subtitle: 'Fresh paneer, brown rice & chia seeds',
+    name: 'Paneer Rice Feast',
+    subtitle: 'Paneer, mung dal, brown & white rice',
     isVeg: true,
     badge: '100% VEG',
     isSuperSaver: false,
   },
   'lamb-lentils': {
-    name: 'Lamb & Lentils',
-    subtitle: 'Lean lamb, red lentils & broccoli',
+    name: 'Lamb & Lentil',
+    subtitle: 'Lamb, lentils, carrots & sweet potato',
     isVeg: false,
     badge: 'HIGH PROTEIN',
     isSuperSaver: true,
+  },
+  'paneer-delight': {
+    name: 'Paneer Delight',
+    subtitle: 'Paneer (20%), moong dal, pea protein & oats',
+    isVeg: true,
+    badge: '100% VEG',
+    isSuperSaver: false,
+  },
+  'chicken-broth': {
+    name: 'Chicken Broth',
+    subtitle: 'Chicken broth, carrots, potatoes & peas',
+    isVeg: false,
+    badge: 'HYDRATION',
+    isSuperSaver: false,
   },
 };
 
@@ -159,8 +175,9 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
     e.preventDefault();
     e.stopPropagation();
     const primaryImg =
+      pack.image ||
       (pack.breakdown && pack.breakdown[0] && POUCH_IMAGE_MAP[pack.breakdown[0].mealId]) ||
-      '/images/products/product boxes/chickenharvest-front.png';
+      '/images/products/bundles/bundle-x7.png';
 
     addItem(
       {
@@ -180,21 +197,6 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
     );
     setAddedSlug(pack.slug);
     setTimeout(() => setAddedSlug(null), 1800);
-  };
-
-  const getPackPouches = (pack) => {
-            const list = [];
-    if (pack.breakdown) {
-      pack.breakdown.forEach((item) => {
-        for (let i = 0; i < item.count; i++) {
-          list.push({
-            name: item.name,
-            img: POUCH_IMAGE_MAP[item.mealId] || '/images/products/product boxes/chickenharvest-front.png',
-          });
-        }
-      });
-    }
-    return list;
   };
 
   const filteredMeals = MOCKUP_RECIPES;
@@ -232,10 +234,10 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
       </div>
 
       {/* ═════════════════════════════════════════════════════════════════ */}
-      {/* TAB 1: FRESH MEALS (5 RECIPES)                                    */}
+      {/* TAB 1: ALL PRODUCTS (ALL 7 RECIPES)                               */}
       {/* ═════════════════════════════════════════════════════════════════ */}
       {activeTab === 'meals' && (
-        <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-2.5 sm:gap-5">
+        <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-5">
           {filteredMeals.map((recipe) => {
             const visual = RECIPE_VISUALS[recipe.id] || {
               name: recipe.name,
@@ -377,8 +379,6 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
       {activeTab === 'trial-packs' && (
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-6">
           {TRIAL_PACKS.map((pack) => {
-            const pouches = getPackPouches(pack);
-
             return (
               <div
                 key={pack.id}
@@ -422,7 +422,7 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
                           id: pack.id,
                           name: pack.title,
                           slug: pack.slug,
-                          image: pouches[0]?.img || '/images/products/product boxes/chickenharvest-front.png',
+                          image: pack.image || '/images/products/bundles/bundle-x7.png',
                           price: pack.price,
                           originalPrice: pack.originalPrice,
                           size: `Pack of ${pack.packCount}`,
@@ -439,26 +439,15 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
                       <Heart className={`w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-200 ${isWishlisted(pack.id) ? 'fill-coral-500 text-coral-500 scale-110' : ''}`} />
                     </button>
 
-                    {/* Overlapping Visual Packets */}
-                    <div className="flex items-center justify-center -space-x-6 sm:-space-x-12 group-hover:-space-x-5 sm:group-hover:-space-x-9 transition-all duration-300 pt-2">
-                      {pouches.map((pouch, pIdx) => (
-                        <div
-                          key={pIdx}
-                          className="relative w-15 h-20 sm:w-26 sm:h-34 shrink-0 transition-transform duration-300 drop-shadow-[0_6px_10px_rgba(42,26,46,0.14)] group-hover:scale-105"
-                          style={{
-                            transform: `rotate(${(pIdx - (pouches.length - 1) / 2) * 3.8}deg)`,
-                            zIndex: pIdx + 1,
-                          }}
-                        >
-                          <Image
-                            src={pouch.img}
-                            alt={pouch.name}
-                            fill
-                            sizes="120px"
-                            className="object-contain"
-                          />
-                        </div>
-                      ))}
+                    {/* Trial Pack Studio Image */}
+                    <div className="relative w-full h-full p-2 sm:p-2.5 flex items-center justify-center">
+                      <Image
+                        src={pack.image || '/images/products/bundles/bundle-x7.png'}
+                        alt={pack.title}
+                        fill
+                        sizes="(max-width: 640px) 50vw, 33vw"
+                        className="object-contain transition-transform duration-300 group-hover:scale-105"
+                      />
                     </div>
 
                     {/* Bottom Center Pack Pill */}
@@ -567,7 +556,7 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
                     {/* Lineup Image */}
                     <div className="relative w-full h-full p-2 sm:p-2.5 flex items-center justify-center">
                       <Image
-                        src={pack.image || '/images/products/bundles/furbowl-bundle-all-three.jpg'}
+                        src={pack.image || '/images/products/bundles/bundle-x7.png'}
                         alt={`${pack.count} Pack Praso Meals`}
                         fill
                         sizes="240px"

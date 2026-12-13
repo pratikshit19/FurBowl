@@ -17,7 +17,7 @@ const CATEGORIES = [
     price: 499,
     originalPrice: 599,
     link: '/shop?tab=trial-packs',
-    image: '/images/products/bundles/furbowl-bundle-all-three.jpg',
+    image: '/images/products/bundles/bundle-x7.png',
     btnText: 'Explore Trial Packs',
   },
   {
@@ -30,7 +30,7 @@ const CATEGORIES = [
     price: 699,
     originalPrice: 839,
     link: '/shop?tab=multi-packs',
-    image: '/images/products/bundles/furbowl-bundle-chicken.jpg',
+    image: '/images/products/bundles/bundle-x14.png',
     btnText: 'Explore Value Packs',
   },
   {
@@ -43,7 +43,7 @@ const CATEGORIES = [
     price: 579,
     originalPrice: 699,
     link: '/shop?category=custom-box',
-    image: '/images/products/bundles/furbowl-bundle-lamb.jpg',
+    image: '/images/products/bundles/2chickenharvest-2lamblentil-3different.png',
     btnText: 'Build Your Box',
   },
 ];

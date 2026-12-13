@@ -97,14 +97,14 @@ const INGREDIENT_DEFINITIONS = [
     name: 'Farm-Fresh Whole Eggs',
     badge: 'Complete Protein',
     benefit: 'Full bioavailable amino acid spectrum',
-    image: '/images/products/golden-egg-quinoa-front.jpg',
+    image: '/images/products/product boxes/egg&ricefeast-front.png',
   },
   {
     match: /paneer/i,
     name: 'Fresh Artisan Paneer',
     badge: 'Pure Veg Protein',
     benefit: 'Gentle vegetarian protein & bone calcium',
-    image: '/images/products/paneer-greens-front.jpg',
+    image: '/images/products/product boxes/paneerdelight-front.png',
   },
   {
     match: /spinach|greens|broccoli|zucchini|beans/i,

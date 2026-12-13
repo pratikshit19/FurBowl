@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Search, X, ArrowRight, Sparkles } from 'lucide-react';
-import { CORE_MEALS, TRIAL_PACKS } from '@/lib/furbowl-data';
+import { CORE_MEALS, TRIAL_PACKS } from '@/lib/praso-data';
 import { formatPrice } from '@/lib/constants';
 
 // Combine products for instant search
@@ -14,9 +14,9 @@ const ALL_SEARCHABLE_PRODUCTS = [
     id: m.id,
     name: m.title,
     slug: m.slug,
-    category: 'Fresh Meal',
-    price: m.id === 'lamb-lentils' ? 219 : m.isVeg ? 189 : 199,
-    mrp: m.id === 'lamb-lentils' ? 249 : m.isVeg ? 209 : 219,
+    category: m.isBroth ? 'Hydration & Broth' : 'Fresh Meal',
+    price: m.price || (m.id === 'lamb-lentils' ? 219 : m.isVeg ? 189 : 199),
+    mrp: m.mrp || (m.id === 'lamb-lentils' ? 249 : m.isVeg ? 209 : 219),
     image: m.image,
     highlight: m.highlightIngredients || m.about,
     isVeg: m.isVeg,
@@ -28,30 +28,20 @@ const ALL_SEARCHABLE_PRODUCTS = [
     category: 'Discovery Trial Pack',
     price: t.price,
     mrp: t.originalPrice,
-    image: '/images/products/all-recipes-trial-pack.jpg',
+    image: t.image || '/images/products/bundles/bundle-x7.png',
     highlight: t.tagline || t.purpose,
     isVeg: false,
   })),
-  {
-    id: 'golden-chicken-broth',
-    name: 'Golden Chicken Bone Broth',
-    slug: 'golden-chicken-broth',
-    category: 'Hydration & Broth',
-    price: 199,
-    mrp: 249,
-    image: '/images/products/golden-chicken-broth-front.jpg',
-    highlight: 'Slow-simmered chicken bone broth for joint, coat & gut health',
-    isVeg: false,
-  },
 ];
 
 const POPULAR_SEARCH_TAGS = [
-  'Chicken & Vegetables',
-  'Lamb & Lentils',
-  'Egg Superfood',
-  'Paneer',
-  'Trial Pack',
-  'Bone Broth',
+  'Chicken Harvest',
+  'Chicken Rice Feast',
+  'Egg & Rice Feast',
+  'Paneer Rice Feast',
+  'Lamb & Lentil',
+  'Paneer Delight',
+  'Chicken Broth',
 ];
 
 export default function SearchDrawer({ isOpen, onClose }) {
