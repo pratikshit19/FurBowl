@@ -10,7 +10,7 @@ export const metadata = {
 
 export default function ShippingReturnsPage() {
   return (
-    <div className="section-padding bg-butter-50/30 min-h-screen py-12 sm:py-16">
+    <div className="section-padding bg-[#fffdf2] min-h-screen py-12 sm:py-16">
       <div className="container-main max-w-4xl mx-auto bg-white rounded-3xl p-6 sm:p-12 border border-plum-900/10 shadow-xs">
         <h1 className="text-3xl sm:text-4xl font-black text-plum-900 mb-3 tracking-tight">
           Shipping &amp; Returns Policy
@@ -28,8 +28,8 @@ export default function ShippingReturnsPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 my-4">
               <div className="p-4 rounded-xl bg-teal-50/60 border border-teal-200/60">
                 <p className="text-xs font-bold text-teal-800 uppercase tracking-wider mb-1">FREE SHIPPING</p>
-                <p className="text-sm font-semibold text-plum-900">On all orders above ₹499</p>
-                <p className="text-xs text-plum-900/60 mt-0.5">Applied automatically at checkout</p>
+                <p className="text-sm font-semibold text-plum-900">Free Shipping available across India</p>
+                <p className="text-xs text-plum-900/60 mt-0.5">Applied automatically at checkout on eligible orders</p>
               </div>
               <div className="p-4 rounded-xl bg-peach-50/60 border border-peach-200/60">
                 <p className="text-xs font-bold text-peach-800 uppercase tracking-wider mb-1">STANDARD DELIVERY</p>

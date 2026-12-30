@@ -8,7 +8,7 @@ import {
   verifyRefreshToken,
 } from '../utils/token.js';
 import { sendOtpEmail } from '../utils/email.js';
-import { sendOtp } from '../utils/sms.js';
+import { sendOtp, verifyWidgetOtp, isLocalOtpBypassAllowed } from '../utils/sms.js';
 import { rateLimit } from '../middleware/rate-limit.js';
 import { setExpiringJson, getExpiringJson, deleteKey } from '../utils/redis.js';
 
@@ -59,8 +59,8 @@ function getRefreshCookieOptions(req, includeMaxAge = true) {
   };
 }
 
-function isDevBypassEnabled() {
-  return process.env.NODE_ENV !== 'production' || process.env.ALLOW_DEV_BYPASS === 'true';
+function isDevBypassEnabled(req = null) {
+  return isLocalOtpBypassAllowed(req);
 }
 
 function normalizePhone(rawPhone) {
@@ -104,6 +104,17 @@ async function verifyStoredOtp(storeKey, submittedOtp, allowBypassCode = false) 
   }
 
   if (cleanedOtp !== stored.otp) {
+    if (stored.provider === 'msg91-widget' && stored.reqId) {
+      const widgetCheck = await verifyWidgetOtp(stored.reqId, cleanedOtp);
+      if (widgetCheck.ok) {
+        await deleteKey(storeKey);
+        return { ok: true };
+      }
+      const remainingSeconds = Math.max(1, Math.ceil((stored.expiresAt - Date.now()) / 1000));
+      await setExpiringJson(storeKey, { ...stored, attempts: nextAttempts }, remainingSeconds);
+      return { ok: false, error: widgetCheck.error || 'Incorrect OTP. Please try again.' };
+    }
+
     const remainingSeconds = Math.max(1, Math.ceil((stored.expiresAt - Date.now()) / 1000));
     await setExpiringJson(storeKey, { ...stored, attempts: nextAttempts }, remainingSeconds);
     return { ok: false, error: 'Incorrect OTP. Please try again.' };
@@ -139,28 +150,33 @@ router.post(
 
       const otp = generateOtpCode();
       const storeKey = `otp:sms:${cleanPhone}`;
-      await setExpiringJson(
-        storeKey,
-        { otp, expiresAt: Date.now() + OTP_TTL_SECONDS * 1000, attempts: 0 },
-        OTP_TTL_SECONDS
-      );
 
-      let smsResult = { success: false, dispatched: false };
+      let smsResult = { success: false, dispatched: false, provider: null, reqId: null };
       try {
-        smsResult = await sendOtp(cleanPhone, otp);
+        smsResult = await sendOtp(cleanPhone, otp, req);
       } catch (smsErr) {
         console.warn(`SMS dispatch error for ${cleanPhone}:`, smsErr.message);
       }
 
       if (!smsResult.success) {
-        await deleteKey(storeKey);
         return res.status(502).json({ error: 'Could not send SMS verification code right now. Please try again or use Email/Google.' });
       }
+
+      await setExpiringJson(
+        storeKey,
+        {
+          otp,
+          provider: smsResult.provider || 'local',
+          reqId: smsResult.reqId || null,
+          expiresAt: Date.now() + OTP_TTL_SECONDS * 1000,
+          attempts: 0,
+        },
+        OTP_TTL_SECONDS
+      );
 
       return res.json({
         message: 'OTP sent to mobile via SMS',
         phone: cleanPhone,
-        devMode: isDevBypassEnabled() && !smsResult.dispatched,
       });
     } catch (error) {
       next(error);
@@ -218,7 +234,7 @@ router.post(
           return res.status(400).json({ error: 'Valid 10-digit phone number and OTP are required' });
         }
 
-        const check = await verifyStoredOtp(`otp:sms:${verifiedPhone}`, otp, isDevBypassEnabled());
+        const check = await verifyStoredOtp(`otp:sms:${verifiedPhone}`, otp, isDevBypassEnabled(req));
         if (!check.ok) {
           return res.status(400).json({ error: check.error });
         }
@@ -271,11 +287,10 @@ router.post(
       const emailResult = await sendOtpEmail(normalizedEmail, otp, 'login');
       if (!emailResult.success) {
         console.error('Email OTP send failed:', emailResult.error);
-        if (isDevBypassEnabled()) {
+        if (isDevBypassEnabled(req)) {
           return res.json({
-            message: 'OTP generated (check server logs in dev mode)',
+            message: 'Verification code sent to email',
             email: normalizedEmail,
-            devMode: true,
           });
         }
         await deleteKey(storeKey);
@@ -301,7 +316,7 @@ router.post(
         return res.status(400).json({ error: 'Valid email and OTP are required' });
       }
 
-      const check = await verifyStoredOtp(`otp:email:${normalizedEmail}`, otp, isDevBypassEnabled());
+      const check = await verifyStoredOtp(`otp:email:${normalizedEmail}`, otp, isDevBypassEnabled(req));
       if (!check.ok) {
         return res.status(400).json({ error: check.error });
       }
@@ -450,11 +465,10 @@ router.post(
       const emailResult = await sendOtpEmail(normalizedEmail, otp, 'reset');
       if (!emailResult.success) {
         console.error('Reset OTP email send failed:', emailResult.error);
-        if (isDevBypassEnabled()) {
+        if (isDevBypassEnabled(req)) {
           return res.json({
-            message: 'Reset code generated (check server logs in dev mode)',
+            message: 'Password reset code sent to your email',
             email: normalizedEmail,
-            devMode: true,
           });
         }
         await deleteKey(storeKey);
@@ -487,7 +501,7 @@ router.post(
         return res.status(400).json({ error: 'New password must be at least 6 characters' });
       }
 
-      const check = await verifyStoredOtp(`otp:reset:${normalizedEmail}`, otp, isDevBypassEnabled());
+      const check = await verifyStoredOtp(`otp:reset:${normalizedEmail}`, otp, isDevBypassEnabled(req));
       if (!check.ok) {
         return res.status(400).json({ error: check.error });
       }

@@ -1,173 +1,275 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
-import { Award, Flame, PackageCheck, Scale, ArrowRight } from 'lucide-react';
+import {
+  Award,
+  Flame,
+  PackageCheck,
+  ArrowRight,
+  ShieldCheck,
+  Leaf,
+  ChevronRight,
+  PawPrint,
+} from 'lucide-react';
 
 const STEPS = [
   {
-    num: '01',
-    pill: 'FSSAI Certified',
-    pillIcon: Award,
-    eyebrow: 'HUMAN-GRADE KITCHEN STANDARDS',
-    title: 'Sourced Fresh Daily',
-    description:
-      'Every morning begins with fresh boneless meats, farm-harvested vegetables, and wholesome paneer delivered straight to our certified culinary kitchen.',
+    id: 1,
+    pill: '100% HUMAN-GRADE',
+    icon: Leaf,
+    title: 'Fresh Whole Ingredients',
+    detail: 'Real farm chicken, pasture lamb, whole eggs, garden veggies & pumpkin — zero meat meals or fillers.',
+    image: '/images/why-furbowl/human-grade.jpg',
+    imageAlt: '100% Human-Grade fresh whole ingredients',
+    cardBg: '#fef9c3',
+    borderColor: '#facc15',
+    badgeBg: '#0180a1',
   },
   {
-    num: '02',
-    pill: 'Zero Extrusion',
-    pillIcon: Flame,
-    eyebrow: 'NUTRIENT-LOCK STEAM TECHNOLOGY',
-    title: 'Gently Cooked in Small Batches',
-    description:
-      'We slow-cook ingredients at gentle temperatures to kill pathogens while keeping proteins tender, aromas irresistible, and vitamins intact—without synthetic sprays.',
+    id: 2,
+    pill: '0% PRESERVATIVES',
+    icon: Flame,
+    title: 'Gently Steam-Cooked',
+    detail: 'Slow small-batch steaming locks in natural flavour, digestibility and nutrients without chemical preservatives.',
+    image: '/images/why-furbowl/no-preservatives.jpg',
+    imageAlt: 'Gently steam-cooked with 0% preservatives',
+    cardBg: '#e0f5f9',
+    borderColor: '#7dd3e8',
+    badgeBg: '#0180a1',
   },
   {
-    num: '03',
-    pill: '7 Signature Recipes',
-    pillIcon: PackageCheck,
-    eyebrow: 'TEAR, POUR & WATCH TAILS WAG',
-    title: 'Portioned & Delivered Ready-to-Serve',
-    description:
-      'Sealed in convenient 100g daily meal packs calibrated by veterinary nutritionists. No thawing hassle, no messy prep—just pure goodness in every bowl.',
+    id: 3,
+    pill: 'TEAR & POUR',
+    icon: PackageCheck,
+    title: 'Sealed Ready-to-Serve',
+    detail: 'Retort-sealed in handy 100g packets. No fridge needed before opening — simply tear, pour & serve.',
+    image: '/images/products/bundles/bundle-x7.png',
+    imageAlt: 'Praso 100g ready-to-serve packs',
+    isContain: true,
+    cardBg: '#fefce8',
+    borderColor: '#fde047',
+    badgeBg: '#0180a1',
   },
 ];
 
 export default function KitchenProcessSection() {
-  const [weight, setWeight] = useState(15);
-
-  // Calibrated ~2.12% body weight daily fresh portioning (33 kg -> 7 packs, ~1015 kcal)
-  const packsPerDay = Math.max(1, Math.round((weight * 2.12) / 10));
-  const dailyKcal = packsPerDay * 145;
-  const sliderPercent = ((weight - 2) / (40 - 2)) * 100;
+  const [activeIndex, setActiveIndex] = useState(0);
 
   return (
     <section
       id="how-its-made-section"
-      className="py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-[#fffdf4] via-[#fefcf0] to-[#fffef9] border-b border-[#003a6c]/8"
+      className="py-12 sm:py-16 lg:py-20 relative overflow-hidden bg-[#fffdf2] border-b border-[#0180a1]/10"
     >
-      <div className="container-main max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-9 sm:mb-12">
-          <span className="inline-block text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.18em] text-[#0180a1] mb-2">
-            HOW IT&apos;S MADE
-          </span>
-          <h2 className="text-2xl sm:text-4xl lg:text-[2.6rem] font-black text-[#003a6c] tracking-tight leading-tight">
-            From Kitchen to Bowl in 3 Simple Steps
-          </h2>
-          <p className="mt-2 sm:mt-2.5 text-xs sm:text-sm md:text-base text-[#003a6c]/70 font-medium">
-            Crafted with the same care you put into your own family meals.
-          </p>
+      {/* Subtle Organic Corner Curves */}
+      <svg
+        viewBox="0 0 220 220"
+        fill="none"
+        className="hidden sm:block absolute -top-8 -left-10 w-52 h-52 pointer-events-none opacity-40"
+        aria-hidden="true"
+      >
+        <path
+          d="M0,0 L160,0 C145,68 105,118 42,138 C18,146 0,148 0,148 Z"
+          fill="#e0f5f9"
+        />
+      </svg>
+
+      <svg
+        viewBox="0 0 220 220"
+        fill="none"
+        className="hidden sm:block absolute -bottom-8 -right-10 w-52 h-52 pointer-events-none opacity-45"
+        aria-hidden="true"
+      >
+        <path
+          d="M220,220 L55,220 C75,145 115,100 185,78 C205,72 220,70 220,70 Z"
+          fill="#fef9c3"
+        />
+      </svg>
+
+      <div className="container-main max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Header Matching Praso Promise Styling */}
+        <div className="text-center max-w-2xl mx-auto mb-9 sm:mb-12 px-2">
+          <div className="inline-flex items-center text-[10.5px] sm:text-xs font-extrabold uppercase tracking-[0.18em] text-[#016986] bg-[#fef9c3] border border-[#fde047] px-4 py-1 rounded-full mb-3 shadow-2xs">
+            <span>HOW IT&apos;S MADE</span>
+          </div>
+
+          <div className="flex items-center justify-center gap-2 sm:gap-3">
+            <PawPrint className="hidden sm:block w-5 h-5 text-[#15aec0]/55 -rotate-12 shrink-0" />
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-black text-[#016986] tracking-tight leading-tight">
+              Kitchen to Bowl in{' '}
+              <span className="relative inline-block text-[#0180a1]">
+                <span>3 Steps</span>
+                <svg
+                  viewBox="0 0 180 16"
+                  fill="none"
+                  className="absolute -bottom-2 left-0 w-full h-3.5 pointer-events-none"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 10 Q90 2 177 9"
+                    stroke="#facc15"
+                    strokeWidth="4.5"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M20 14 Q92 9 162 13"
+                    stroke="#15aec0"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
+            </h2>
+            <PawPrint className="hidden sm:block w-5 h-5 text-[#facc15] rotate-12 shrink-0" />
+          </div>
         </div>
 
-        {/* 3 Step Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mb-7 sm:mb-9">
-          {STEPS.map((step) => {
-            const PillIcon = step.pillIcon;
+        {/* 3-Step Interactive Framed Accordion Gallery */}
+        <div className="flex flex-col lg:flex-row gap-4 sm:gap-5 lg:h-[265px]">
+          {STEPS.map((step, idx) => {
+            const StepIcon = step.icon;
+            const isActive = activeIndex === idx;
+
             return (
-              <div
-                key={step.num}
-                className="rounded-2xl bg-white border border-[#003a6c]/10 p-5 sm:p-6 shadow-[0_6px_24px_rgba(0,58,108,0.04)] hover:shadow-[0_12px_30px_rgba(1,128,161,0.09)] transition-all duration-300 flex flex-col justify-between"
+              <button
+                key={step.id}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                onMouseEnter={() => setActiveIndex(idx)}
+                aria-expanded={isActive}
+                style={{
+                  backgroundColor: step.cardBg,
+                  border: `2px solid ${step.borderColor}`,
+                }}
+                className={`text-left rounded-[26px] p-1.5 transition-all duration-500 ease-out flex flex-col cursor-pointer relative overflow-hidden ${
+                  isActive
+                    ? 'lg:flex-[2.45] shadow-[0_14px_34px_rgba(1,128,161,0.13)]'
+                    : 'lg:flex-[1] shadow-[0_8px_22px_rgba(1,128,161,0.06)] hover:-translate-y-1'
+                }`}
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-5">
-                    <span className="text-3xl sm:text-4xl font-black text-[#003a6c]/15 tracking-tight leading-none">
-                      {step.num}
+                <div
+                  className={`rounded-[20px] p-4 sm:p-5 flex flex-col h-full justify-between gap-3 relative overflow-hidden ${
+                    isActive ? 'bg-white/95' : 'bg-white/55 hover:bg-white/85'
+                  }`}
+                >
+                  {/* Top Row: Clean Step Number Circle + Angled Pill */}
+                  <div className="flex items-center justify-between gap-2 relative z-10">
+                    <span
+                      className={`inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full text-sm sm:text-base font-black transition-all shrink-0 border-2 border-white shadow-sm ${
+                        isActive
+                          ? 'bg-[#0180a1] text-white'
+                          : 'bg-[#fef08a] text-[#016986]'
+                      }`}
+                    >
+                      {step.id}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#fef9c3]/80 border border-[#fde047]/60 text-[#003a6c] text-[11px] font-bold">
-                      <PillIcon className="w-3.5 h-3.5 text-[#0180a1]" />
+
+                    <span
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-[9.5px] sm:text-[10px] font-black uppercase tracking-wider text-[#016986] shadow-xs -rotate-2 shrink-0"
+                      style={{ border: `1.5px solid ${step.borderColor}` }}
+                    >
+                      <StepIcon className="w-3 h-3 text-[#0180a1]" />
                       <span>{step.pill}</span>
                     </span>
                   </div>
 
-                  <p className="text-[10.5px] sm:text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#0180a1] mb-1.5">
-                    {step.eyebrow}
-                  </p>
-                  <h3 className="text-lg sm:text-xl font-extrabold text-[#003a6c] tracking-tight leading-snug mb-2.5">
-                    {step.title}
-                  </h3>
-                  <p className="text-xs sm:text-[13px] text-[#003a6c]/70 leading-relaxed font-normal">
-                    {step.description}
-                  </p>
+                  {/* Active Content Body */}
+                  {isActive ? (
+                    <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center my-auto relative z-10">
+                      {/* Step Text Focus */}
+                      <div className="sm:col-span-7 space-y-1.5">
+                        <h3 className="text-xl sm:text-2xl font-black text-[#016986] tracking-tight leading-snug">
+                          {step.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-[#0f4c5c]/80 font-medium leading-relaxed">
+                          {step.detail}
+                        </p>
+                      </div>
+
+                      {/* Framed Supporting Thumbnail with Curved Accent */}
+                      <div
+                        className="sm:col-span-5 relative h-32 sm:h-36 rounded-2xl overflow-hidden shadow-xs"
+                        style={{
+                          backgroundColor: step.cardBg,
+                          border: `2px solid ${step.borderColor}`,
+                        }}
+                      >
+                        <Image
+                          src={step.image}
+                          alt={step.imageAlt}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 240px"
+                          className={step.isContain ? 'object-contain p-2.5' : 'object-cover'}
+                        />
+                        <svg
+                          viewBox="0 0 300 28"
+                          preserveAspectRatio="none"
+                          className="absolute -bottom-px left-0 right-0 w-full h-5 pointer-events-none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M0,14 Q150,30 300,6 L300,28 L0,28 Z"
+                            fill={step.cardBg}
+                          />
+                        </svg>
+                      </div>
+                    </div>
+                  ) : (
+                    /* Collapsed Step Card */
+                    <div className="my-auto py-2 lg:py-4 flex lg:flex-col items-center lg:items-start justify-between gap-2 relative z-10">
+                      <h3 className="text-base sm:text-lg lg:text-xl font-black text-[#016986] tracking-tight leading-snug">
+                        {step.title}
+                      </h3>
+                      <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[#0180a1]">
+                        <span>View step</span>
+                        <ChevronRight className="w-3.5 h-3.5" />
+                      </span>
+                    </div>
+                  )}
+
+                  {/* Decorative Soft Curved Bottom Wave on Collapsed Cards */}
+                  {!isActive && (
+                    <svg
+                      viewBox="0 0 400 32"
+                      preserveAspectRatio="none"
+                      className="hidden lg:block absolute -bottom-px left-0 right-0 w-full h-6 pointer-events-none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M0,18 Q200,0 400,20 L400,32 L0,32 Z"
+                        fill={step.cardBg}
+                      />
+                    </svg>
+                  )}
                 </div>
-              </div>
+              </button>
             );
           })}
         </div>
 
-        {/* Quick Praso Bowl Estimator */}
-        <div className="rounded-2xl bg-white border border-[#003a6c]/12 shadow-[0_8px_28px_rgba(0,58,108,0.05)] p-5 sm:p-7 lg:p-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-            {/* Left Slider Side */}
-            <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#0180a1] mb-2">
-                <Scale className="w-3.5 h-3.5" />
-                <span>QUICK PRASO BOWL ESTIMATOR</span>
-              </div>
-
-              <h3 className="text-xl sm:text-2xl font-black text-[#003a6c] tracking-tight mb-4">
-                How much fresh food does your pup need daily?
-              </h3>
-
-              <div className="flex items-center justify-between text-xs sm:text-sm font-bold mb-2.5">
-                <span className="text-[#003a6c]/80">Your Dog&apos;s Weight:</span>
-                <span className="text-[#0180a1] bg-[#e2f5f9] px-2.5 py-0.5 rounded-full font-extrabold">
-                  {weight} kg
-                </span>
-              </div>
-
-              <div className="relative py-1">
-                <input
-                  type="range"
-                  min={2}
-                  max={40}
-                  step={1}
-                  value={weight}
-                  onChange={(e) => setWeight(Number(e.target.value))}
-                  aria-label="Your Dog's Weight in kg"
-                  className="w-full h-2.5 rounded-full appearance-none cursor-pointer accent-[#0180a1] border border-[#003a6c]/20"
-                  style={{
-                    background: `linear-gradient(to right, #0180a1 0%, #15aec0 ${sliderPercent}%, #f3fafc ${sliderPercent}%, #f3fafc 100%)`,
-                  }}
-                />
-              </div>
-
-              <div className="flex items-center justify-between text-[11px] font-medium text-[#003a6c]/50 mt-2">
-                <span>2 kg (Toy Breed)</span>
-                <span className="hidden sm:inline">15 kg (Medium)</span>
-                <span>40 kg (Large Breed)</span>
-              </div>
-            </div>
-
-            {/* Right Recommendation Box */}
-            <div className="lg:col-span-5 rounded-xl bg-gradient-to-br from-[#fffdf2] to-[#f3fafc] border border-[#003a6c]/12 p-5 sm:p-6">
-              <p className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#003a6c]/60 mb-1.5">
-                RECOMMENDED DAILY FEEDING
-              </p>
-
-              <div className="flex items-baseline gap-2 flex-wrap">
-                <span className="text-2xl sm:text-3xl font-black text-[#003a6c] tracking-tight">
-                  {packsPerDay} × 100g
-                </span>
-                <span className="text-sm sm:text-base font-extrabold text-[#0180a1]">
-                  {packsPerDay === 1 ? 'Pack / Day' : 'Packs / Day'}
-                </span>
-              </div>
-
-              <p className="text-xs text-[#003a6c]/65 font-medium mt-1.5 mb-4">
-                Split across 2 meals • ~{dailyKcal.toLocaleString('en-IN')} kcal balanced daily energy
-              </p>
-
-              <Link
-                href="/shop?tab=trial-packs"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#003a6c] hover:bg-[#0180a1] text-white text-xs sm:text-sm font-bold transition-all shadow-sm active:scale-95"
-              >
-                <span>Start With 7-Day Trial</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
+        {/* Bottom USP Strip & CTA */}
+        <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-4 py-2 rounded-full bg-[#fef9c3] border border-[#fde047] text-[#016986] text-xs font-extrabold shadow-2xs">
+            <span className="inline-flex items-center gap-1.5">
+              <Award className="w-3.5 h-3.5 text-[#0180a1]" />
+              <span>FSSAI Certified</span>
+            </span>
+            <span className="text-[#0180a1]/30">•</span>
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#0180a1]" />
+              <span>100% Human-Grade &amp; 0% Preservatives</span>
+            </span>
           </div>
+
+          <Link
+            href="/shop"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#0180a1] hover:bg-[#15aec0] text-white text-xs sm:text-sm font-bold transition-all shadow-sm active:scale-95"
+          >
+            <span>Explore Our Meals</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </div>
     </section>

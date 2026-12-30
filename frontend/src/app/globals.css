@@ -117,11 +117,11 @@
 /* ─── Base Styles ────────────────────────────────────────────────────────── */
 
 :root {
-  --header-height: 72px;
+  --header-height: 64px;
 }
 
 body {
-  background-color: #ffffff;
+  background-color: #fffdf2;
   color: #003a6c;
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   font-weight: 400;

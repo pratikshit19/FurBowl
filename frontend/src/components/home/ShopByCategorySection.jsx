@@ -23,12 +23,12 @@ const CATEGORIES = [
   {
     id: 'value-packs',
     name: 'Value Multi-Packs',
-    tagline: 'Their favourite meals in bulk bundles for maximum savings.',
-    packOf: 'Pack of 7, 14, 28',
-    discount: 'Up to 25% OFF',
+    tagline: 'Their favourite meals in packs of 6, 10 & 14 for maximum savings.',
+    packOf: 'Packs of 6, 10 & 14',
+    discount: 'Up to 40% OFF',
     isSuperSaver: true,
-    price: 699,
-    originalPrice: 839,
+    price: 600,
+    originalPrice: 900,
     link: '/shop?tab=multi-packs',
     image: '/images/products/bundles/bundle-x14.png',
     btnText: 'Explore Value Packs',
@@ -62,13 +62,16 @@ export default function ShopByCategorySection() {
   };
 
   return (
-    <section id="categories-section" className="py-12 sm:py-16 bg-white border-b border-plum-900/5">
+    <section id="categories-section" className="py-12 sm:py-16 bg-gradient-to-br from-[#fef9db]/70 via-[#fffdf5] to-[#fef6cf]/60 border-b border-plum-900/5">
       <div className="container-main max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-7 sm:mb-9 gap-3">
           <div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-plum-900 tracking-tight">
+            <span className="inline-block text-[10.5px] sm:text-xs font-extrabold uppercase tracking-[0.16em] text-[#016986] bg-[#fef08a] border border-[#fde047] px-3 py-0.5 rounded-full mb-2 shadow-2xs">
               Shop by Category
+            </span>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#016986] tracking-tight">
+              Find the Right Meal for Your Dog
             </h2>
           </div>
 
@@ -99,7 +102,7 @@ export default function ShopByCategorySection() {
                 className="rounded-lg bg-white border border-plum-900/10 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between overflow-hidden group focus:outline-none flex-1 hover:-translate-y-1"
               >
                 {/* ─── Upper Image Area (Proportional & Rich) ─── */}
-                <div className="relative w-full h-[195px] sm:h-[225px] lg:h-[235px] shrink-0 bg-gradient-to-b from-[#f3fafc] to-white flex items-center justify-center overflow-hidden select-none">
+                <div className="relative w-full h-[195px] sm:h-[225px] lg:h-[235px] shrink-0 bg-gradient-to-b from-[#fff9db]/75 via-[#fffdf6] to-white flex items-center justify-center overflow-hidden select-none">
                   
                   {/* Top-Left Discount Badge — Logo Blue */}
                   <div className="absolute top-2.5 left-2.5 z-20">
@@ -108,15 +111,15 @@ export default function ShopByCategorySection() {
                     </span>
                   </div>
 
-                  {/* Top-Right SUPER SAVER Ribbon Badge — Logo Dark Blue */}
+                  {/* Top-Right SUPER SAVER Ribbon Badge — Teal */}
                   {cat.isSuperSaver && (
                     <div className="absolute top-0 right-3 z-20">
-                      <div className="relative bg-[#003a6c] text-white text-[7.5px] sm:text-[8px] font-bold uppercase tracking-wider px-2 pt-1 pb-1.5 shadow-xs text-center flex flex-col items-center leading-none">
+                      <div className="relative bg-[#15aec0] text-white text-[7.5px] sm:text-[8px] font-bold uppercase tracking-wider px-2 pt-1 pb-1.5 shadow-xs text-center flex flex-col items-center leading-none">
                         <span>SUPER</span>
                         <span className="mt-0.5">•SAVER•</span>
                         {/* Ribbon notch cut-out */}
                         <div
-                          className="absolute -bottom-1 left-0 right-0 h-1 bg-[#003a6c]"
+                          className="absolute -bottom-1 left-0 right-0 h-1 bg-[#15aec0]"
                           style={{ clipPath: 'polygon(0 0, 100% 0, 50% 100%)' }}
                         />
                       </div>
@@ -136,7 +139,7 @@ export default function ShopByCategorySection() {
 
                   {/* Bottom Center Pack Pill */}
                   <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap">
-                    <span className="text-[10.5px] sm:text-xs font-semibold text-plum-900 bg-white/95 backdrop-blur-xs px-3 py-0.5 rounded-full shadow-xs border border-plum-900/10">
+                    <span className="text-[10.5px] sm:text-xs font-bold text-[#003a6c] bg-[#fef9c3]/95 backdrop-blur-xs px-3 py-0.5 rounded-full shadow-xs border border-[#fde047]/80">
                       {cat.packOf}
                     </span>
                   </div>
@@ -169,7 +172,7 @@ export default function ShopByCategorySection() {
                             ₹{cat.originalPrice.toLocaleString('en-IN')}
                           </span>
                         </div>
-                        <span className="text-[10px] sm:text-[10.5px] font-semibold text-teal-700 bg-teal-50 border border-teal-100 px-2 py-0.5 rounded-md">
+                        <span className="text-[10px] sm:text-[10.5px] font-extrabold text-[#003a6c] bg-[#fef08a] border border-[#fde047] px-2.5 py-0.5 rounded-md shadow-2xs">
                           {cat.discount}
                         </span>
                       </div>
@@ -177,7 +180,7 @@ export default function ShopByCategorySection() {
                   </div>
 
                   {/* Edge-to-Edge Action Button */}
-                  <div className="w-full py-2.5 sm:py-3 rounded-none text-xs sm:text-sm font-semibold bg-[#0180a1] hover:bg-[#003a6c] text-white flex items-center justify-center gap-1.5 transition-all group-hover:bg-[#003a6c]">
+                  <div className="w-full py-2.5 sm:py-3 rounded-none text-xs sm:text-sm font-semibold bg-[#0180a1] hover:bg-[#15aec0] text-white flex items-center justify-center gap-1.5 transition-all group-hover:bg-[#15aec0]">
                     <span>{cat.btnText}</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform shrink-0" />
                   </div>

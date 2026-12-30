@@ -400,7 +400,7 @@ export default function CheckoutPage() {
   ];
 
   return (
-    <div className="section-padding bg-cream-50/50 min-h-[70vh]">
+    <div className="section-padding bg-[#fffdf2] min-h-[70vh]">
       <div className="container-main max-w-4xl mx-auto">
         <h1 className="text-3xl font-bold text-plum-900 mb-8">Checkout</h1>
 

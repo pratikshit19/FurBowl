@@ -188,7 +188,7 @@ export default function TrackOrderPage() {
   const tracking = trackingData?.tracking;
 
   return (
-    <div className="min-h-screen bg-[#ffffff] py-8 sm:py-14 text-plum-900">
+    <div className="min-h-screen bg-[#fffdf2] py-8 sm:py-14 text-plum-900">
       <div className="container-main max-w-4xl mx-auto px-4 sm:px-6">
         
         {/* Breadcrumb */}

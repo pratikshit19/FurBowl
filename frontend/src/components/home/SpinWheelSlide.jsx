@@ -4,7 +4,7 @@ import { useState, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Gift, RotateCcw, Check, Copy, ArrowRight, Tag, ShieldCheck, X, PartyPopper } from 'lucide-react';
+import { Check, Copy, ArrowRight, Tag, ShieldCheck, X, PartyPopper } from 'lucide-react';
 import useCartStore from '@/store/cartStore';
 
 const OFFERS = [
@@ -104,8 +104,8 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
           sizes="100vw"
           className="object-cover object-[56%_58%] sm:object-[54%_58%] md:object-[52%_60%] lg:object-[50%_58%]"
         />
-        {/* Subtle left-edge readability wash on smaller screens so dark navy text stays crisp */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#f8f1e4]/90 via-[#f8f1e4]/55 to-transparent sm:from-[#f8f1e4]/75 sm:via-[#f8f1e4]/25 lg:from-[#f8f1e4]/45 lg:via-transparent" />
+        {/* Subtle left-edge warm cream readability wash on smaller screens so dark navy text stays crisp */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#fff9db]/92 via-[#fffdf2]/60 to-transparent sm:from-[#fff9db]/80 sm:via-[#fffdf2]/30 lg:from-[#fff9db]/55 lg:via-transparent" />
       </div>
 
       {/* ─── 2. INTERACTIVE SPINNING WHEEL (RIGHT STUDIO SPACE, Z-20) ─── */}
@@ -161,8 +161,8 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
                   <stop offset="100%" stopColor="#003a6c" />
                 </linearGradient>
                 <linearGradient id="svgSliceYellow" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#ffffff" />
-                  <stop offset="100%" stopColor="#dcf5f7" />
+                  <stop offset="0%" stopColor="#fef9c3" />
+                  <stop offset="100%" stopColor="#fde047" />
                 </linearGradient>
               </defs>
 
@@ -274,8 +274,8 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
             style={{
               width: '28%',
               height: '28%',
-              background: '#003a6c',
-              boxShadow: '0 5px 15px rgba(49,16,47,0.35), inset 0 2px 4px rgba(255,255,255,0.2)',
+              background: '#0180a1',
+              boxShadow: '0 5px 15px rgba(1,128,161,0.35), inset 0 2px 4px rgba(255,255,255,0.2)',
             }}
             title="Click to Spin!"
           >
@@ -290,20 +290,21 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
       <div className="relative z-30 w-full h-full flex items-center pointer-events-none px-3.5 sm:px-14 md:px-16 lg:px-[6.5%]">
         <div className="w-full max-w-[54%] sm:max-w-[44%] md:max-w-[40%] lg:max-w-[38%] flex flex-col items-start pointer-events-auto -translate-y-[1%] sm:-translate-y-[2%]">
           {/* Pill Badge */}
-          <div className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white/85 border border-teal-300/50 text-teal-800 text-[8px] sm:text-[10px] md:text-xs font-bold uppercase tracking-wider mb-1 sm:mb-2 md:mb-2.5 shadow-xs backdrop-blur-xs">
-            <Tag className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" />
+          <div className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-[#fef9c3]/95 border border-[#fde047] text-[#003a6c] text-[8px] sm:text-[10px] md:text-xs font-extrabold uppercase tracking-wider mb-1 sm:mb-2 md:mb-2.5 shadow-xs backdrop-blur-xs">
+            <Tag className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-[#0180a1]" />
             <span>EXCLUSIVE OFFER</span>
           </div>
 
           {/* Headline: Spin to Save! */}
-          <h2 className="text-xl sm:text-3xl md:text-[2.35rem] lg:text-[3rem] xl:text-[3.5rem] font-black text-[#003a6c] leading-[0.95] tracking-tight">
+          <h2 className="text-xl sm:text-3xl md:text-[2.35rem] lg:text-[3rem] xl:text-[3.5rem] font-black text-[#016986] leading-[0.95] tracking-tight">
             Spin to Save!
           </h2>
 
           {/* Subheading: Up to 25% OFF */}
           <div className="flex items-center gap-1.5 sm:gap-2 mt-0.5 sm:mt-1.5 md:mt-2">
-            <span className="text-sm sm:text-xl md:text-[1.75rem] lg:text-[2.25rem] xl:text-[2.5rem] font-black text-[#003a6c] uppercase tracking-tight leading-none">
-              Up to <span className="text-[#0180a1]">25% OFF</span>
+            <span className="text-sm sm:text-xl md:text-[1.75rem] lg:text-[2.25rem] xl:text-[2.5rem] font-black text-[#016986] uppercase tracking-tight leading-none flex items-center gap-1.5">
+              <span>Up to</span>
+              <span className="bg-[#fef08a] text-[#016986] px-2 py-0.5 rounded-md border border-[#fde047]/80 shadow-2xs">25% OFF</span>
             </span>
             <div className="flex flex-col gap-0.5 sm:gap-1 items-start ml-0.5">
               <span className="w-2.5 sm:w-4 h-0.5 sm:h-1 bg-[#15aec0] rounded-full rotate-[20deg]" />
@@ -316,91 +317,41 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
             Every spin wins! Unlock exclusive discounts & free shipping.
           </p>
 
-          {/* CTA Buttons */}
-          <div className="mt-2 sm:mt-3 md:mt-3.5 lg:mt-4 flex flex-wrap items-center gap-1.5 sm:gap-2.5 md:gap-3">
-            <button
-              type="button"
-              onClick={spinWheel}
-              disabled={spinning}
-              className="inline-flex items-center gap-1 sm:gap-2 px-2.5 sm:px-4 md:px-5 lg:px-6 py-1.5 sm:py-2 md:py-2.5 lg:py-3 rounded-none bg-[#0180a1] hover:bg-[#003a6c] active:scale-95 text-white font-extrabold text-[9px] sm:text-xs md:text-[13px] lg:text-sm uppercase tracking-wider transition-all shadow-md sm:shadow-lg shadow-[#0180a1]/30 cursor-pointer disabled:opacity-80 whitespace-nowrap"
-              aria-label="Spin the wheel"
-            >
-              {spinning ? (
-                <>
-                  <RotateCcw className="w-3 h-3 sm:w-4 sm:h-4 animate-spin" />
-                  <span>Spinning…</span>
-                </>
-              ) : (
-                <>
-                  <Gift className="w-3 h-3 sm:w-4 sm:h-4" />
-                  <span>SPIN THE WHEEL</span>
-                  <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4" />
-                </>
-              )}
-            </button>
-
+          {/* Primary Hero CTA */}
+          <div className="mt-2.5 sm:mt-3.5 md:mt-4 flex flex-wrap items-center">
             <Link
               href="/shop"
-              className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 md:py-2.5 lg:py-3 border border-[#003a6c]/30 bg-white/90 hover:bg-white text-[#003a6c] font-bold text-[9px] sm:text-xs md:text-[13px] lg:text-sm uppercase tracking-wider transition-all shadow-xs hover:border-[#003a6c] whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 md:px-6 py-2 sm:py-2.5 lg:py-3 rounded-none bg-[#0180a1] hover:bg-[#15aec0] active:scale-95 text-white font-extrabold text-[10px] sm:text-xs md:text-[13px] lg:text-sm uppercase tracking-wider transition-all shadow-md shadow-[#0180a1]/25 whitespace-nowrap"
             >
               <span>Shop Meals</span>
+              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </Link>
           </div>
 
-          {/* 4 Feature Badges row (desktop only so tablets never clip vertically) */}
-          <div className="hidden lg:grid mt-4 xl:mt-5 w-full grid-cols-4 gap-2 xl:gap-3">
+          {/* 2 Core Hero USP Callouts (Desktop - Prominent Borderless Callouts) */}
+          <div className="hidden lg:flex flex-nowrap items-center gap-5 xl:gap-6 mt-5 xl:mt-6">
             {/* 1. Human Grade Ingredients */}
-            <div className="flex flex-col items-center text-center gap-1">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-[#15aec0]/25 flex items-center justify-center shadow-xs">
-                <svg viewBox="0 0 24 24" className="w-4 h-4 sm:w-5 sm:h-5 text-[#0180a1]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <div className="inline-flex items-center gap-2.5 shrink-0">
+              <div className="w-9 h-9 xl:w-10 xl:h-10 rounded-full bg-[#fef08a] border-2 border-[#facc15] flex items-center justify-center shrink-0 shadow-xs">
+                <svg viewBox="0 0 24 24" className="w-4.5 h-4.5 xl:w-5 xl:h-5 text-[#0180a1]" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M20 4c-8 .5-13 4-13 10 0 3 2 5 5 5 6 0 9-6 8-15Z" />
                   <path d="M4 21c2-5 6-8 11-10" />
                 </svg>
               </div>
-              <span className="text-[8px] sm:text-[9.5px] font-bold leading-tight text-[#003a6c]">
-                Human Grade<br />Ingredients
+              <span className="text-sm xl:text-base font-black tracking-tight text-[#016986] leading-tight whitespace-nowrap [text-shadow:0_1px_12px_rgba(255,253,242,0.95)]">
+                Human Grade Ingredients
               </span>
             </div>
 
-            {/* 2. Balanced Nutrition */}
-            <div className="flex flex-col items-center text-center gap-1">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-[#0180a1]/25 flex items-center justify-center shadow-xs">
-                <svg viewBox="0 0 24 24" className="w-4 h-4 sm:w-5 sm:h-5 text-[#003a6c]" fill="currentColor">
-                  <circle cx="8" cy="7" r="2.2" />
-                  <circle cx="16" cy="7" r="2.2" />
-                  <circle cx="5" cy="12" r="1.8" />
-                  <circle cx="19" cy="12" r="1.8" />
-                  <path d="M12 10c-3 0-5 2-5 5 0 2 2 3 5 3s5-1 5-3c0-3-2-5-5-5Z" />
-                </svg>
-              </div>
-              <span className="text-[8px] sm:text-[9.5px] font-bold leading-tight text-[#003a6c]">
-                Balanced<br />Nutrition
-              </span>
-            </div>
+            <span className="h-6 w-[1.5px] bg-[#0180a1]/30 shrink-0" aria-hidden="true" />
 
-            {/* 3. Free Shipping Above ₹499 */}
-            <div className="flex flex-col items-center text-center gap-1">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-[#15aec0]/25 flex items-center justify-center shadow-xs">
-                <svg viewBox="0 0 24 24" className="w-4 h-4 sm:w-5 sm:h-5 text-[#15aec0]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z" />
-                  <circle cx="7" cy="19" r="1.5" />
-                  <circle cx="18" cy="19" r="1.5" />
-                </svg>
+            {/* 2. 0 Preservatives */}
+            <div className="inline-flex items-center gap-2.5 shrink-0">
+              <div className="w-9 h-9 xl:w-10 xl:h-10 rounded-full bg-[#e0f5f9] border-2 border-[#7dd3e8] flex items-center justify-center shrink-0 shadow-xs">
+                <ShieldCheck className="w-4.5 h-4.5 xl:w-5 xl:h-5 text-[#0180a1] stroke-[2.4]" />
               </div>
-              <span className="text-[8px] sm:text-[9.5px] font-bold leading-tight text-[#003a6c]">
-                Free Shipping<br />Above ₹499
-              </span>
-            </div>
-
-            {/* 4. Happier, Healthier Dogs */}
-            <div className="flex flex-col items-center text-center gap-1">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#dcf5f7] flex items-center justify-center shadow-xs">
-                <svg viewBox="0 0 24 24" className="w-4 h-4 sm:w-5 sm:h-5 text-[#15aec0]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M20.8 8.9c0 5.5-8.8 10.1-8.8 10.1S3.2 14.4 3.2 8.9A4.7 4.7 0 0 1 12 6.7a4.7 4.7 0 0 1 8.8 2.2Z" />
-                </svg>
-              </div>
-              <span className="text-[8px] sm:text-[9.5px] font-bold leading-tight text-[#003a6c]">
-                Happier,<br />Healthier Dogs
+              <span className="text-sm xl:text-base font-black tracking-tight text-[#016986] leading-tight whitespace-nowrap [text-shadow:0_1px_12px_rgba(255,253,242,0.95)]">
+                0 Preservatives
               </span>
             </div>
           </div>

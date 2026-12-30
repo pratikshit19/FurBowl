@@ -2,62 +2,64 @@
 
 import { useState, useRef } from 'react';
 import Image from 'next/image';
-import { Activity, ShieldCheck, Ban, Flame } from 'lucide-react';
-import ScrollReveal from '@/components/common/ScrollReveal';
-import Parallax, { ParallaxBackground } from '@/components/common/Parallax';
+import { ShieldCheck, Ban, Activity, Flame, PawPrint } from 'lucide-react';
 
 const STATS = [
+  {
+    id: 'human-grade',
+    number: '100%',
+    title: 'Human-Grade',
+    tagline: 'Real meat cuts & farm veggies',
+    pill: 'REAL WHOLE FOODS',
+    icon: ShieldCheck,
+    image: '/images/why-furbowl/human-grade.jpg',
+    cardBg: '#fef9c3',
+    borderColor: '#facc15',
+    iconBg: '#fef08a',
+    iconColor: '#0180a1',
+    numberColor: '#016986',
+  },
+  {
+    id: 'preservatives',
+    number: '0%',
+    title: 'Preservatives',
+    tagline: 'No chemicals, fillers or dyes',
+    pill: 'ZERO CHEMICALS',
+    icon: Ban,
+    image: '/images/why-furbowl/no-preservatives.jpg',
+    cardBg: '#e0f5f9',
+    borderColor: '#7dd3e8',
+    iconBg: '#cfeaf3',
+    iconColor: '#0180a1',
+    numberColor: '#016986',
+  },
   {
     id: 'digestion',
     number: '94%',
     title: 'Better Digestion',
-    description: 'Pet parents report noticeably firmer, smaller stools and zero smelly gas within 7 days of fresh feeding.',
-    highlight: '7-Day Turnaround',
+    tagline: 'Firmer stools & happier guts',
+    pill: 'HAPPY TUMMIES!',
     icon: Activity,
     image: '/images/home/pack/luna.jpg',
-    dogName: 'Luna, 2 yrs',
-    accentColor: 'text-teal-600',
-    borderColor: 'border-teal-200/80',
-    bgLight: 'bg-white shadow-xs hover:shadow-lg',
-  },
-  {
-    id: 'human-grade',
-    number: '100%',
-    title: 'Human-Grade Standard',
-    description: 'Prepared in commercial kitchens with the exact fresh whole meats, farm veggies, and oils you would eat yourself.',
-    highlight: 'Zero Compromises',
-    icon: ShieldCheck,
-    image: '/images/home/fresh-pumpkin.jpg',
-    dogName: 'Fresh Real Food',
-    accentColor: 'text-peach-600',
-    borderColor: 'border-peach-200/80',
-    bgLight: 'bg-white shadow-xs hover:shadow-lg',
-  },
-  {
-    id: 'fillers',
-    number: '0%',
-    title: 'Chemical Fillers',
-    description: 'Zero artificial preservatives, corn, wheat, soy, or rendered meat meals ever touch your dog’s bowl.',
-    highlight: 'Clean Nutrition',
-    icon: Ban,
-    image: '/images/home/pack/oreo.jpg',
-    dogName: 'Oreo, 3 yrs',
-    accentColor: 'text-teal-600',
-    borderColor: 'border-teal-200/80',
-    bgLight: 'bg-white shadow-xs hover:shadow-lg',
+    cardBg: '#fefce8',
+    borderColor: '#fde047',
+    iconBg: '#fef9c3',
+    iconColor: '#0180a1',
+    numberColor: '#0180a1',
   },
   {
     id: 'simmer',
     number: '12+ Hrs',
-    title: 'Collagen Bone Simmer',
-    description: 'Slow-simmered chicken bone broth rich in natural collagen and glucosamine for lubricated joints and shiny fur.',
-    highlight: 'Joint & Coat Vitality',
+    title: 'Bone Broth Simmer',
+    tagline: 'Natural collagen & shiny coat',
+    pill: 'SLOW-SIMMERED',
     icon: Flame,
     image: '/images/home/bruno-passport-dog.jpg',
-    dogName: 'Bruno, 4 yrs',
-    accentColor: 'text-peach-600',
-    borderColor: 'border-peach-200/80',
-    bgLight: 'bg-white shadow-xs hover:shadow-lg',
+    cardBg: '#e6f7fa',
+    borderColor: '#4cc0d2',
+    iconBg: '#d4f2f8',
+    iconColor: '#0180a1',
+    numberColor: '#016986',
   },
 ];
 
@@ -74,86 +76,181 @@ export default function DogStatsSection() {
   };
 
   return (
-    <section id="dog-stats-section" className="py-14 sm:py-20 lg:py-24 relative overflow-hidden bg-white border-b border-plum-900/5">
-      {/* Low-opacity large dog shifted up in the top-middle behind the stats with Parallax */}
-      <div className="absolute inset-0 flex items-start justify-center pt-6 sm:pt-12 pointer-events-none select-none z-0 overflow-hidden">
-        <ParallaxBackground speed={0.15}>
-          <div className="relative w-[500px] h-[500px] sm:w-[650px] sm:h-[650px] lg:w-[800px] lg:h-[800px] opacity-20 mix-blend-multiply [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_75%)]">
-            <Image
-              src="/images/home/hero-golden-dog.jpg"
-              alt=""
-              fill
-              className="object-contain"
-              priority={false}
-            />
-          </div>
-        </ParallaxBackground>
-      </div>
+    <section
+      id="dog-stats-section"
+      className="py-12 sm:py-16 lg:py-20 relative overflow-hidden bg-[#fffdf2] border-b border-[#0180a1]/10"
+    >
+      {/* Subtle Organic Corner Shapes & Dainty Paw Accents */}
+      <svg
+        viewBox="0 0 220 220"
+        fill="none"
+        className="hidden sm:block absolute -top-8 -left-10 w-52 h-52 pointer-events-none opacity-45"
+        aria-hidden="true"
+      >
+        <path
+          d="M0,0 L165,0 C150,70 110,120 45,140 C20,148 0,150 0,150 Z"
+          fill="#fef9c3"
+        />
+        <path
+          d="M175,0 C160,80 115,135 0,165"
+          stroke="#4cc0d2"
+          strokeOpacity="0.4"
+          strokeWidth="2"
+        />
+      </svg>
 
-      <div className="container-main relative z-10">
+      <svg
+        viewBox="0 0 220 220"
+        fill="none"
+        className="hidden sm:block absolute -top-8 -right-10 w-56 h-56 pointer-events-none opacity-45"
+        aria-hidden="true"
+      >
+        <path
+          d="M220,0 L55,0 C75,75 115,120 185,142 C205,148 220,150 220,150 Z"
+          fill="#e0f5f9"
+        />
+        <path
+          d="M45,0 C65,85 115,140 220,168"
+          stroke="#0180a1"
+          strokeOpacity="0.28"
+          strokeWidth="2"
+        />
+      </svg>
+
+      <div className="container-main max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16 px-2">
-          <p className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-teal-600 mb-2 sm:mb-3">
-            Proven Canine Results
-          </p>
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-plum-900 tracking-tight">
-            Visible Health Stats for Dogs
-          </h2>
-          <p className="text-plum-900/70 text-xs sm:text-base leading-relaxed mt-2 sm:mt-2.5 font-normal">
-            Every Praso recipe is calibrated to deliver visible, measurable health improvements you can see in your dog&apos;s daily vitality.
-          </p>
+        <div className="text-center max-w-2xl mx-auto mb-9 sm:mb-12 px-2">
+          <div className="inline-flex items-center text-[10.5px] sm:text-xs font-extrabold uppercase tracking-[0.18em] text-[#016986] bg-[#fef9c3] border border-[#fde047] px-4 py-1 rounded-full mb-3 shadow-2xs">
+            <span>THE PRASO PROMISE</span>
+          </div>
+
+          <div className="flex items-center justify-center gap-2 sm:gap-3">
+            <PawPrint className="hidden sm:block w-5 h-5 text-[#15aec0]/55 -rotate-12 shrink-0" />
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-black text-[#016986] tracking-tight leading-tight">
+              Goodness in{' '}
+              <span className="relative inline-block text-[#0180a1]">
+                <span>Every Bowl</span>
+                <svg
+                  viewBox="0 0 220 16"
+                  fill="none"
+                  className="absolute -bottom-2 left-0 w-full h-3.5 pointer-events-none"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 10 Q110 2 217 9"
+                    stroke="#facc15"
+                    strokeWidth="4.5"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M28 14 Q118 9 195 13"
+                    stroke="#15aec0"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
+            </h2>
+            <PawPrint className="hidden sm:block w-5 h-5 text-[#facc15] rotate-12 shrink-0" />
+          </div>
         </div>
 
-        {/* Responsive Track: Swipeable Carousel on Mobile, 2/4-Col Grid on Tablet/Desktop */}
+        {/* 4 Visual Framed Promise Cards */}
         <div
           ref={scrollRef}
           onScroll={handleScroll}
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-          className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 overflow-x-auto sm:overflow-visible pb-4 pt-1 -mx-4 px-4 sm:mx-0 sm:px-0 scroll-smooth no-scrollbar [&::-webkit-scrollbar]:hidden snap-x snap-mandatory items-stretch scroll-pl-4 sm:scroll-pl-0"
+          className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 overflow-x-auto sm:overflow-visible pb-4 pt-2 -mx-4 px-4 sm:mx-0 sm:px-0 scroll-smooth no-scrollbar [&::-webkit-scrollbar]:hidden snap-x snap-mandatory items-stretch scroll-pl-4 sm:scroll-pl-0"
         >
-          {STATS.map((stat) => (
-            <div
-              key={stat.id}
-              className="w-[78vw] max-w-[290px] sm:max-w-none sm:w-full shrink-0 snap-start flex flex-col"
-            >
+          {STATS.map((stat) => {
+            const Icon = stat.icon;
+            return (
               <div
-                className={`rounded-xl p-5 sm:p-7 border ${stat.borderColor} ${stat.bgLight} transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 flex flex-col justify-between overflow-hidden relative group h-full`}
+                key={stat.id}
+                className="w-[75vw] max-w-[275px] sm:max-w-none sm:w-full shrink-0 snap-start flex flex-col"
               >
-                <div>
-                  {/* Top: Stat Number + Dog Avatar */}
-                  <div className="flex items-center justify-between mb-4 sm:mb-5">
-                    <span className={`text-4xl sm:text-5xl font-bold tracking-tight ${stat.accentColor}`}>
-                      {stat.number}
-                    </span>
-                    <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-lg overflow-hidden border-2 border-white shadow-sm shrink-0">
-                      <Image
-                        src={stat.image}
-                        alt={stat.dogName}
-                        fill
-                        className="object-cover group-hover:scale-110 transition-transform duration-300"
-                      />
+                <div
+                  className="rounded-[26px] p-1.5 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl flex flex-col h-full group shadow-[0_10px_28px_rgba(1,128,161,0.09)]"
+                  style={{
+                    backgroundColor: stat.cardBg,
+                    border: `2px solid ${stat.borderColor}`,
+                  }}
+                >
+                  {/* Card Inner Wrapper */}
+                  <div className="rounded-[20px] overflow-hidden flex flex-col h-full">
+                    {/* Top Image Half + Curved Wave + Floating Pill */}
+                    <div className="relative w-full h-44 sm:h-48 shrink-0 bg-white overflow-visible">
+                      <div className="relative w-full h-full overflow-hidden rounded-t-[18px]">
+                        <Image
+                          src={stat.image}
+                          alt={stat.title}
+                          fill
+                          sizes="(max-width: 640px) 275px, (max-width: 1024px) 50vw, 25vw"
+                          className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+
+                        {/* Top-Left Circular Icon Badge */}
+                        <div
+                          className="absolute top-3 left-3 z-20 w-10 h-10 rounded-full flex items-center justify-center border-2 border-white shadow-md"
+                          style={{ backgroundColor: stat.iconBg, color: stat.iconColor }}
+                        >
+                          <Icon className="w-5 h-5 stroke-[2.2]" />
+                        </div>
+
+                        {/* Smooth Curved Wave Mask Transitioning into Lower Colored Half */}
+                        <svg
+                          viewBox="0 0 400 42"
+                          preserveAspectRatio="none"
+                          className="absolute -bottom-px left-0 right-0 w-full h-8 pointer-events-none z-10"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M0,12 Q185,44 400,6 L400,42 L0,42 Z"
+                            fill={stat.cardBg}
+                          />
+                        </svg>
+                      </div>
+
+                      {/* Angled White Pill Straddling the Curve */}
+                      <div className="absolute -bottom-1 right-3 z-20 -rotate-3">
+                        <span
+                          className="inline-flex items-center px-3 py-1 rounded-full bg-white text-[9.5px] font-black uppercase tracking-wider text-[#016986] shadow-sm"
+                          style={{ border: `1.5px solid ${stat.borderColor}` }}
+                        >
+                          {stat.pill}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Lower Stat-First Section */}
+                    <div
+                      className="pt-5 pb-4 px-4 text-center flex-1 flex flex-col justify-between"
+                      style={{ backgroundColor: stat.cardBg }}
+                    >
+                      <div>
+                        <div
+                          className="text-4xl sm:text-[2.65rem] font-black tracking-tight leading-none"
+                          style={{ color: stat.numberColor }}
+                        >
+                          {stat.number}
+                        </div>
+                        <h3 className="mt-2 text-base sm:text-lg font-extrabold text-[#016986] leading-snug">
+                          {stat.title}
+                        </h3>
+                      </div>
+
+                      <div className="mt-3.5 pt-2.5 border-t border-[#0180a1]/15">
+                        <p className="text-[11.5px] sm:text-xs text-[#0f4c5c]/80 font-semibold leading-snug">
+                          {stat.tagline}
+                        </p>
+                      </div>
                     </div>
                   </div>
-
-                  <h3 className="text-base sm:text-lg font-bold text-plum-900 mb-2 leading-snug">
-                    {stat.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-plum-900/70 leading-relaxed font-normal">
-                    {stat.description}
-                  </p>
-                </div>
-
-                <div className="mt-5 sm:mt-6 pt-3 border-t border-plum-900/10 flex items-center justify-between">
-                  <span className="text-[10.5px] sm:text-[11px] font-bold text-plum-900/60 uppercase tracking-wider">
-                    {stat.highlight}
-                  </span>
-                  <span className="text-[10px] font-bold text-plum-900/40">
-                    {stat.dogName}
-                  </span>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Mobile Dot Indicators */}
@@ -170,7 +267,7 @@ export default function DogStatsSection() {
               }}
               aria-label={`Go to stat ${i + 1}`}
               className={`h-1.5 rounded-full transition-all duration-300 ${
-                activeIndex === i ? 'w-5 bg-teal-600' : 'w-1.5 bg-teal-600/25'
+                activeIndex === i ? 'w-5 bg-[#0180a1]' : 'w-1.5 bg-[#0180a1]/25'
               }`}
             />
           ))}

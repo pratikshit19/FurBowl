@@ -4,7 +4,6 @@ import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import Parallax, { ParallaxFloat, ParallaxBackground } from '@/components/common/Parallax';
 
 /* ─── 7 Core Ingredients ─────────────────────────────────────────────────── */
 const TOP_ROW = [
@@ -39,7 +38,7 @@ const TOP_ROW = [
     name: 'Quinoa',
     benefit: 'Protein & fibre',
     image: '/images/ingredients/transparent/quinoa_clean.png',
-    blobColor: '#dcf5f7',
+    blobColor: '#fef9c3',
     blobRadius: '47% 53% 50% 50% / 52% 48% 52% 48%',
     anim: 'floatWobble1',
     duration: '4.9s',
@@ -52,7 +51,7 @@ const TOP_ROW = [
     name: 'Sweet potato',
     benefit: 'Natural energy',
     image: '/images/ingredients/transparent/sweetpotato_clean.png',
-    blobColor: '#bfe6f2',
+    blobColor: '#fef3c7',
     blobRadius: '54% 46% 48% 52% / 46% 54% 46% 54%',
     anim: 'floatWobble2',
     duration: '5.5s',
@@ -81,7 +80,7 @@ const BOTTOM_ROW = [
     name: 'Egg',
     benefit: 'Complete protein',
     image: '/images/ingredients/transparent/egg_solid.png',
-    blobColor: '#bde3f3',
+    blobColor: '#fef9c3',
     blobRadius: '48% 52% 46% 54% / 50% 50% 50% 50%',
     anim: 'floatWobble1',
     duration: '4.2s',
@@ -466,55 +465,51 @@ export default function IngredientsSection() {
       id="ingredients-section"
       className="scroll-mt-20 relative overflow-hidden"
     >
-      {/* ─── Clean Ice-White Background ────────────────────────────────── */}
-      <div className="absolute inset-0 bg-[#f3fafc]" />
+      {/* ─── Warm Butter-Cream Canvas ─────────────────────────────────── */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#fffdf4] via-[#fef9db]/65 to-[#fffef9]" />
 
-      {/* ─── Decorative Corner Blobs & Curves ────────────────────────────── */}
-      <ParallaxBackground speed={0.08} className="absolute -top-12 -left-12 w-40 h-40 sm:w-56 sm:h-56 rounded-full bg-[#98d5e7]/35 blur-sm pointer-events-none" />
-      <ParallaxBackground speed={-0.08} className="absolute -top-10 -right-10 w-36 h-36 sm:w-52 sm:h-52 rounded-full bg-[#15aec0]/20 blur-sm pointer-events-none" />
+      {/* ─── Decorative Corner Blobs & Curves (Static, No Scroll Shift) ─── */}
+      <div className="absolute -top-12 -left-12 w-40 h-40 sm:w-56 sm:h-56 rounded-full bg-[#fef08a]/40 blur-sm pointer-events-none" />
+      <div className="absolute -top-10 -right-10 w-36 h-36 sm:w-52 sm:h-52 rounded-full bg-[#15aec0]/20 blur-sm pointer-events-none" />
 
-      {/* Bottom-left soft teal-blue curve behind dog */}
-      <ParallaxBackground speed={0.05} className="hidden sm:block absolute -bottom-14 -left-14 w-64 h-64 md:w-88 md:h-88 lg:w-110 lg:h-110 rounded-full bg-[#98d5e7]/40 pointer-events-none" />
+      {/* Bottom-left soft yellow & teal curve behind dog */}
+      <div className="hidden sm:block absolute -bottom-14 -left-14 w-64 h-64 md:w-88 md:h-88 lg:w-110 lg:h-110 rounded-full bg-[#fef08a]/35 pointer-events-none" />
 
-      {/* ─── Scattered Paw Prints (Decorative Parallax Float) ───────────── */}
-      <ParallaxFloat speed={-0.25} rotate={15} className="absolute top-[12%] right-[5%] text-[#98d5e7] text-5xl sm:text-6xl md:text-7xl lg:text-8xl opacity-45 pointer-events-none select-none">
+      {/* ─── Decorative Paw Print ─────────────────────────────────────── */}
+      <div className="absolute top-[12%] right-[5%] text-[#98d5e7] text-5xl sm:text-6xl md:text-7xl lg:text-8xl opacity-45 rotate-12 pointer-events-none select-none">
         🐾
-      </ParallaxFloat>
-
-      {/* ═══ DOG — Absolute Bottom-Left (Desktop only with Parallax) ═══════ */}
-      <div className="hidden sm:block absolute bottom-0 left-0 z-20 pointer-events-none">
-        <Parallax speed={-0.12}>
-          <div className="relative w-48 h-56 md:w-56 md:h-64 lg:w-76 lg:h-80 xl:w-80 xl:h-[24rem]">
-            <Image
-              src="/images/sideways_dog.png"
-              alt="Happy dog with Praso bandana"
-              fill
-              className="object-contain object-bottom drop-shadow-md"
-              sizes="(max-width: 768px) 192px, (max-width: 1024px) 224px, (max-width: 1280px) 288px, 320px"
-              priority
-            />
-          </div>
-        </Parallax>
       </div>
 
-      {/* ═══ BOWL — Absolute Bottom-Right (Desktop/Tablet with Parallax) ════ */}
-      <div className="hidden sm:block absolute bottom-1 right-1 sm:right-3 lg:right-5 z-20 pointer-events-none">
-        <Parallax speed={-0.18}>
-          <div className="relative w-48 h-36 sm:w-56 sm:h-42 md:w-68 md:h-50 lg:w-80 lg:h-60 xl:w-92 xl:h-68">
-            <Image
-              src="/images/home/praso bowl.png"
-              alt="Praso fresh dog food bowl"
-              fill
-              className="object-contain object-bottom drop-shadow-lg"
-              sizes="(max-width: 768px) 224px, (max-width: 1024px) 272px, (max-width: 1280px) 320px, 368px"
-              priority
-            />
-          </div>
-        </Parallax>
+      {/* ═══ DOG — Absolute Bottom-Left (Static) ═════════════════════════ */}
+      <div className="hidden sm:block absolute bottom-0 left-0 z-10 pointer-events-none">
+        <div className="relative w-36 h-44 md:w-44 md:h-52 lg:w-56 lg:h-64 xl:w-68 xl:h-80">
+          <Image
+            src="/images/sideways_dog.png"
+            alt="Happy dog with Praso bandana"
+            fill
+            className="object-contain object-bottom drop-shadow-md"
+            sizes="(max-width: 768px) 176px, (max-width: 1024px) 224px, 272px"
+            priority
+          />
+        </div>
+      </div>
+
+      {/* ═══ BOWL — Absolute Bottom-Right (Static, Clear of Spinach) ════ */}
+      <div className="hidden sm:block absolute bottom-0 right-1 sm:right-3 lg:right-5 z-10 pointer-events-none">
+        <div className="relative w-40 h-28 md:w-52 md:h-38 lg:w-64 lg:h-46 xl:w-76 xl:h-54">
+          <Image
+            src="/images/home/praso bowl.png"
+            alt="Praso fresh dog food bowl"
+            fill
+            className="object-contain object-bottom drop-shadow-lg"
+            sizes="(max-width: 768px) 176px, (max-width: 1024px) 208px, 256px"
+            priority
+          />
+        </div>
       </div>
 
       {/* ─── Content Container ──────────────────────────────────────────── */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
 
         {/* ═══ HEADER ═══════════════════════════════════════════════════════ */}
         <div className="text-center mb-6 sm:mb-12 lg:mb-14">
@@ -536,6 +531,9 @@ export default function IngredientsSection() {
             </svg>
           </div>
 
+          <span className="inline-block text-[10.5px] sm:text-xs font-extrabold uppercase tracking-[0.18em] text-[#003a6c] bg-[#fef08a] border border-[#fde047] px-3.5 py-1 rounded-full mb-2.5 shadow-2xs">
+            Real, Wholesome Nutrition
+          </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] font-black leading-[1.08] tracking-tight">
             <span className="text-[#003a6c]">WHAT&apos;S IN</span>
             <br />
@@ -555,9 +553,9 @@ export default function IngredientsSection() {
             ))}
           </div>
 
-          {/* ─── Bottom Row: 3 Ingredients (Centered between Dog & Bowl) ─── */}
+          {/* ─── Bottom Row: 3 Ingredients (Spacious & Clear of Dog & Bowl) ─── */}
           <div className="flex justify-center">
-            <div className="grid grid-cols-3 gap-6 lg:gap-10 max-w-2xl lg:max-w-3xl">
+            <div className="grid grid-cols-3 gap-6 lg:gap-12 w-full max-w-3xl lg:max-w-4xl mx-auto px-4">
               {BOTTOM_ROW.map((item) => (
                 <DesktopIngredientCard key={item.id} item={item} />
               ))}
@@ -622,7 +620,7 @@ export default function IngredientsSection() {
         </div>
 
         {/* ═══ CTA BUTTON ═══════════════════════════════════════════════════ */}
-        <div className="text-center mt-8 sm:mt-12 lg:mt-14">
+        <div className="text-center mt-14 sm:mt-18 lg:mt-24">
           <div className="inline-flex items-center gap-3">
             {/* Left Coral Rays */}
             <svg

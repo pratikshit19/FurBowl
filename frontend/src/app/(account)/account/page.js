@@ -189,7 +189,7 @@ export default function AccountPage() {
   const lastOrderText = stats?.lastOrderSummary || user?.lastOrderSummary || 'No orders yet';
 
   return (
-    <div className="min-h-screen bg-butter-50/40 py-10 sm:py-16">
+    <div className="min-h-screen bg-[#fffdf2] py-10 sm:py-16">
       <div className="container-main max-w-5xl">
         
         {/* Header */}

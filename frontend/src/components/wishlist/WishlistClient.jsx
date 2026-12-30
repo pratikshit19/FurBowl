@@ -72,7 +72,7 @@ export default function WishlistPage() {
 
   if (!hydrated) {
     return (
-      <main className="min-h-[60vh] bg-[#ffffff] py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+      <main className="min-h-[60vh] bg-[#fffdf2] py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
         <div className="container-main max-w-5xl mx-auto">
           <div className="animate-pulse space-y-6">
             <div className="h-8 bg-plum-900/10 rounded w-48 mx-auto sm:mx-0" />
@@ -88,7 +88,7 @@ export default function WishlistPage() {
   }
 
   return (
-    <main className="min-h-[70vh] bg-[#ffffff] py-10 sm:py-16 px-4 sm:px-6 lg:px-8">
+    <main className="min-h-[70vh] bg-[#fffdf2] py-10 sm:py-16 px-4 sm:px-6 lg:px-8">
       <div className="container-main max-w-6xl mx-auto">
         
         {/* Breadcrumb */}

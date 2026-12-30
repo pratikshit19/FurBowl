@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   HelpCircle,
@@ -10,7 +11,6 @@ import {
   Leaf,
   Package,
   ShieldCheck,
-  ArrowDown,
 } from 'lucide-react';
 import ScrollReveal from '@/components/common/ScrollReveal';
 
@@ -20,28 +20,26 @@ export const FAQ_CATEGORIES = [
     label: 'About Praso',
     badge: 'ABOUT PRASO',
     icon: Info,
-    description: 'Learn about our mission, human-grade standards, and kibble comparison.',
+    image: '/images/why-furbowl/human-grade.jpg',
+    description: '100% human-grade fresh meals compared to dry kibble.',
     faqs: [
       {
         id: 'about-1',
-        category: 'ABOUT PRASO',
         question: 'What is Praso fresh dog food?',
         answer:
-          'Praso is 100% human-grade, ready-to-eat fresh dog food gently steam-cooked using real whole meats, fresh farm vegetables, and essential canine superfoods. It contains zero preservatives, zero meat meals, and zero artificial additives, vacuum-sealed in single-serve 100g packets for optimal daily nutrition.',
+          'Praso is 100% human-grade, ready-to-eat fresh dog food gently steam-cooked with real whole meats, paneer, eggs, fresh farm vegetables, and superfoods. Each meal contains 0% preservatives and is sealed fresh in easy 100g packets.',
       },
       {
         id: 'about-2',
-        category: 'ABOUT PRASO',
-        question: 'How is Praso different from regular kibble?',
+        question: 'How is Praso different from regular dry kibble?',
         answer:
-          'Unlike dry commercial kibble that is extruded at extreme temperatures (destroying natural enzymes, vitamins, and vital moisture), Praso is gently cooked with real, identifiable whole food ingredients. It retains 75%+ natural moisture, easily digestible proteins, and clean nutrients for healthier digestion, firmer stools, and a shinier coat.',
+          'Commercial dry kibble is heavily processed at high heat (~200°C) with fillers and artificial preservatives. Praso is gently steamed using identifiable whole foods so your dog gets natural moisture (~72%), better digestion, firmer stools, and a shinier coat.',
       },
       {
         id: 'about-3',
-        category: 'ABOUT PRASO',
-        question: 'Is Praso suitable for daily feeding?',
+        question: 'Is Praso good for everyday feeding?',
         answer:
-          'Yes! Every Praso recipe is formulated by canine nutritionists as a complete and balanced diet meeting daily canine nutritional requirements for puppies, adult dogs, and seniors across all breeds. You can feed it as a 100% full daily meal or as a nutrient-rich fresh topper.',
+          'Yes! Praso recipes are balanced for everyday nutrition across puppies, adults, and senior dogs. Serve it as a full daily meal or mix it over regular food as a fresh topper.',
       },
     ],
   },
@@ -50,58 +48,55 @@ export const FAQ_CATEGORIES = [
     label: 'Ingredients & Recipes',
     badge: 'INGREDIENTS & RECIPES',
     icon: Leaf,
-    description: 'Fresh meats, vegetables, superfoods, and custom recipe options.',
+    image: '/images/why-furbowl/fresh-ingredients.jpg',
+    description: '7 fresh meat, egg, vegetarian paneer & broth recipes.',
     faqs: [
       {
         id: 'ing-1',
-        category: 'INGREDIENTS & RECIPES',
         question: 'What ingredients do you use?',
         answer:
-          'We use exclusively human-grade ingredients that you would eat yourself: whole chicken breast, chicken liver and heart, pasture-raised lamb, farm-fresh eggs, wholesome paneer, sweet potato, pumpkin, carrots, green peas, organic quinoa, cold-pressed oils, and essential canine vitamins & minerals.',
+          'We use clean human-grade ingredients: real chicken, pasture lamb, farm eggs, fresh paneer, moong dal, pumpkin, carrots, green peas, sweet potato, steamed rice, flaxseed, and gentle canine vitamins & minerals.',
       },
       {
         id: 'ing-2',
-        category: 'INGREDIENTS & RECIPES',
-        question: 'What recipes are available?',
+        question: 'Which recipes can I choose from?',
         answer:
-          'We craft 5 core balanced recipes plus a slow-simmered bone broth: Chicken & Vegetables, Chicken Rice & Vegetables, Lamb & Lentils, Egg Superfood with Quinoa, Paneer & Vegetables, and our Golden Chicken Bone Broth for joint hydration.',
+          'We offer 7 fresh recipes: Chicken Harvest, Chicken Rice Feast, Egg & Rice Feast, Lamb & Lentil, Paneer Rice Feast, Paneer Delight (100% Veg), plus our slow-simmered Chicken Broth.',
       },
       {
         id: 'ing-3',
-        category: 'INGREDIENTS & RECIPES',
-        question: "Can I choose recipes based on my dog's preferences?",
+        question: 'Are there vegetarian options?',
         answer:
-          'Absolutely! You can choose specific single recipes, pick curated preference packs (like Chicken Lovers or Meat Lovers), or use our interactive "Find the Right Praso" quiz to calibrate recipes according to your pup’s daily vibe, weight, and protein tolerance.',
+          'Yes! Our Paneer Rice Feast, Paneer Delight (packed with 20% fresh paneer & moong dal), and Egg & Rice Feast are crafted specifically for vegetarian and eggitarian homes.',
       },
     ],
   },
   {
     id: 'packs',
-    label: 'Packs & Orders',
-    badge: 'PACKS & ORDERS',
+    label: 'Packs & Shipping',
+    badge: 'PACKS & SHIPPING',
     icon: Package,
-    description: 'Weekly meal plans, bulk savings, variety packs, and delivery details.',
+    image: '/images/products/bundles/bundle-x7.png',
+    isContain: true,
+    description: 'Pack of 1, 6, 10 & 14 bundles with up to 40% OFF.',
     faqs: [
       {
         id: 'packs-1',
-        category: 'PACKS & ORDERS',
         question: 'What pack sizes are available?',
         answer:
-          'All Praso packs are structured in convenient weekly multiples of 7 single-serve 100g packets: 7-Pack (1-Week Starter Plan), 14-Pack (2-Week Routine Plan), 21-Pack (3-Week Transformation Plan), and 28-Pack (4-Week Complete Month Plan).',
+          'You can order single 100g packs, 7-day curated trial boxes, or Value Bundles in Pack of 6 (33% OFF), Pack of 10 (38% OFF), and Pack of 14 (40% OFF).',
       },
       {
         id: 'packs-2',
-        category: 'PACKS & ORDERS',
-        question: 'Can I mix different recipes in one pack?',
+        question: 'Do you offer free shipping?',
         answer:
-          'Yes! Our All-Recipes 7-Pack and Variety Multi-Packs come pre-calibrated with an enticing rotational blend of chicken, lamb, egg, and paneer so your dog experiences healthy flavor variety throughout the week without digestive upset.',
+          'Yes! Free Shipping is available on eligible orders across India and applied automatically at checkout.',
       },
       {
         id: 'packs-3',
-        category: 'PACKS & ORDERS',
-        question: 'Can I buy Praso in bulk?',
+        question: 'Can I mix different flavours?',
         answer:
-          'Yes! Our 14-Pack, 21-Pack, and 28-Pack value bundles offer savings of up to 25% OFF. You can also subscribe to flexible monthly deliveries with free temperature-controlled shipping right to your doorstep.',
+          'Absolutely! Our Trial Packs blend multiple chicken, lamb, egg, and paneer recipes so your pup gets tasty variety without tummy upset.',
       },
     ],
   },
@@ -110,28 +105,26 @@ export const FAQ_CATEGORIES = [
     label: 'Feeding & Storage',
     badge: 'FEEDING & STORAGE',
     icon: ShieldCheck,
-    description: 'Transition tips, shelf life, and post-opening storage advice.',
+    image: '/images/why-furbowl/no-preservatives.jpg',
+    description: 'No freezer required before opening, simple tear & pour.',
     faqs: [
       {
         id: 'feed-1',
-        category: 'FEEDING & STORAGE',
-        question: 'How do I introduce Praso to my dog?',
+        question: 'Do I need to freeze Praso packets before opening?',
         answer:
-          'We recommend a gradual 7-day transition: Days 1–2: 25% Praso + 75% current food; Days 3–4: 50% Praso + 50% current food; Days 5–6: 75% Praso + 25% current food; Day 7 onwards: 100% Praso. This lets your pup’s digestive tract adapt smoothly to real whole food.',
+          'No freezer needed! Thanks to gentle airtight retort sealing, unopened Praso packets stay fresh safely in a cool, dry cupboard at room temperature.',
       },
       {
         id: 'feed-2',
-        category: 'FEEDING & STORAGE',
-        question: 'How should I store Praso?',
+        question: 'How should I switch my dog from kibble to Praso?',
         answer:
-          'Unopened Praso packets can be stored in a cool, dry pantry at ambient room temperature thanks to our vacuum retort sterilization technology. No freezing or refrigeration is needed until the packet is opened.',
+          'Take 5–7 days: start with 25% Praso mixed into their usual food for Days 1–2, move to 50/50 on Days 3–4, 75% Praso on Days 5–6, and a full 100% Praso bowl by Day 7.',
       },
       {
         id: 'feed-3',
-        category: 'FEEDING & STORAGE',
-        question: 'How long does it stay fresh after opening?',
+        question: 'How long does an opened pack stay fresh?',
         answer:
-          'Once a packet is opened, transfer any unused food into an airtight container or seal the packet, store it in your refrigerator, and serve it within 24 to 48 hours for optimal flavor and nutrient integrity.',
+          'Once torn open, refrigerate any leftover portion in a covered container and serve within 24–48 hours.',
       },
     ],
   },
@@ -139,95 +132,134 @@ export const FAQ_CATEGORIES = [
 
 export default function ComprehensiveFAQSection() {
   const [openId, setOpenId] = useState('about-1');
+  const [activeCategory, setActiveCategory] = useState('all');
 
-  const scrollToCategory = (id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
+  const visibleCategories =
+    activeCategory === 'all'
+      ? FAQ_CATEGORIES
+      : FAQ_CATEGORIES.filter((c) => c.id === activeCategory);
 
   return (
     <section
       id="faq-section"
-      className="py-14 sm:py-20 bg-white border-t border-plum-900/5 relative overflow-hidden"
+      className="py-12 sm:py-16 bg-[#fffdf2] relative overflow-hidden"
       aria-labelledby="faq-section-heading"
     >
       <div className="container-main max-w-5xl mx-auto px-4 sm:px-6">
-        {/* ─── Section Header ─── */}
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#15aec0] bg-[#15aec0]/10 border border-[#15aec0]/25 px-3 py-1 rounded-full mb-3 shadow-2xs">
-            <HelpCircle className="w-3.5 h-3.5" />
-            <span>FAQs</span>
+        {/* Visual Trust Highlights Strip */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-10">
+          {[
+            { num: '100%', text: 'Human-Grade Food', bg: 'bg-[#fef9c3] border-[#fde047]' },
+            { num: '0%', text: 'Preservatives', bg: 'bg-[#e0f5f9] border-[#98d5e7]' },
+            { num: 'No Fridge', text: 'Pantry Friendly', bg: 'bg-white border-[#003a6c]/12' },
+            { num: 'Up to 40%', text: 'Off Value Packs', bg: 'bg-[#fef9c3]/75 border-[#fde047]' },
+          ].map((pill) => (
+            <div
+              key={pill.text}
+              className={`rounded-2xl border p-3.5 text-center shadow-2xs ${pill.bg}`}
+            >
+              <div className="text-lg sm:text-xl font-black text-[#003a6c]">{pill.num}</div>
+              <div className="text-[11px] sm:text-xs font-bold text-[#003a6c]/75">{pill.text}</div>
+            </div>
+          ))}
+        </div>
+
+        {/* Category Filter Tabs */}
+        <div className="text-center mb-8">
+          <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#003a6c] bg-[#fef9c3] border border-[#fde047] px-3.5 py-1 rounded-full mb-3">
+            <HelpCircle className="w-3.5 h-3.5 text-[#0180a1]" />
+            <span>Browse By Topic</span>
           </div>
 
           <h2
             id="faq-section-heading"
-            className="text-2xl sm:text-4xl lg:text-[2.6rem] font-bold text-plum-900 tracking-tight leading-tight mb-3"
+            className="text-2xl sm:text-3xl font-black text-[#016986] tracking-tight mb-5"
           >
-            Before Choosing Praso
+            Everything Dog Parents Ask
           </h2>
 
-          <p className="text-sm sm:text-base text-plum-900/70 font-normal leading-relaxed">
-            Everything you need to know about our fresh meals, ingredients, weekly packs, and feeding instructions.
-          </p>
-
-          {/* ─── Quick Jump Navigation Bar ─── */}
-          <div className="flex items-center justify-center gap-2 flex-wrap mt-6 pt-2">
-            <span className="text-xs text-plum-900/50 font-medium mr-1 flex items-center gap-1">
-              <ArrowDown className="w-3 h-3 text-[#15aec0]" /> Quick Jump:
-            </span>
-            {FAQ_CATEGORIES.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => scrollToCategory(cat.id)}
-                className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-butter-50 border border-plum-900/10 text-plum-900/80 hover:bg-[#15aec0] hover:text-white hover:border-[#15aec0] transition-all cursor-pointer shadow-2xs"
-              >
-                {cat.label}
-              </button>
-            ))}
+          <div className="flex items-center justify-center gap-2 flex-wrap">
+            <button
+              type="button"
+              onClick={() => setActiveCategory('all')}
+              className={`px-4 py-2 rounded-full text-xs font-extrabold transition-all cursor-pointer ${
+                activeCategory === 'all'
+                  ? 'bg-[#0180a1] text-white shadow-sm'
+                  : 'bg-white border border-[#0180a1]/18 text-[#016986]/80 hover:bg-[#fef9c3]'
+              }`}
+            >
+              All Topics
+            </button>
+            {FAQ_CATEGORIES.map((cat) => {
+              const Icon = cat.icon;
+              const isSelected = activeCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setActiveCategory(cat.id)}
+                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-extrabold transition-all cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#0180a1] text-white shadow-sm'
+                      : 'bg-white border border-[#003a6c]/12 text-[#003a6c]/75 hover:bg-[#fef9c3]'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                  <span>{cat.label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* ─── Continuous Flow FAQ Category Sections ─── */}
-        <div className="space-y-12 sm:space-y-16">
-          {FAQ_CATEGORIES.map((category, catIdx) => {
+        {/* Visual Category Blocks */}
+        <div className="space-y-8 sm:space-y-10">
+          {visibleCategories.map((category, catIdx) => {
             const IconComponent = category.icon;
             return (
-              <ScrollReveal key={category.id} delay={catIdx * 75}>
-                <div id={category.id} className="scroll-mt-28">
-                  {/* Category Header */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-plum-900/10">
-                    <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-[#15aec0]/10 border border-[#15aec0]/20 flex items-center justify-center text-[#15aec0] shrink-0">
-                        <IconComponent className="w-4 h-4 stroke-[2.2]" />
+              <ScrollReveal key={category.id} delay={catIdx * 60}>
+                <div
+                  id={category.id}
+                  className="bg-white rounded-3xl border border-[#003a6c]/10 p-4 sm:p-6 shadow-sm"
+                >
+                  {/* Visual Category Banner Row */}
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 mb-4 border-b border-[#003a6c]/10">
+                    <div className="flex items-center gap-3.5">
+                      <div
+                        className={`relative w-14 h-14 rounded-2xl overflow-hidden shrink-0 border border-[#003a6c]/10 ${
+                          category.isContain ? 'bg-[#fefce8] p-1' : 'bg-[#f3fafc]'
+                        }`}
+                      >
+                        <Image
+                          src={category.image}
+                          alt={category.label}
+                          fill
+                          sizes="56px"
+                          className={category.isContain ? 'object-contain p-1' : 'object-cover'}
+                        />
                       </div>
                       <div>
-                        <span className="text-[10px] font-bold tracking-wider text-[#15aec0] uppercase block">
-                          {category.badge}
+                        <span className="inline-flex items-center gap-1 text-[10px] font-black tracking-wider text-[#0180a1] uppercase">
+                          <IconComponent className="w-3 h-3" />
+                          <span>{category.badge}</span>
                         </span>
-                        <h3 className="text-lg sm:text-xl font-bold text-plum-900">
+                        <h3 className="text-lg sm:text-xl font-black text-[#003a6c]">
                           {category.label}
                         </h3>
+                        <p className="text-xs text-[#003a6c]/65 font-medium">{category.description}</p>
                       </div>
                     </div>
-                    {category.description && (
-                      <p className="text-xs text-plum-900/60 font-normal sm:text-right max-w-xs">
-                        {category.description}
-                      </p>
-                    )}
                   </div>
 
-                  {/* Accordion Questions for Category */}
-                  <div className="bg-cream-50/50 rounded-2xl border border-plum-900/10 divide-y divide-plum-900/10 shadow-xs overflow-hidden">
+                  {/* Clean Playful Accordions */}
+                  <div className="divide-y divide-[#003a6c]/10">
                     {category.faqs.map((faq) => {
                       const isOpen = openId === faq.id;
                       return (
                         <div
                           key={faq.id}
-                          className={`transition-colors duration-200 ${
-                            isOpen ? 'bg-white' : 'hover:bg-white/60'
+                          className={`rounded-xl transition-colors duration-200 ${
+                            isOpen ? 'bg-[#fefce8]/75 my-1 px-3' : 'hover:bg-[#fffdf2] px-2'
                           }`}
                         >
                           <button
@@ -236,19 +268,17 @@ export default function ComprehensiveFAQSection() {
                             aria-expanded={isOpen}
                             aria-controls={`faq-answer-${faq.id}`}
                             id={`faq-question-${faq.id}`}
-                            className="w-full flex items-center justify-between gap-4 p-4 sm:p-5 text-left cursor-pointer transition-all"
+                            className="w-full flex items-center justify-between gap-4 py-4 text-left cursor-pointer"
                           >
-                            <div className="flex-1 pr-2">
-                              <span className="font-bold text-sm sm:text-base text-plum-900 leading-snug">
-                                {faq.question}
-                              </span>
-                            </div>
+                            <span className="font-extrabold text-sm sm:text-base text-[#003a6c] leading-snug">
+                              {faq.question}
+                            </span>
 
                             <div
                               className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center shrink-0 border transition-all ${
                                 isOpen
-                                  ? 'bg-[#15aec0] border-[#15aec0] text-white rotate-180 shadow-xs'
-                                  : 'border-plum-900/15 text-plum-900/60 bg-white'
+                                  ? 'bg-[#0180a1] border-[#0180a1] text-white rotate-180'
+                                  : 'border-[#003a6c]/15 text-[#003a6c]/70 bg-white'
                               }`}
                             >
                               <ChevronDown className="w-4 h-4 stroke-[2.5]" />
@@ -260,12 +290,12 @@ export default function ComprehensiveFAQSection() {
                             role="region"
                             aria-labelledby={`faq-question-${faq.id}`}
                             className={`overflow-hidden transition-all duration-300 ease-out ${
-                              isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                              isOpen ? 'max-h-96 opacity-100 pb-4' : 'max-h-0 opacity-0'
                             }`}
                           >
-                            <div className="px-4 pb-5 sm:px-5 sm:pb-6 pt-0 text-xs sm:text-sm text-plum-900/75 leading-relaxed font-normal pr-8 sm:pr-12">
-                              <p>{faq.answer}</p>
-                            </div>
+                            <p className="text-xs sm:text-sm text-[#003a6c]/80 leading-relaxed font-medium pr-6">
+                              {faq.answer}
+                            </p>
                           </div>
                         </div>
                       );
@@ -277,27 +307,39 @@ export default function ComprehensiveFAQSection() {
           })}
         </div>
 
-        {/* ─── Bottom Help Card ─── */}
-        <div className="mt-12 sm:mt-16 bg-butter-50/70 border border-plum-900/10 rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-          <div>
-            <h4 className="font-bold text-sm sm:text-base text-plum-900 mb-0.5">
-              Still have questions about your pup's unique diet?
-            </h4>
-            <p className="text-xs text-plum-900/60 font-normal">
-              Our canine nutritional specialists are available to guide you on portion sizing, allergies, and recipes.
-            </p>
+        {/* Playful Help Footer Card */}
+        <div className="mt-10 bg-gradient-to-r from-[#fef9c3] via-[#fffdf2] to-[#e0f5f9] border border-[#fde047] rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left shadow-xs">
+          <div className="flex items-center gap-4">
+            <div className="relative w-14 h-14 rounded-2xl overflow-hidden border-2 border-white shadow-sm hidden sm:block shrink-0">
+              <Image src="/images/home/pack/luna.jpg" alt="Happy Praso dog" fill className="object-cover" />
+            </div>
+            <div>
+              <h4 className="font-black text-base sm:text-lg text-[#003a6c] mb-0.5">
+                Not sure which recipe suits your pup best?
+              </h4>
+              <p className="text-xs sm:text-sm text-[#003a6c]/75 font-medium">
+                Try our 2-step Meal Finder or message our team anytime.
+              </p>
+            </div>
           </div>
 
-          <Link
-            href="/contact"
-            className="shrink-0 inline-flex items-center gap-2 bg-[#0180a1] hover:bg-[#003a6c] text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-lg shadow-sm transition-all active:scale-95 cursor-pointer"
-          >
-            <MessageCircle className="w-4 h-4" />
-            <span>Chat with us</span>
-          </Link>
+          <div className="flex items-center gap-2.5 shrink-0">
+            <Link
+              href="/find-food"
+              className="inline-flex items-center gap-1.5 bg-white border border-[#003a6c]/15 hover:bg-[#fef08a] text-[#003a6c] font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full transition-colors"
+            >
+              Meal Finder
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 bg-[#0180a1] hover:bg-[#15aec0] text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-sm transition-all cursor-pointer"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>Chat With Us</span>
+            </Link>
+          </div>
         </div>
       </div>
     </section>
   );
 }
-

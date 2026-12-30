@@ -475,3 +475,12 @@ model NewsletterSubscriber {
 
   @@map("newsletter_subscribers")
 }
+
+model OtpVerification {
+  key       String   @id
+  payload   String   @db.Text
+  expiresAt DateTime @map("expires_at")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("otp_verifications")
+}

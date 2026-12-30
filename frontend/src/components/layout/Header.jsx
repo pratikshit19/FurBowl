@@ -100,21 +100,21 @@ export default function Header() {
           }`}
         >
           <div className="overflow-hidden">
-            <div className="py-2 px-4 text-xs sm:text-sm font-semibold tracking-wide flex items-center justify-center text-center">
+            <div className="py-1.5 px-4 text-xs sm:text-sm font-semibold tracking-wide flex items-center justify-center text-center">
               <div className="flex items-center gap-2">
-                <svg className="w-4 h-4 text-butter-100 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <svg className="w-4 h-4 text-[#fef08a] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.25h2.25c.427 0 .831.18 1.117.495l2.25 2.54m-5.617-3.035H12m-9 0h9" />
                 </svg>
-                <span>Free shipping on orders above ₹499</span>
+                <span>Free Shipping available</span>
               </div>
             </div>
           </div>
         </div>
 
         {/* Main Middle Row (Logo, Navigation Links, Account & Cart) */}
-        <div className="container-main py-1.5 sm:py-2">
+        <div className="container-main py-1">
           {/* Mobile Header Row (lg:hidden) — Left Menu, Centered Logo, Right Search & Cart */}
-          <div className="flex lg:hidden items-center justify-between gap-2 py-1">
+          <div className="flex lg:hidden items-center justify-between gap-2 py-0.5">
             {/* Left: Hamburger Menu Button (opens bottom drawer) */}
             <button
               type="button"
@@ -129,7 +129,7 @@ export default function Header() {
             </button>
 
             {/* Center: Praso Logo */}
-            <Link href="/" className="flex items-center justify-center py-1" aria-label={`${SITE_NAME} - Home`}>
+            <Link href="/" className="flex items-center justify-center py-0.5" aria-label={`${SITE_NAME} - Home`}>
               <Image
                 src="/images/praso_logo.png"
                 alt={SITE_NAME}
@@ -137,7 +137,7 @@ export default function Header() {
                 height={100}
                 priority
                 unoptimized
-                className="h-11 sm:h-13 w-auto object-contain"
+                className="h-10 sm:h-11 w-auto object-contain"
               />
             </Link>
 
@@ -175,7 +175,7 @@ export default function Header() {
           <div className="hidden lg:flex items-center justify-between gap-4 md:gap-8">
             
             {/* Logo */}
-            <Link href="/" className="flex-shrink-0 flex items-center py-1" aria-label={`${SITE_NAME} - Home`}>
+            <Link href="/" className="flex-shrink-0 flex items-center py-0.5" aria-label={`${SITE_NAME} - Home`}>
               <Image
                 src="/images/praso_logo.png"
                 alt={SITE_NAME}
@@ -183,7 +183,7 @@ export default function Header() {
                 height={110}
                 priority
                 unoptimized
-                className="h-14 sm:h-16 lg:h-18 xl:h-20 w-auto object-contain"
+                className="h-11 sm:h-12 lg:h-14 xl:h-16 w-auto object-contain"
               />
             </Link>
 
@@ -263,8 +263,10 @@ export default function Header() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`text-[15px] xl:text-[18px] whitespace-nowrap font-semibold transition-colors hover:text-[#0180a1] ${
-                      isActive ? 'text-[#0180a1]' : 'text-[#003a6c]'
+                    className={`text-[15px] xl:text-[18px] whitespace-nowrap font-semibold transition-all rounded-lg ${
+                      isActive
+                        ? 'bg-[#fef3b0] text-[#003a6c] px-3.5 py-1 font-bold shadow-2xs'
+                        : 'text-[#003a6c] hover:text-[#0180a1] px-1.5 py-1'
                     }`}
                   >
                     {link.label}
@@ -314,7 +316,7 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => setSearchDrawerOpen(true)}
-                className="relative flex items-center justify-center w-10 h-10 rounded-full text-[#003a6c] hover:text-[#0180a1] hover:bg-[#f4fafc] transition-colors cursor-pointer"
+                className="relative flex items-center justify-center w-10 h-10 rounded-full text-[#003a6c] hover:text-[#003a6c] hover:bg-[#fef9c3]/80 transition-colors cursor-pointer"
                 aria-label="Search products"
                 title="Search products"
               >
@@ -327,7 +329,7 @@ export default function Header() {
               <button
                 type="button"
                 onClick={openAuthModal}
-                className="relative flex items-center justify-center w-10 h-10 rounded-full text-[#003a6c] hover:text-[#0180a1] hover:bg-[#f4fafc] transition-colors cursor-pointer focus:outline-none"
+                className="relative flex items-center justify-center w-10 h-10 rounded-full text-[#003a6c] hover:text-[#003a6c] hover:bg-[#fef9c3]/80 transition-colors cursor-pointer focus:outline-none"
                 aria-label="Account profile"
               >
                 <User className="w-6 h-6 stroke-[2]" />
@@ -336,10 +338,10 @@ export default function Header() {
               {/* Wishlist Icon */}
               <Link
                 href="/wishlist"
-                className="relative flex items-center justify-center w-10 h-10 rounded-full text-[#003a6c] hover:text-[#0180a1] hover:bg-[#f4fafc] transition-colors"
+                className="relative flex items-center justify-center w-10 h-10 rounded-full text-[#003a6c] hover:text-[#003a6c] hover:bg-[#fef9c3]/80 transition-colors"
                 aria-label={`Wishlist${hydrated && wishlistCount > 0 ? ` (${wishlistCount} items)` : ''}`}
               >
-                <svg className={`w-6 h-6 stroke-[2] ${hydrated && wishlistCount > 0 ? 'text-[#0180a1] fill-[#f4fafc]' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className={`w-6 h-6 stroke-[2] ${hydrated && wishlistCount > 0 ? 'text-[#0180a1] fill-[#fef08a]' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
                 </svg>
               </Link>
@@ -348,7 +350,7 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => useCartStore.getState().openDrawer()}
-                className="flex items-center gap-2 px-2.5 xl:px-3 py-2 rounded text-[#003a6c] hover:text-[#0180a1] hover:bg-[#f4fafc] transition-all group cursor-pointer"
+                className="flex items-center gap-2 px-2.5 xl:px-3 py-2 rounded text-[#003a6c] hover:text-[#003a6c] hover:bg-[#fef9c3]/80 transition-all group cursor-pointer"
                 aria-label={`Cart${hydrated && cartCount > 0 ? ` (${cartCount} items)` : ''}`}
               >
                 <div className="relative flex items-center justify-center">

@@ -8,6 +8,12 @@ import SpinWheelSlide from './SpinWheelSlide';
 
 const DEFAULT_BANNERS = [
   {
+    id: 'carousel-2',
+    image: '/images/products/banners/natural_carousel2.png',
+    alt: 'Praso — 100% Natural, 0% Compromise. Shop fresh dog food now.',
+    link: '/shop',
+  },
+  {
     id: 'spin-discount-wheel',
     type: 'wheel',
   },
@@ -16,12 +22,6 @@ const DEFAULT_BANNERS = [
     image: '/images/products/banners/cantpickone_carousel1.png',
     alt: "Praso — Can't Pick Just One? Let them try them all. Try the trial pack.",
     link: '/shop?tab=trial-packs',
-  },
-  {
-    id: 'carousel-2',
-    image: '/images/products/banners/natural_carousel2.png',
-    alt: 'Praso — 100% Natural, 0% Compromise. Shop fresh dog food now.',
-    link: '/shop',
   },
   {
     id: 'carousel-3',
@@ -50,7 +50,7 @@ export default function HeroCarousel() {
   useEffect(() => {
     // Keep rotating continuously in a loop; pause when hovered, when actively spinning, or when viewing interactive wheel
     if (paused || isWheelSpinning || banners[current]?.type === 'wheel') return;
-    const id = setInterval(next, 5500);
+    const id = setInterval(next, 3500);
     return () => clearInterval(id);
   }, [next, paused, isWheelSpinning, current, banners]);
 
@@ -102,7 +102,7 @@ export default function HeroCarousel() {
         {banners.map((banner, i) => (
           <div
             key={banner.id}
-            className={`absolute inset-0 transition-transform duration-700 ease-in-out ${i !== current ? 'pointer-events-none' : ''
+            className={`absolute inset-0 transition-transform duration-500 ease-in-out ${i !== current ? 'pointer-events-none' : ''
               }`}
             style={{ transform: `translateX(${(i - current) * 100}%)` }}
             aria-hidden={i !== current}

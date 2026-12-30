@@ -1,9 +1,29 @@
 import Redis from 'ioredis';
 import env from '../config/env.js';
+import prisma from '../config/database.js';
 
 const memoryStore = new Map();
 let redisClient = null;
 let redisReady = false;
+let otpTableEnsured = false;
+
+async function ensureOtpTable() {
+  if (otpTableEnsured) return true;
+  try {
+    await prisma.$executeRawUnsafe(
+      `CREATE TABLE IF NOT EXISTS "otp_verifications" (
+        "key" TEXT NOT NULL PRIMARY KEY,
+        "payload" TEXT NOT NULL,
+        "expires_at" TIMESTAMP(3) NOT NULL,
+        "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
+      )`
+    );
+    otpTableEnsured = true;
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 if (env.redisUrl) {
   try {
@@ -21,7 +41,7 @@ if (env.redisUrl) {
     redisClient.on('error', (err) => {
       redisReady = false;
       if (env.isDev) {
-        console.warn('Redis warning (using memory fallback):', err.message);
+        console.warn('Redis warning (using PostgreSQL/memory fallback):', err.message);
       }
     });
 
@@ -43,7 +63,7 @@ function cleanExpiredMemory(key) {
 }
 
 /**
- * Store JSON data in Redis (with automatic in-memory fallback) with TTL in seconds.
+ * Store JSON data in Redis (with durable PostgreSQL fallback, then memory fallback) with TTL in seconds.
  */
 export async function setExpiringJson(key, value, ttlSeconds) {
   const payload = JSON.stringify(value);
@@ -55,14 +75,29 @@ export async function setExpiringJson(key, value, ttlSeconds) {
       redisReady = false;
     }
   }
+
+  const expiresAt = new Date(Date.now() + ttlSeconds * 1000);
+  if (await ensureOtpTable()) {
+    try {
+      await prisma.otpVerification.upsert({
+        where: { key },
+        create: { key, payload, expiresAt },
+        update: { payload, expiresAt },
+      });
+      return;
+    } catch (dbErr) {
+      console.warn('OTP PostgreSQL write warning:', dbErr.message);
+    }
+  }
+
   memoryStore.set(key, {
     value: payload,
-    expiresAt: Date.now() + ttlSeconds * 1000,
+    expiresAt: expiresAt.getTime(),
   });
 }
 
 /**
- * Retrieve JSON data by key from Redis or fallback store.
+ * Retrieve JSON data by key from Redis, durable PostgreSQL store, or fallback memory store.
  */
 export async function getExpiringJson(key) {
   if (redisClient && redisReady) {
@@ -73,12 +108,27 @@ export async function getExpiringJson(key) {
       redisReady = false;
     }
   }
+
+  if (await ensureOtpTable()) {
+    try {
+      const row = await prisma.otpVerification.findUnique({ where: { key } });
+      if (!row) return null;
+      if (row.expiresAt.getTime() <= Date.now()) {
+        await prisma.otpVerification.delete({ where: { key } }).catch(() => {});
+        return null;
+      }
+      return JSON.parse(row.payload);
+    } catch (dbErr) {
+      console.warn('OTP PostgreSQL read warning:', dbErr.message);
+    }
+  }
+
   const entry = cleanExpiredMemory(key);
   return entry ? JSON.parse(entry.value) : null;
 }
 
 /**
- * Delete a key from Redis and fallback store.
+ * Delete a key from Redis, PostgreSQL store, and fallback memory store.
  */
 export async function deleteKey(key) {
   memoryStore.delete(key);
@@ -88,6 +138,9 @@ export async function deleteKey(key) {
     } catch {
       redisReady = false;
     }
+  }
+  if (await ensureOtpTable()) {
+    await prisma.otpVerification.delete({ where: { key } }).catch(() => {});
   }
 }
 

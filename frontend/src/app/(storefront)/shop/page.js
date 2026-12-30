@@ -19,7 +19,7 @@ const PLACEHOLDER_PRODUCTS = [
     foodType: 'WET',
     category: { slug: 'meals' },
     images: [{ url: '/images/products/product boxes/chickenharvest-front.png', altText: 'Chicken Harvest' }],
-    variants: [{ mrp: 219, sellingPrice: 199, size: '100g Packet' }],
+    variants: [{ mrp: 150, sellingPrice: 120, size: '100g Packet' }],
   },
   {
     id: 'chicken-rice-vegetables',
@@ -31,7 +31,7 @@ const PLACEHOLDER_PRODUCTS = [
     foodType: 'WET',
     category: { slug: 'meals' },
     images: [{ url: '/images/products/product boxes/chickenricefeast-front.png', altText: 'Chicken Rice Feast' }],
-    variants: [{ mrp: 219, sellingPrice: 199, size: '100g Packet' }],
+    variants: [{ mrp: 150, sellingPrice: 120, size: '100g Packet' }],
   },
   {
     id: 'egg-superfood',
@@ -43,7 +43,7 @@ const PLACEHOLDER_PRODUCTS = [
     foodType: 'WET',
     category: { slug: 'meals' },
     images: [{ url: '/images/products/product boxes/egg&ricefeast-front.png', altText: 'Egg & Rice Feast' }],
-    variants: [{ mrp: 209, sellingPrice: 189, size: '100g Packet' }],
+    variants: [{ mrp: 160, sellingPrice: 110, size: '100g Packet' }],
   },
   {
     id: 'paneer-vegetables',
@@ -55,7 +55,7 @@ const PLACEHOLDER_PRODUCTS = [
     foodType: 'WET',
     category: { slug: 'meals' },
     images: [{ url: '/images/products/product boxes/paneer&ricefeast-front.png', altText: 'Paneer Rice Feast' }],
-    variants: [{ mrp: 209, sellingPrice: 189, size: '150g Packet' }],
+    variants: [{ mrp: 160, sellingPrice: 130, size: '150g Packet' }],
   },
   {
     id: 'lamb-lentils',
@@ -67,7 +67,7 @@ const PLACEHOLDER_PRODUCTS = [
     foodType: 'WET',
     category: { slug: 'meals' },
     images: [{ url: '/images/products/product boxes/lam&lentil-front.png', altText: 'Lamb & Lentil' }],
-    variants: [{ mrp: 249, sellingPrice: 229, size: '100g Packet' }],
+    variants: [{ mrp: 190, sellingPrice: 150, size: '100g Packet' }],
   },
   {
     id: 'paneer-delight',
@@ -79,7 +79,7 @@ const PLACEHOLDER_PRODUCTS = [
     foodType: 'WET',
     category: { slug: 'meals' },
     images: [{ url: '/images/products/product boxes/paneerdelight-front.png', altText: 'Paneer Delight' }],
-    variants: [{ mrp: 209, sellingPrice: 189, size: '100g Packet' }],
+    variants: [{ mrp: 160, sellingPrice: 130, size: '100g Packet' }],
   },
   {
     id: 'chicken-broth',
@@ -91,7 +91,7 @@ const PLACEHOLDER_PRODUCTS = [
     foodType: 'BROTH',
     category: { slug: 'broth' },
     images: [{ url: '/images/products/product boxes/chickenbroth-front.png', altText: 'Chicken Broth' }],
-    variants: [{ mrp: 149, sellingPrice: 129, size: '250ml Packet' }],
+    variants: [{ mrp: 140, sellingPrice: 110, size: '100g Packet' }],
   },
 
   // ─── Official Curated 7-Day Packs (Multiples of 7, 100g each) ───
@@ -267,7 +267,7 @@ export default async function ShopPage({ searchParams }) {
   }
 
   return (
-    <div className="py-8 sm:py-12 bg-white">
+    <div className="py-8 sm:py-12 bg-[#fffdf2]">
       <div className="container-main">
         {/* Header & Breadcrumb */}
         <div className="mb-8 pt-2">
@@ -288,9 +288,14 @@ export default async function ShopPage({ searchParams }) {
                 100% human-grade, chef-crafted recipes gently cooked &amp; vacuum-sealed for fresh daily feeding.
               </p>
             </div>
-            <span className="text-xs font-bold text-teal-700 bg-teal-50 border border-teal-200 px-3.5 py-1.5 rounded-full shadow-xs">
-              100% Human-Grade
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-extrabold text-[#003a6c] bg-[#fef9c3] border border-[#fde047]/80 px-3.5 py-1.5 rounded-full shadow-xs">
+                100% Human-Grade
+              </span>
+              <span className="text-xs font-extrabold text-[#003a6c] bg-[#fef9c3] border border-[#fde047]/80 px-3.5 py-1.5 rounded-full shadow-xs">
+                0% Preservatives
+              </span>
+            </div>
           </div>
         </div>
 

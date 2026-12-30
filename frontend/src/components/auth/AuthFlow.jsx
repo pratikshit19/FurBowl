@@ -176,9 +176,6 @@ export default function AuthFlow({
       setPhone(clean);
       setSmsStep('otp');
       setSmsCountdown(30);
-      if (res.devMode) {
-        setInfoMsg('Dev mode active: check backend logs or use 123456.');
-      }
       setTimeout(() => smsOtpRefs.current[0]?.focus(), 100);
     } finally {
       setLoadingAction(null);
@@ -266,9 +263,6 @@ export default function AuthFlow({
       }
       setEmailOtpStep('verify');
       setEmailCountdown(30);
-      if (res.devMode) {
-        setInfoMsg('Dev mode active: check backend logs for your 6-digit code.');
-      }
       setTimeout(() => emailOtpRefs.current[0]?.focus(), 100);
     } finally {
       setLoadingAction(null);
@@ -354,11 +348,7 @@ export default function AuthFlow({
       }
       setForgotStep('reset');
       setEmailCountdown(30);
-      setInfoMsg(
-        res.devMode
-          ? 'Dev mode active: check backend logs for reset code.'
-          : 'Enter the 6-digit reset code sent to your email.'
-      );
+      setInfoMsg('Enter the 6-digit reset code sent to your email.');
       setTimeout(() => resetOtpRefs.current[0]?.focus(), 100);
     } finally {
       setLoadingAction(null);

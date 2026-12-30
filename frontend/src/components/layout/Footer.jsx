@@ -55,8 +55,8 @@ export default function Footer() {
             {/* Left: Copy & Form */}
             <div className="lg:col-span-7 text-center lg:text-left">
               <span
-                className="text-[11px] font-bold uppercase tracking-widest bg-white/20 backdrop-blur-xs px-3.5 py-1 rounded-full inline-block mb-3 border border-white/25 shadow-xs !text-white"
-                style={{ color: '#ffffff' }}
+                className="text-[11px] font-extrabold uppercase tracking-widest bg-[#fef08a] px-3.5 py-1 rounded-full inline-block mb-3 border border-[#fde047] shadow-xs !text-[#003a6c]"
+                style={{ color: '#003a6c' }}
               >
                 The Praso Community
               </span>

@@ -193,7 +193,7 @@ export default function CartPage() {
   const itemCount = getItemCount();
 
   return (
-    <div className="section-padding bg-cream-50/50 min-h-[70vh]">
+    <div className="section-padding bg-[#fffdf2] min-h-[70vh]">
       <div className="container-main max-w-5xl mx-auto">
         <h1 className="text-3xl font-bold text-plum-900 mb-8">
           Shopping Cart <span className="text-plum-900/50 text-xl font-normal">({itemCount} {itemCount === 1 ? 'item' : 'items'})</span>
@@ -274,7 +274,7 @@ export default function CartPage() {
                 </div>
                 <div>
                   <Truck className="w-4 h-4 text-teal-700 mx-auto mb-1.5" />
-                  <span>Free<br />Above ₹499</span>
+                  <span>Free Shipping<br />Available</span>
                 </div>
                 <div>
                   <RotateCcw className="w-4 h-4 text-teal-700 mx-auto mb-1.5" />

@@ -13,6 +13,7 @@ import {
   Snowflake,
   Calendar,
   Package,
+  X,
 } from 'lucide-react';
 import ProductGallery from '@/components/product/ProductGallery';
 import ProductReviews from '@/components/product/ProductReviews';
@@ -24,96 +25,106 @@ import { formatPrice, SUBSCRIPTION_DISCOUNT_PERCENT } from '@/lib/constants';
 const INGREDIENT_DEFINITIONS = [
   {
     match: /lamb/i,
-    name: 'Pasture-Raised Lamb',
+    name: 'Lamb',
     badge: 'Iron & Muscle',
     benefit: 'High bioavailable iron & B-vitamins',
     image: '/images/ingredients/lamb-3d.jpg',
   },
   {
     match: /chicken/i,
-    name: 'Whole Farm Chicken',
+    name: 'Chicken',
     badge: 'Primary Protein',
     benefit: 'Lean muscle building & vital amino acids',
     image: '/images/ingredients/chicken-3d.jpg',
   },
   {
     match: /pumpkin/i,
-    name: 'Golden Sun Pumpkin',
+    name: 'Pumpkin',
     badge: 'Digestive Health',
     benefit: 'Gentle soluble fiber for smooth digestion',
     image: '/images/ingredients/pumpkin-3d.jpg',
   },
   {
     match: /carrot/i,
-    name: 'Crisp Garden Carrots',
+    name: 'Carrots',
     badge: 'Vision & Immunity',
     benefit: 'Rich in beta-carotene & antioxidants',
     image: '/images/ingredients/carrot-3d.jpg',
   },
   {
     match: /pea/i,
-    name: 'Sweet Garden Peas',
+    name: 'Peas',
     badge: 'Plant Nutrition',
     benefit: 'Natural lutein, zinc & healthy energy',
     image: '/images/ingredients/peas-3d.jpg',
   },
   {
     match: /lentil/i,
-    name: 'Hearty Red Lentils',
+    name: 'Lentils',
     badge: 'Gentle Fiber',
     benefit: 'Low glycemic plant fiber & iron',
     image: '/images/home/ingredient-grains.jpg',
   },
   {
     match: /flaxseed/i,
-    name: 'Cold-Pressed Flaxseed',
+    name: 'Flaxseed',
     badge: 'Omega-3 & 6',
     benefit: 'Nourishes sensitive skin & shiny fur',
     image: '/images/ingredients/flaxseed-3d.jpg',
   },
   {
     match: /broth/i,
-    name: 'Simmered Bone Broth',
+    name: 'Bone Broth',
     badge: 'Joint Collagen',
     benefit: 'Glucosamine & chondroitin for healthy joints',
     image: '/images/ingredients/bonebroth-3d.jpg',
   },
   {
     match: /sweet potato/i,
-    name: 'Farm Sweet Potato',
+    name: 'Sweet Potato',
     badge: 'Low-GI Energy',
     benefit: 'Slow-burning sustained stamina & potassium',
     image: '/images/home/ingredient-superfoods.jpg',
   },
   {
     match: /rice/i,
-    name: 'Wholesome Steamed Rice',
+    name: 'Rice',
     badge: 'Gentle Energy',
     benefit: 'Soothes delicate tummies, easy daily fuel',
     image: '/images/home/ingredient-grains.jpg',
   },
   {
     match: /egg/i,
-    name: 'Farm-Fresh Whole Eggs',
+    name: 'Eggs',
     badge: 'Complete Protein',
     benefit: 'Full bioavailable amino acid spectrum',
     image: '/images/products/product boxes/egg&ricefeast-front.png',
   },
   {
     match: /paneer/i,
-    name: 'Fresh Artisan Paneer',
+    name: 'Paneer',
     badge: 'Pure Veg Protein',
     benefit: 'Gentle vegetarian protein & bone calcium',
     image: '/images/products/product boxes/paneerdelight-front.png',
   },
   {
     match: /spinach|greens|broccoli|zucchini|beans/i,
-    name: 'Fresh Garden Greens',
+    name: 'Greens',
     badge: 'Vitamins & Minerals',
     benefit: 'Vibrant phytonutrients & cellular protection',
     image: '/images/home/ingredient-veggies.jpg',
   },
 ];
+
+const MEAL_BOX_IMAGE_MAP = {
+  'chicken-vegetables': '/images/products/product boxes/chickenharvest-front.png',
+  'chicken-rice-vegetables': '/images/products/product boxes/chickenricefeast-front.png',
+  'egg-superfood': '/images/products/product boxes/egg&ricefeast-front.png',
+  'paneer-vegetables': '/images/products/product boxes/paneer&ricefeast-front.png',
+  'lamb-lentils': '/images/products/product boxes/lam&lentil-front.png',
+  'paneer-delight': '/images/products/product boxes/paneerdelight-front.png',
+  'chicken-broth': '/images/products/product boxes/chickenbroth-front.png',
+};
 
 // Brand-wide universal quality guarantees (applicable to all Praso meals)
 const BRAND_GUARANTEES = [
@@ -160,6 +171,7 @@ export default function ProductDetail({ product }) {
 
   const [quantity, setQuantity] = useState(1);
   const [isSubscription, setIsSubscription] = useState(false);
+  const [showPackModal, setShowPackModal] = useState(false);
   const [addingToCart, setAddingToCart] = useState(false);
   const [added, setAdded] = useState(false);
   const [wishlistToast, setWishlistToast] = useState('');
@@ -242,6 +254,10 @@ export default function ProductDetail({ product }) {
     : 0;
 
   const handleAddToCart = () => {
+    if (availableVariants.length > 1) {
+      setShowPackModal(true);
+      return;
+    }
     setAddingToCart(true);
     try {
       addItem(product, selectedVariant, quantity, isSubscription);
@@ -254,13 +270,21 @@ export default function ProductDetail({ product }) {
     }
   };
 
+  const handleSelectPackAndAdd = (variant) => {
+    setSelectedVariantId(variant.id);
+    addItem(product, variant, quantity, isSubscription);
+    setAdded(true);
+    setShowPackModal(false);
+    setTimeout(() => setAdded(false), 2000);
+  };
+
   const visualIngredients = getVisualIngredients(product.ingredients, product.name);
 
   // Use product's actual key benefits without truncating
   const keyBenefitsList = product.keyBenefits && product.keyBenefits.length > 0 ? product.keyBenefits : [];
 
   return (
-    <div className="pt-2 pb-16 sm:py-8 lg:py-10 bg-white w-full overflow-x-clip">
+    <div className="pt-2 pb-16 sm:py-8 lg:py-10 bg-[#fffdf2] w-full overflow-x-clip">
       <div className="container-main w-full max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-12 items-start w-full min-w-0">
           
@@ -339,7 +363,7 @@ export default function ProductDetail({ product }) {
 
               {/* Human Grade Cloche Badge */}
               <div className="flex flex-col items-center shrink-0 text-center pl-2 pt-0.5">
-                <div className="w-10 h-10 rounded-full bg-[#f3fafc] border border-plum-900/15 flex items-center justify-center text-plum-900 mb-0.5 shadow-2xs">
+                <div className="w-10 h-10 rounded-full bg-[#fef9c3] border border-[#fde047]/80 flex items-center justify-center text-plum-900 mb-0.5 shadow-2xs">
                   <svg className="w-5 h-5 text-plum-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M12 4V2" />
                     <path d="M4 12a8 8 0 0 1 16 0H4z" />
@@ -390,93 +414,120 @@ export default function ProductDetail({ product }) {
               </div>
             </div>
 
-            {/* Product-Specific Variants / Pack Selector */}
-            {availableVariants.length > 1 && (
-              <div className="mb-5">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-bold text-plum-900/80 uppercase tracking-wider">
-                    Pack Size / Option
-                  </span>
-                  {selectedVariant.subtitle && (
-                    <span className="text-[11px] text-teal-800 font-medium">
-                      {selectedVariant.subtitle}
-                    </span>
-                  )}
-                </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {availableVariants.map((v) => {
-                    const isSelected = selectedVariant.id === v.id;
-                    return (
-                      <button
-                        key={v.id}
-                        type="button"
-                        onClick={() => setSelectedVariantId(v.id)}
-                        className={`relative py-2.5 px-2 text-center rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
-                          isSelected
-                            ? 'border-teal-700 bg-teal-50/70 text-teal-900 ring-1 ring-teal-700/40 shadow-xs'
-                            : 'border-plum-900/15 bg-white text-plum-900 hover:border-plum-900/30'
-                        }`}
-                      >
-                        {v.badge && (
-                          <span className="absolute -top-2 left-1/2 -translate-x-1/2 text-[9px] font-bold text-white bg-teal-700 px-2 py-0.5 rounded-full whitespace-nowrap uppercase tracking-tight shadow-xs">
-                            {v.badge}
-                          </span>
-                        )}
-                        <div className="text-xs sm:text-sm font-semibold text-plum-900 pt-0.5">{v.name}</div>
-                        <div className="text-xs font-normal text-plum-900/70 mt-1">
-                          {formatPrice(v.sellingPrice)}
-                          {v.mrp > v.sellingPrice && (
-                            <span className="line-through text-plum-900/40 text-[10px] ml-1 font-normal">
-                              {formatPrice(v.mrp)}
+            {/* Pack selection modal appears ONLY when adding multi-variant product to cart */}
+            {showPackModal && availableVariants.length > 1 && (
+              <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-plum-950/60 backdrop-blur-xs">
+                <div className="fixed inset-0" onClick={() => setShowPackModal(false)} />
+                <div className="relative z-10 w-full max-w-md bg-white rounded-2xl p-5 sm:p-6 shadow-2xl border border-[#fde047]/60 max-h-[88vh] overflow-y-auto">
+                  <div className="flex items-start justify-between gap-3 pb-3.5 border-b border-plum-900/10">
+                    <div>
+                      <span className="inline-block text-[10px] font-extrabold uppercase tracking-widest text-[#003a6c] bg-[#fef9c3] border border-[#fde047]/70 px-2.5 py-0.5 rounded-full">
+                        Choose Your Pack
+                      </span>
+                      <h3 className="text-base sm:text-lg font-extrabold text-plum-900 mt-1">
+                        {product.name}
+                      </h3>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setShowPackModal(false)}
+                      className="w-8 h-8 rounded-full bg-plum-900/5 hover:bg-plum-900/10 text-plum-900 flex items-center justify-center cursor-pointer"
+                      aria-label="Close pack selector"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  <div className="space-y-2.5 my-4">
+                    {availableVariants.map((v) => {
+                      const vUnitPrice = isSubscription
+                        ? Math.floor(Number(v.sellingPrice) * (1 - SUBSCRIPTION_DISCOUNT_PERCENT / 100))
+                        : Number(v.sellingPrice);
+                      return (
+                        <button
+                          key={v.id}
+                          type="button"
+                          onClick={() => handleSelectPackAndAdd(v)}
+                          className="w-full p-3.5 rounded-xl border border-plum-900/15 hover:border-[#0180a1] bg-white hover:bg-[#fffdf2] transition-all flex items-center justify-between gap-3 text-left cursor-pointer group"
+                        >
+                          <div>
+                            <div className="flex items-center gap-2">
+                              <span className="text-sm font-extrabold text-[#003a6c]">
+                                {v.name}
+                              </span>
+                              {v.badge && (
+                                <span className="text-[9px] font-extrabold text-[#003a6c] bg-[#fef9c3] border border-[#fde047]/70 px-2 py-0.5 rounded-full uppercase">
+                                  {v.badge}
+                                </span>
+                              )}
+                            </div>
+                            {v.subtitle && (
+                              <p className="text-[11px] text-[#003a6c]/65 mt-0.5">{v.subtitle}</p>
+                            )}
+                          </div>
+                          <div className="text-right shrink-0">
+                            <span className="block text-sm font-black text-[#003a6c]">
+                              {formatPrice(vUnitPrice * quantity)}
                             </span>
-                          )}
-                        </div>
-                      </button>
-                    );
-                  })}
+                            {v.mrp > vUnitPrice && (
+                              <span className="block text-[10px] text-[#003a6c]/40 line-through">
+                                {formatPrice(Number(v.mrp) * quantity)}
+                              </span>
+                            )}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
             )}
 
-            {/* Trial Pack / Multi Pack Contents Breakdown (from fed data) */}
+            {/* Trial Pack / Multi Pack Visual Contents Breakdown */}
             {(product.foodType === 'TRIAL_PACK' || product.foodType === 'MULTI_PACK' || product.breakdown) && (
-              <div className="mb-5 p-3.5 bg-[#f3fafc] rounded-xl border border-plum-900/10">
-                <div className="flex items-center justify-between mb-2">
+              <div className="mb-5 p-4 bg-[#fefce8]/80 rounded-2xl border border-[#fde047]/70 shadow-2xs">
+                <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-1.5">
-                    <Package className="w-4 h-4 text-teal-700 shrink-0" />
-                    <span className="text-xs font-bold text-plum-900">What’s Inside This Pack</span>
+                    <Package className="w-4 h-4 text-[#0180a1] shrink-0" />
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#003a6c]">What’s Inside</span>
                   </div>
                   {product.totalWeight && (
-                    <span className="text-[11px] font-bold text-plum-900/75 bg-white border border-plum-900/10 px-2 py-0.5 rounded-md">
-                      Total: {product.totalWeight}
+                    <span className="text-[11px] font-bold text-[#003a6c] bg-white border border-[#003a6c]/10 px-2.5 py-0.5 rounded-full">
+                      {product.totalWeight}
                     </span>
                   )}
                 </div>
 
-                {product.tagline && (
-                  <p className="text-xs font-bold text-teal-800 mb-2">{product.tagline}</p>
-                )}
-
                 {product.breakdown && product.breakdown.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5 mb-2">
-                    {product.breakdown.map((item, i) => (
-                      <span
-                        key={i}
-                        className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-lg bg-white border border-plum-900/15 text-plum-900 shadow-2xs"
-                      >
-                        <span className="w-4.5 h-4.5 rounded bg-teal-700/10 text-teal-800 text-[11px] font-bold flex items-center justify-center">
-                          {item.count}x
-                        </span>
-                        <span>{item.name}</span>
-                      </span>
-                    ))}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {product.breakdown.map((item, i) => {
+                      const boxImg = MEAL_BOX_IMAGE_MAP[item.mealId];
+                      return (
+                        <div
+                          key={i}
+                          className="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-[#003a6c]/10 shadow-2xs"
+                        >
+                          {boxImg ? (
+                            <div className="relative w-11 h-11 rounded-lg bg-[#fffdf2] border border-[#003a6c]/8 shrink-0 overflow-hidden p-1">
+                              <Image
+                                src={boxImg}
+                                alt={item.name}
+                                fill
+                                sizes="44px"
+                                className="object-contain p-0.5"
+                              />
+                            </div>
+                          ) : null}
+                          <div className="min-w-0 flex-1">
+                            <span className="inline-block text-[10px] font-black text-[#0180a1] bg-[#e0f5f9] px-1.5 py-0.5 rounded mb-0.5">
+                              {item.count}x Pack
+                            </span>
+                            <p className="text-xs font-bold text-[#003a6c] truncate">{item.name}</p>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
-                )}
-
-                {product.purpose && (
-                  <p className="text-[11px] text-plum-900/75 font-normal leading-relaxed mt-2 pt-2 border-t border-plum-900/10">
-                    💡 {product.purpose}
-                  </p>
                 )}
               </div>
             )}
@@ -508,21 +559,6 @@ export default function ProductDetail({ product }) {
               </div>
             </div>
 
-            {/* Available Offers */}
-            <div className="mb-5 pt-3.5 pb-2 border-t border-plum-900/10">
-              <h3 className="text-sm font-bold text-plum-900 mb-2">Available Offers</h3>
-              <ul className="space-y-1.5 text-xs text-plum-900/85">
-                <li className="flex items-start gap-2">
-                  <span className="text-plum-900 font-bold">•</span>
-                  <span>Flat 10% OFF on orders above ₹995 with automatic checkout savings.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-plum-900 font-bold">•</span>
-                  <span>Free Chilled Priority Shipping across India on orders above ₹499.</span>
-                </li>
-              </ul>
-            </div>
-
             {/* Main Full-Width Solid ADD TO CART Button (Matching Cart Buttons) */}
             <button
               id="add-to-cart-btn"
@@ -531,8 +567,8 @@ export default function ProductDetail({ product }) {
               disabled={addingToCart}
               className={`w-full py-4 px-6 rounded-xl font-bold text-sm tracking-wider uppercase transition-all flex items-center justify-center gap-2 cursor-pointer mb-6 shadow-md ${
                 added
-                  ? 'bg-[#003a6c] text-white shadow-[#003a6c]/20'
-                  : 'bg-[#0180a1] hover:bg-[#003a6c] active:scale-[0.99] text-white shadow-[#0180a1]/25'
+                  ? 'bg-[#016986] text-white shadow-[#016986]/20'
+                  : 'bg-[#0180a1] hover:bg-[#15aec0] active:scale-[0.99] text-white shadow-[#0180a1]/25'
               }`}
             >
               {addingToCart ? (
@@ -634,15 +670,6 @@ export default function ProductDetail({ product }) {
                         ))}
                       </div>
 
-                      <div className="bg-[#f3fafc] rounded-xl p-3.5 border border-plum-900/10 space-y-2">
-                        <p className="font-bold text-plum-900 text-xs">Full Ingredient Statement</p>
-                        <p className="text-xs text-plum-900/80 font-normal leading-relaxed">{product.ingredients}</p>
-                        <div className="pt-2 border-t border-plum-900/10 flex items-center gap-2 text-[11px] font-semibold text-teal-800">
-                          <ShieldCheck className="w-3.5 h-3.5 text-teal-600 shrink-0" />
-                          <span>100% human-grade. Zero artificial preservatives, meat meals or fillers.</span>
-                        </div>
-                      </div>
-
                       {/* Ingredient Benefits from Laboratory / Master Recipe */}
                       {product.ingredientBenefits && product.ingredientBenefits.length > 0 && (
                         <div className="bg-white rounded-xl border border-plum-900/10 overflow-hidden shadow-2xs">
@@ -685,60 +712,7 @@ export default function ProductDetail({ product }) {
                 </div>
               )}
 
-              {/* 3. Feeding & Portion Guide Accordion */}
-              {product.feedingGuide && (
-                <div className="py-3.5">
-                  <button
-                    type="button"
-                    onClick={() => toggleAccordion('feeding')}
-                    className="w-full flex items-center justify-between text-left font-bold text-sm text-plum-900 cursor-pointer"
-                  >
-                    <span>Feeding Guide</span>
-                    <ChevronDown
-                      className={`w-4 h-4 text-plum-900/60 transition-transform duration-200 ${
-                        expandedSection.feeding ? 'rotate-180' : ''
-                      }`}
-                    />
-                  </button>
-
-                  {expandedSection.feeding && (
-                    <div className="pt-3 space-y-3 text-xs animate-fade-in">
-                      <div className="overflow-hidden rounded-xl border border-plum-900/10">
-                        <table className="w-full text-xs">
-                          <thead>
-                            <tr className="bg-plum-900/[0.04]">
-                              <th className="text-left px-3 py-2 font-bold text-plum-900">
-                                {product.foodType === 'BROTH' ? 'Dog Weight' : 'Dog Weight'}
-                              </th>
-                              <th className="text-right px-3 py-2 font-bold text-plum-900">Daily Amount</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {product.feedingGuide.map((row, i) => (
-                              <tr key={i} className={i % 2 === 0 ? 'bg-white' : 'bg-plum-900/[0.015]'}>
-                                <td className="px-3 py-2 text-plum-900/70 font-medium">{row.weight}</td>
-                                <td className="px-3 py-2 text-plum-900 font-bold text-right">{row.daily}</td>
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </div>
-                      {product.suitableFor && (
-                        <p className="text-xs text-plum-900/70 font-normal">
-                          <strong className="font-bold text-plum-900">Suitable for:</strong> {product.suitableFor}
-                        </p>
-                      )}
-                      {product.dietChangeGuide && (
-                        <p className="text-xs text-[#003a6c] bg-[#f3fafc] p-2.5 rounded-lg border border-[#98d5e7] font-normal">
-                          <strong className="font-bold text-[#003a6c]">Feeding tip:</strong> {product.dietChangeGuide}
-                        </p>
-                      )}
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* 4. Nutritional Analysis Accordion */}
+              {/* 3. Nutritional Information Accordion */}
               {product.nutritionalInfo && (
                 <div className="py-3.5">
                   <button
@@ -788,6 +762,59 @@ export default function ProductDetail({ product }) {
                       <p className="text-[11px] text-plum-900/50 leading-relaxed italic">
                         * Values per 100 g of wet food. Carbohydrates include total dietary fibre. Formulated to meet complete and balanced canine nutritional requirements.
                       </p>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* 4. Feeding & Portion Guide Accordion */}
+              {product.feedingGuide && (
+                <div className="py-3.5">
+                  <button
+                    type="button"
+                    onClick={() => toggleAccordion('feeding')}
+                    className="w-full flex items-center justify-between text-left font-bold text-sm text-plum-900 cursor-pointer"
+                  >
+                    <span>Feeding Guide</span>
+                    <ChevronDown
+                      className={`w-4 h-4 text-plum-900/60 transition-transform duration-200 ${
+                        expandedSection.feeding ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+
+                  {expandedSection.feeding && (
+                    <div className="pt-3 space-y-3 text-xs animate-fade-in">
+                      <div className="overflow-hidden rounded-xl border border-plum-900/10">
+                        <table className="w-full text-xs">
+                          <thead>
+                            <tr className="bg-plum-900/[0.04]">
+                              <th className="text-left px-3 py-2 font-bold text-plum-900">
+                                Dog Weight
+                              </th>
+                              <th className="text-right px-3 py-2 font-bold text-plum-900">Daily Amount</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {product.feedingGuide.map((row, i) => (
+                              <tr key={i} className={i % 2 === 0 ? 'bg-white' : 'bg-plum-900/[0.015]'}>
+                                <td className="px-3 py-2 text-plum-900/70 font-medium">{row.weight}</td>
+                                <td className="px-3 py-2 text-plum-900 font-bold text-right">{row.daily}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                      {product.suitableFor && (
+                        <p className="text-xs text-plum-900/70 font-normal">
+                          <strong className="font-bold text-plum-900">Suitable for:</strong> {product.suitableFor}
+                        </p>
+                      )}
+                      {product.dietChangeGuide && (
+                        <p className="text-xs text-[#003a6c] bg-[#f3fafc] p-2.5 rounded-lg border border-[#98d5e7] font-normal">
+                          <strong className="font-bold text-[#003a6c]">Feeding tip:</strong> {product.dietChangeGuide}
+                        </p>
+                      )}
                     </div>
                   )}
                 </div>

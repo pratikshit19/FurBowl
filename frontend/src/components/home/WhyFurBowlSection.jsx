@@ -10,27 +10,27 @@ export default function WhyFurBowlSection({ asPageHero = false }) {
   return (
     <section
       id="why-furbowl-section"
-      className="relative overflow-hidden bg-gradient-to-br from-[#fffdf2] via-[#ffffff] to-[#f3fafc] border-b border-[#003a6c]/10"
+      className="relative overflow-hidden bg-gradient-to-br from-[#fffdf0] via-[#fef9d7]/85 to-[#f3fafc] border-b border-[#003a6c]/10"
     >
       <div className="container-main max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Copy Column */}
           <div className="lg:col-span-6 text-left">
             {/* Pill Eyebrow */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e2f5f9] border border-[#98d5e7]/70 text-[#016986] text-xs font-extrabold uppercase tracking-wider mb-5">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#fef9c3] border border-[#fde047]/70 text-[#016986] text-xs font-extrabold uppercase tracking-wider mb-5 shadow-2xs">
               <span className="w-2 h-2 rounded-full bg-[#15aec0]" />
               <span>WHY PRASO?</span>
             </div>
 
             {/* Headline */}
-            <HeadingTag className="text-4xl sm:text-5xl lg:text-[3.4rem] font-black tracking-tight leading-[1.05] text-[#003a6c]">
-              Fresh Food, <span className="text-[#0180a1]">Made</span>
+            <HeadingTag className="text-4xl sm:text-5xl lg:text-[3.4rem] font-black tracking-tight leading-[1.05] text-[#016986]">
+              Fresh Food, <span className="text-[#15aec0]">Made</span>
               <br />
-              <span className="text-[#0180a1]">the Praso Way.</span>
+              <span className="inline-block bg-[#fef08a] text-[#016986] px-2.5 py-0.5 rounded-lg border border-[#fde047]/70 mt-1">the Praso Way.</span>
             </HeadingTag>
 
             {/* Subtitle */}
-            <p className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-[17px] text-[#003a6c]/75 font-normal leading-relaxed max-w-xl">
+            <p className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-[17px] text-[#0f4c5c]/80 font-normal leading-relaxed max-w-xl">
               Every bowl is crafted with real meat, human-grade produce, and scientifically balanced nutrients — pure wellness in every bite.
             </p>
 
@@ -38,7 +38,7 @@ export default function WhyFurBowlSection({ asPageHero = false }) {
             <div className="mt-6 sm:mt-7 flex flex-wrap items-center gap-3 sm:gap-4">
               <Link
                 href="/shop"
-                className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-[#003a6c] hover:bg-[#0180a1] text-white font-bold text-sm transition-all shadow-md hover:shadow-lg active:scale-95"
+                className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-[#0180a1] hover:bg-[#15aec0] text-white font-bold text-sm transition-all shadow-md hover:shadow-lg active:scale-95"
               >
                 <span>Explore Our Meals</span>
                 <ArrowRight className="w-4 h-4" />
@@ -46,7 +46,7 @@ export default function WhyFurBowlSection({ asPageHero = false }) {
 
               <Link
                 href="/shop?tab=trial-packs"
-                className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-white hover:bg-[#fef9c3]/45 text-[#003a6c] border border-[#98d5e7] font-bold text-sm transition-all shadow-xs active:scale-95"
+                className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-[#fef9c3] hover:bg-[#fef08a] text-[#016986] border border-[#fde047] font-bold text-sm transition-all shadow-xs active:scale-95"
               >
                 <span>Try the 7-Day Trial Pack</span>
               </Link>
@@ -72,8 +72,8 @@ export default function WhyFurBowlSection({ asPageHero = false }) {
           {/* Right Hero Framed Card */}
           <div className="lg:col-span-6 relative pt-4 sm:pt-6 px-1 sm:px-3">
             {/* Top-Left Floating Callout Card */}
-            <div className="relative sm:absolute sm:-top-1 sm:left-0 z-20 mb-3 sm:mb-0 inline-flex items-center gap-2.5 bg-white rounded-2xl px-3.5 py-2.5 shadow-[0_10px_28px_rgba(0,58,108,0.12)] border border-[#003a6c]/8">
-              <span className="w-8 h-8 rounded-full bg-[#e2f5f9] flex items-center justify-center shrink-0">
+            <div className="relative sm:absolute sm:-top-1 sm:left-0 z-20 mb-3 sm:mb-0 inline-flex items-center gap-2.5 bg-white rounded-2xl px-3.5 py-2.5 shadow-[0_10px_28px_rgba(0,58,108,0.12)] border border-[#fde047]/70">
+              <span className="w-8 h-8 rounded-full bg-[#fef9c3] border border-[#fde047]/70 flex items-center justify-center shrink-0">
                 <Leaf className="w-4 h-4 text-[#0180a1]" />
               </span>
               <div>
@@ -82,12 +82,12 @@ export default function WhyFurBowlSection({ asPageHero = false }) {
               </div>
             </div>
 
-            {/* Top-Right Dark Navy Floating Badge */}
-            <div className="hidden sm:flex items-center gap-2.5 absolute top-8 -right-1 lg:-right-3 z-20 bg-[#003a6c] text-white rounded-2xl px-3.5 py-2.5 shadow-[0_12px_28px_rgba(0,58,108,0.22)] border border-white/15">
+            {/* Top-Right Teal Floating Badge */}
+            <div className="hidden sm:flex items-center gap-2.5 absolute top-8 -right-1 lg:-right-3 z-20 bg-[#0180a1] text-white rounded-2xl px-3.5 py-2.5 shadow-[0_12px_28px_rgba(1,128,161,0.25)] border border-white/20">
               <ShieldCheck className="w-4 h-4 text-[#fef08a] shrink-0" />
               <div>
                 <p className="text-xs font-extrabold leading-tight">0% Preservatives</p>
-                <p className="text-[10.5px] text-white/80 leading-tight">Gently steam-cooked</p>
+                <p className="text-[10.5px] text-white/85 leading-tight">Gently steam-cooked</p>
               </div>
             </div>
 

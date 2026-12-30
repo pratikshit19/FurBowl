@@ -1,9 +1,9 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Heart } from 'lucide-react';
+import { Heart, X } from 'lucide-react';
 import { formatPrice } from '@/lib/constants';
 import useCartStore from '@/store/cartStore';
 import useWishlistStore from '@/store/wishlistStore';
@@ -16,6 +16,8 @@ export default function ProductCard({ product, priority = false }) {
     () => true,
     () => false
   );
+
+  const [showPackModal, setShowPackModal] = useState(false);
 
   const items = useCartStore((s) => s.items);
   const addItem = useCartStore((s) => s.addItem);
@@ -49,6 +51,10 @@ export default function ProductCard({ product, priority = false }) {
   const handleAddToCart = (e) => {
     e.preventDefault();
     e.stopPropagation();
+    if (product.variants && product.variants.length > 1) {
+      setShowPackModal(true);
+      return;
+    }
     if (!primaryVariant) return;
     addItem(product, primaryVariant, 1);
   };
@@ -202,8 +208,60 @@ export default function ProductCard({ product, priority = false }) {
           onClick={handleAddToCart}
           className="w-full flex items-center justify-center gap-1.5 py-2.5 h-9 sm:h-10 rounded-none text-xs sm:text-sm font-bold transition-all active:scale-98 bg-[#0180a1] hover:bg-[#003a6c] text-white cursor-pointer"
         >
-          <span>+ Add</span>
+          <span>Add to Cart</span>
         </button>
+      )}
+
+      {showPackModal && product.variants && product.variants.length > 1 && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-plum-950/60 backdrop-blur-xs"
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            setShowPackModal(false);
+          }}
+        >
+          <div
+            className="relative z-10 w-full max-w-sm bg-white rounded-2xl p-5 shadow-2xl border border-[#fde047]/60"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-2 pb-3 border-b border-plum-900/10">
+              <div>
+                <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider text-[#003a6c] bg-[#fef9c3] px-2.5 py-0.5 rounded-full">
+                  Choose Pack Size
+                </span>
+                <h4 className="text-sm font-extrabold text-[#003a6c] mt-1">{product.name}</h4>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowPackModal(false)}
+                className="w-7 h-7 rounded-full bg-plum-900/5 hover:bg-plum-900/10 flex items-center justify-center cursor-pointer"
+                aria-label="Close pack options"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="space-y-2 mt-3.5">
+              {product.variants.map((v) => (
+                <button
+                  key={v.id || v.name}
+                  type="button"
+                  onClick={() => {
+                    addItem(product, v, 1);
+                    setShowPackModal(false);
+                  }}
+                  className="w-full p-3 rounded-xl border border-plum-900/15 hover:border-[#0180a1] bg-white hover:bg-[#fffdf2] flex items-center justify-between text-left transition-all cursor-pointer"
+                >
+                  <div>
+                    <span className="text-xs font-extrabold text-[#003a6c] block">{v.name || v.size}</span>
+                    {v.subtitle && <span className="text-[10px] text-[#003a6c]/60">{v.subtitle}</span>}
+                  </div>
+                  <span className="text-xs font-black text-[#0180a1]">{formatPrice(v.sellingPrice)}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

@@ -27,7 +27,7 @@ const FAQS = [
     id: 4,
     question: 'Do you offer free shipping?',
     answer:
-      'Yes! We offer free shipping on all orders above ₹499. Orders below ₹499 carry a flat shipping fee of ₹49.',
+      'Yes! Free Shipping is available on eligible fresh meal orders across India and is applied automatically at checkout.',
   },
   {
     id: 5,
@@ -79,27 +79,27 @@ function AccordionItem({ faq, isOpen, onToggle }) {
 }
 
 export default function FAQSection({ faqs }) {
-  const [openId, setOpenId] = useState(1);
+  const [openId, setOpenId] = useState(null);
   const displayFaqs = faqs || FAQS;
 
   return (
-    <section className="section-padding bg-offwhite border-t border-plum-900/5" aria-labelledby="faq-heading">
+    <section className="section-padding bg-gradient-to-b from-[#fffdf4] via-[#ffffff] to-[#f3fafc]/40 border-t border-plum-900/5" aria-labelledby="faq-heading">
       <div className="container-main">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
           {/* Left — Title */}
           <div className="lg:sticky lg:top-28">
-            <p className="text-[#15aec0] text-sm font-semibold uppercase tracking-wider mb-3">
+            <span className="inline-block text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#003a6c] bg-[#fef9c3] border border-[#fde047]/80 px-3 py-0.5 rounded-full mb-3">
               FAQs
-            </p>
-            <h2 id="faq-heading" className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            </span>
+            <h2 id="faq-heading" className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
               Questions? We&apos;ve got answers.
             </h2>
-            <p className="text-gray-500 leading-relaxed mb-6">
-              Everything you need to know about Praso, our ingredients, delivery, and more.
+            <p className="text-gray-500 text-sm sm:text-base leading-relaxed mb-5">
+              Quick answers about our human-grade, zero-preservative recipes and delivery.
             </p>
             <Link
               href="/faq"
-              className="inline-flex items-center gap-2 text-sm font-medium text-[#15aec0] hover:text-[#0180a1] transition-colors"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#0180a1] hover:text-[#003a6c] transition-colors"
             >
               View all FAQs
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -110,7 +110,7 @@ export default function FAQSection({ faqs }) {
 
           {/* Right — Accordion */}
           <ScrollReveal delay={100} className="w-full">
-            <div className="bg-white rounded-xl border border-gray-100 px-6 shadow-xs">
+            <div className="bg-white rounded-2xl border border-[#fde047]/55 px-6 shadow-xs">
               {displayFaqs.map((faq) => (
                 <AccordionItem
                   key={faq.id}

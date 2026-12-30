@@ -38,11 +38,10 @@ export default function sitemap() {
     { path: '/shop/chicken-egg-trial-pack', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/shop/meat-veggie-variety-pack', priority: 0.8, changeFrequency: 'weekly' },
 
-    // Meal Plan Box Routes
-    { path: '/shop/plan-pack-of-7', priority: 0.8, changeFrequency: 'weekly' },
+    // Value Bundle Routes
+    { path: '/shop/plan-pack-of-6', priority: 0.8, changeFrequency: 'weekly' },
+    { path: '/shop/plan-pack-of-10', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/shop/plan-pack-of-14', priority: 0.8, changeFrequency: 'weekly' },
-    { path: '/shop/plan-pack-of-21', priority: 0.8, changeFrequency: 'weekly' },
-    { path: '/shop/plan-pack-of-28', priority: 0.8, changeFrequency: 'weekly' },
   ];
 
   const now = new Date();
