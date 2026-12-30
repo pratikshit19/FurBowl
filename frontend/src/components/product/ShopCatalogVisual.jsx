@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ShoppingBag, Check, Package, Star, ShieldCheck, Filter, Heart, X } from 'lucide-react';
@@ -8,6 +8,16 @@ import { MOCKUP_RECIPES } from '@/lib/constants';
 import { TRIAL_PACKS, MULTI_PACK_SIZES } from '@/lib/praso-data';
 import useCartStore from '@/store/cartStore';
 import useWishlistStore from '@/store/wishlistStore';
+
+const SLUG_ALIAS_MAP = {
+  'chicken-vegetables': ['chicken-vegetables', 'chicken-harvest'],
+  'chicken-rice-vegetables': ['chicken-rice-vegetables', 'chicken-homestyle'],
+  'egg-superfood': ['egg-superfood', 'golden-egg-quinoa'],
+  'paneer-vegetables': ['paneer-vegetables', 'paneer-rice-feast'],
+  'paneer-delight': ['paneer-delight', 'paneer-greens'],
+  'lamb-lentils': ['lamb-lentils', 'lamb-lentil-harvest'],
+  'chicken-broth': ['chicken-broth', 'golden-chicken-broth'],
+};
 
 // Per-recipe official pricing matrix (Pack of 1, Pack of 6 -33%, Pack of 10 -38%, Pack of 14 -40%)
 const RECIPE_PRICING_MATRIX = {
@@ -63,6 +73,27 @@ const RECIPE_PRICING_MATRIX = {
 };
 
 function getPackOptionsForRecipe(recipe) {
+  if (Array.isArray(recipe?.liveVariants) && recipe.liveVariants.length > 0) {
+    return recipe.liveVariants.map((v, idx) => {
+      const selling = Number(v.sellingPrice) || 0;
+      const mrp = Number(v.mrp) || selling;
+      const pct = mrp > selling ? Math.round(((mrp - selling) / mrp) * 100) : 0;
+      return {
+        variantId: v.id,
+        count: idx + 1,
+        title: v.name,
+        label: idx === 0 ? 'Standard' : v.name,
+        pouches: v.weightValue ? `${Number(v.weightValue)}${v.weightUnit || 'g'}` : '100g fresh pouch',
+        size: v.weightValue ? `${Number(v.weightValue)}${v.weightUnit || 'g'}` : v.name,
+        price: selling,
+        mrp,
+        discount: pct > 0 ? `${pct}% OFF` : 'FRESH',
+        perMeal: `₹${selling.toLocaleString('en-IN')}`,
+        badge: idx === 2 ? 'POPULAR' : idx === 3 ? 'BEST VALUE' : null,
+      };
+    });
+  }
+
   const pricing = RECIPE_PRICING_MATRIX[recipe?.id] || {
     mrp: recipe?.mrp || 150,
     pack1: recipe?.price || 120,
@@ -190,7 +221,7 @@ const RECIPE_VISUALS = {
   },
 };
 
-export default function ShopCatalogVisual({ initialTab = 'meals' }) {
+export default function ShopCatalogVisual({ initialTab = 'meals', dbProducts = [] }) {
   const [activeTab, setActiveTab] = useState(initialTab);
   const [dietFilter, setDietFilter] = useState('ALL'); // 'ALL' | 'VEG' | 'NON_VEG'
   const [addedSlug, setAddedSlug] = useState(null);
@@ -205,14 +236,14 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
     e.stopPropagation();
     addItem(
       {
-        id: pack.count === 1 ? recipe.id : `${recipe.id}-pack-${pack.count}`,
-        name: pack.count === 1 ? recipe.name : `${recipe.name} (${pack.title})`,
+        id: recipe.dbId || (pack.count === 1 ? recipe.id : `${recipe.id}-pack-${pack.count}`),
+        name: pack.variantId ? recipe.name : pack.count === 1 ? recipe.name : `${recipe.name} (${pack.title})`,
         slug: recipe.slug,
-        isVeg: recipe.slug.includes('paneer') || recipe.slug.includes('egg'),
+        isVeg: recipe.isVeg ?? (recipe.slug.includes('paneer') || recipe.slug.includes('egg')),
         images: [{ url: recipe.image, altText: recipe.name }],
       },
       {
-        id: pack.count === 1 ? `variant-${recipe.id}` : `variant-${recipe.id}-${pack.count}`,
+        id: pack.variantId || (pack.count === 1 ? `variant-${recipe.id}` : `variant-${recipe.id}-${pack.count}`),
         name: pack.title,
         mrp: pack.mrp,
         sellingPrice: pack.price,
@@ -276,14 +307,72 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
     setTimeout(() => setAddedSlug(null), 1800);
   };
 
-  const filteredMeals = MOCKUP_RECIPES;
+  const filteredMeals = useMemo(() => {
+    // Only merge real PostgreSQL records (UUID IDs) over mock recipes
+    const validDbProducts = Array.isArray(dbProducts)
+      ? dbProducts.filter((p) => typeof p?.id === 'string' && p.id.length >= 32)
+      : [];
+    const matchedDbIds = new Set();
+
+    const merged = MOCKUP_RECIPES.map((recipe) => {
+      const aliases = SLUG_ALIAS_MAP[recipe.id] || [recipe.slug, recipe.id];
+      const dbMatch = validDbProducts.find(
+        (p) => aliases.includes(p.slug) || p.name?.toLowerCase() === recipe.name.toLowerCase()
+      );
+      if (!dbMatch) return recipe;
+      matchedDbIds.add(dbMatch.id);
+      const activeVariants = (dbMatch.variants || []).filter((v) => v.isActive !== false);
+      const firstVar = activeVariants[0];
+      return {
+        ...recipe,
+        dbId: dbMatch.id,
+        name: dbMatch.name || recipe.name,
+        slug: dbMatch.slug || recipe.slug,
+        shortDescription: dbMatch.shortDescription || recipe.description,
+        isVeg: dbMatch.isVeg ?? recipe.isVeg,
+        image: dbMatch.images?.[0]?.url || recipe.image,
+        price: firstVar ? Number(firstVar.sellingPrice) : recipe.price,
+        mrp: firstVar ? Number(firstVar.mrp) : recipe.mrp,
+        liveVariants: activeVariants,
+      };
+    });
+
+    const extraProducts = validDbProducts
+      .filter((p) => !matchedDbIds.has(p.id))
+      .map((p) => {
+        const activeVariants = (p.variants || []).filter((v) => v.isActive !== false);
+        const firstVar = activeVariants[0];
+        return {
+          id: p.slug,
+          dbId: p.id,
+          name: p.name,
+          slug: p.slug,
+          subtitle: p.shortDescription || '100% Human-Grade • Fresh Daily Meal',
+          badge: p.isFeatured ? 'FEATURED' : 'FRESH',
+          isVeg: Boolean(p.isVeg),
+          weight: firstVar ? `${Number(firstVar.weightValue)}${firstVar.weightUnit || 'g'}` : '100g Packet',
+          image: p.images?.[0]?.url || '/images/products/product boxes/chickenharvest-front.png',
+          price: firstVar ? Number(firstVar.sellingPrice) : 120,
+          mrp: firstVar ? Number(firstVar.mrp) : 150,
+          liveVariants: activeVariants,
+        };
+      });
+
+    return [...merged, ...extraProducts];
+  }, [dbProducts]);
+
+  const dynamicTabs = [
+    { id: 'meals', label: 'All Products', count: filteredMeals.length },
+    { id: 'trial-packs', label: 'Trial Packs', count: 5 },
+    { id: 'multi-packs', label: 'Value Bundles', count: 3 },
+  ];
 
   return (
     <div className="w-full">
       {/* Top Controls: Joined Segmented Category Tabs across mobile, tablet, and desktop */}
       <div className="mb-7 sm:mb-8">
         <div className="w-full sm:w-auto grid grid-cols-3 sm:inline-flex items-stretch rounded-md border border-plum-900/15 bg-white overflow-hidden divide-x divide-plum-900/10 shadow-2xs">
-          {TABS.map((tab) => {
+          {dynamicTabs.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
               <button
@@ -421,10 +510,10 @@ export default function ShopCatalogVisual({ initialTab = 'meals' }) {
                       {/* Unit Price */}
                       <div className="flex items-baseline gap-1.5 sm:gap-2 mt-1 sm:mt-1.5 mb-0.5 flex-wrap">
                         <span className="text-xs sm:text-base font-extrabold text-plum-900">
-                          ₹{(RECIPE_PRICING_MATRIX[recipe.id]?.pack1 || recipe.price || 120).toLocaleString('en-IN')}
+                          ₹{(recipe.liveVariants?.[0] ? Number(recipe.liveVariants[0].sellingPrice) : RECIPE_PRICING_MATRIX[recipe.id]?.pack1 || recipe.price || 120).toLocaleString('en-IN')}
                         </span>
                         <span className="text-[10px] sm:text-xs text-plum-900/40 line-through font-normal">
-                          ₹{(RECIPE_PRICING_MATRIX[recipe.id]?.mrp || recipe.mrp || 150).toLocaleString('en-IN')}
+                          ₹{(recipe.liveVariants?.[0] ? Number(recipe.liveVariants[0].mrp) : RECIPE_PRICING_MATRIX[recipe.id]?.mrp || recipe.mrp || 150).toLocaleString('en-IN')}
                         </span>
                       </div>
                     </div>

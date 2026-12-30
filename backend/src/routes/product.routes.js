@@ -148,11 +148,31 @@ router.get('/featured', async (req, res, next) => {
   }
 });
 
+// Map storefront URL aliases to database slugs bidirectionally
+const SLUG_ALIAS_GROUPS = [
+  ['chicken-vegetables', 'chicken-harvest'],
+  ['chicken-rice-vegetables', 'chicken-homestyle'],
+  ['egg-superfood', 'golden-egg-quinoa'],
+  ['paneer-vegetables', 'paneer-rice-feast'],
+  ['paneer-delight', 'paneer-greens'],
+  ['lamb-lentils', 'lamb-lentil-harvest'],
+  ['chicken-broth', 'golden-chicken-broth'],
+];
+
+function getSlugCandidates(requestedSlug) {
+  const group = SLUG_ALIAS_GROUPS.find((g) => g.includes(requestedSlug));
+  return group || [requestedSlug];
+}
+
 // GET /api/v1/products/:slug — Get single product by slug
 router.get('/:slug', async (req, res, next) => {
   try {
-    const product = await prisma.product.findUnique({
-      where: { slug: req.params.slug, isActive: true },
+    const candidates = getSlugCandidates(req.params.slug);
+    const product = await prisma.product.findFirst({
+      where: {
+        slug: { in: candidates },
+        isActive: true,
+      },
       include: {
         category: { select: { id: true, name: true, slug: true } },
         variants: {

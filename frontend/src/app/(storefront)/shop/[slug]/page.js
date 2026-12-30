@@ -3,6 +3,8 @@ import Link from 'next/link';
 import ProductDetail from '@/components/product/ProductDetail';
 import ProductGrid from '@/components/product/ProductGrid';
 
+export const dynamic = 'force-dynamic';
+
 // Placeholder for when API is unavailable
 const MOCK_PRODUCTS = {
   'chicken-harvest': {
@@ -1245,7 +1247,7 @@ async function getProduct(slug) {
     if (!apiUrl || apiUrl.startsWith('/')) throw new Error('No absolute SSR API URL');
     const res = await fetch(
       `${apiUrl}/products/${slug}`,
-      { next: { revalidate: 300 } }
+      { cache: 'no-store' }
     );
     if (res.status === 404) {
       // API doesn't know this slug — use mock if available, otherwise 404
@@ -1257,6 +1259,20 @@ async function getProduct(slug) {
     }
     if (!res.ok) throw new Error('API error');
     const data = await res.json();
+    if (data?.product && mockFallback) {
+      data.product = {
+        ...mockFallback,
+        ...data.product,
+        images: data.product.images?.length > 0 ? data.product.images : mockFallback.images,
+        variants: data.product.variants?.length > 0 ? data.product.variants : mockFallback.variants,
+        ingredientBenefits: data.product.ingredientBenefits || mockFallback.ingredientBenefits,
+        highlightIngredients: data.product.highlightIngredients || mockFallback.highlightIngredients,
+        keyFeatures: data.product.keyFeatures || mockFallback.keyFeatures,
+        badge: data.product.badge || mockFallback.badge,
+        dogType: data.product.dogType || mockFallback.dogType,
+        proteinType: data.product.proteinType || mockFallback.proteinType,
+      };
+    }
     return data;
   } catch {
     // Network / parse error — fall back to mock

@@ -12,6 +12,7 @@ import useCartStore from '@/store/cartStore';
 import useAuthStore from '@/store/authStore';
 import useWishlistStore from '@/store/wishlistStore';
 import useAuthModalStore from '@/store/authModalStore';
+import useSettingsStore from '@/store/settingsStore';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -45,6 +46,12 @@ export default function Header() {
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const user = useAuthStore((s) => s.user);
   const logout = useAuthStore((s) => s.logout);
+  const announcementText = useSettingsStore((s) => s.settings.announcementText);
+  const fetchSettings = useSettingsStore((s) => s.fetchSettings);
+
+  useEffect(() => {
+    fetchSettings(true);
+  }, [fetchSettings, pathname]);
 
   useEffect(() => {
     let ticking = false;
@@ -94,22 +101,24 @@ export default function Header() {
         }`}
       >
         {/* Top Announcement Bar — Collapses smoothly on scroll without layout oscillation or text clipping */}
-        <div
-          className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out bg-[#15aec0] text-white ${
-            scrolled ? 'grid-rows-[0fr] opacity-0 pointer-events-none' : 'grid-rows-[1fr] opacity-100'
-          }`}
-        >
-          <div className="overflow-hidden">
-            <div className="py-1.5 px-4 text-xs sm:text-sm font-semibold tracking-wide flex items-center justify-center text-center">
-              <div className="flex items-center gap-2">
-                <svg className="w-4 h-4 text-[#fef08a] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.25h2.25c.427 0 .831.18 1.117.495l2.25 2.54m-5.617-3.035H12m-9 0h9" />
-                </svg>
-                <span>Free Shipping available</span>
+        {Boolean(announcementText && announcementText.trim()) && (
+          <div
+            className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out bg-[#15aec0] text-white ${
+              scrolled ? 'grid-rows-[0fr] opacity-0 pointer-events-none' : 'grid-rows-[1fr] opacity-100'
+            }`}
+          >
+            <div className="overflow-hidden">
+              <div className="py-1.5 px-4 text-xs sm:text-sm font-semibold tracking-wide flex items-center justify-center text-center">
+                <div className="flex items-center gap-2">
+                  <svg className="w-4 h-4 text-[#fef08a] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.25h2.25c.427 0 .831.18 1.117.495l2.25 2.54m-5.617-3.035H12m-9 0h9" />
+                  </svg>
+                  <span>{announcementText}</span>
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        )}
 
         {/* Main Middle Row (Logo, Navigation Links, Account & Cart) */}
         <div className="container-main py-1">

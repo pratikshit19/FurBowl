@@ -1,17 +1,29 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { CheckCircle2, Phone, Mail } from 'lucide-react';
 import { SITE_NAME } from '@/lib/constants';
 import api from '@/lib/api';
+import useSettingsStore from '@/store/settingsStore';
 
 export default function Footer() {
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const settings = useSettingsStore((s) => s.settings);
+  const fetchSettings = useSettingsStore((s) => s.fetchSettings);
+
+  useEffect(() => {
+    fetchSettings();
+  }, [fetchSettings]);
+
+  const phoneClean = (settings.supportPhone || '+91 8076400762').replace(/\s+/g, '');
+  const supportEmail = settings.supportEmail || 'support.praso@gmail.com';
+  const supportPhone = settings.supportPhone || '+91 8076400762';
+  const storeName = settings.storeName || SITE_NAME;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -174,21 +186,21 @@ export default function Footer() {
               </h3>
               <div className="space-y-3 text-xs sm:text-sm text-white/85 font-normal">
                 <a
-                  href="tel:+918076400762"
+                  href={`tel:${phoneClean}`}
                   className="flex items-center gap-2.5 hover:text-white transition-colors group"
                 >
                   <Phone className="w-4 h-4 text-white shrink-0 group-hover:scale-110 transition-transform" />
-                  <span className="tracking-wide">+91 8076400762</span>
+                  <span className="tracking-wide">{supportPhone}</span>
                 </a>
                 <a
-                  href="mailto:support.praso@gmail.com"
+                  href={`mailto:${supportEmail}`}
                   className="flex items-center gap-2.5 hover:text-white transition-colors group"
                 >
                   <Mail className="w-4 h-4 text-white shrink-0 group-hover:scale-110 transition-transform" />
-                  <span>support.praso@gmail.com</span>
+                  <span>{supportEmail}</span>
                 </a>
                 <div className="text-xs text-white/75 pt-1.5 leading-relaxed space-y-1">
-                  <p className="font-semibold text-white/90">Praso</p>
+                  <p className="font-semibold text-white/90">{storeName}</p>
                   <p className="text-[11px] text-white/60">Mon–Sat: 9am to 9pm IST</p>
                 </div>
               </div>

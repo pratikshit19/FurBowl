@@ -13,6 +13,7 @@ import cartRoutes from './routes/cart.routes.js';
 import contactRoutes from './routes/contact.routes.js';
 import orderRoutes from './routes/orders.routes.js';
 import paymentRoutes from './routes/payments.routes.js';
+import adminRoutes from './routes/admin.routes.js';
 
 const app = express();
 app.set('trust proxy', 1);
@@ -73,6 +74,7 @@ app.use('/api/v1/cart', cartRoutes);
 app.use('/api/v1/contact', contactRoutes);
 app.use('/api/v1/orders', orderRoutes);
 app.use('/api/v1/payments', paymentRoutes);
+app.use('/api/v1/admin', adminRoutes);
 
 // ─── 404 Handler ────────────────────────────────────────────────────────────
 app.use((req, res) => {

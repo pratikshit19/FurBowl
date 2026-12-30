@@ -484,3 +484,23 @@ model OtpVerification {
 
   @@map("otp_verifications")
 }
+
+model StoreSetting {
+  id                    String   @id @default("default")
+  storeName             String   @default("Praso") @map("store_name")
+  tagline               String   @default("Real Food. Pure Love.")
+  supportEmail          String   @default("support.praso@gmail.com") @map("support_email")
+  supportPhone          String   @default("+91 8076400762") @map("support_phone")
+  whatsappNumber        String   @default("918076400762") @map("whatsapp_number")
+  announcementText      String   @default("Free Shipping available") @map("announcement_text")
+  freeShippingEnabled   Boolean  @default(true) @map("free_shipping_enabled")
+  freeShippingThreshold Decimal  @default(499) @map("free_shipping_threshold") @db.Decimal(10, 2)
+  flatShippingFee       Decimal  @default(49) @map("flat_shipping_fee") @db.Decimal(10, 2)
+  codEnabled            Boolean  @default(true) @map("cod_enabled")
+  razorpayEnabled       Boolean  @default(true) @map("razorpay_enabled")
+  gstNumber             String?  @map("gst_number")
+  address               String?  @db.Text
+  updatedAt             DateTime @updatedAt @map("updated_at")
+
+  @@map("store_settings")
+}

@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Check, Phone, ArrowRight, ShieldCheck, Lock } from 'lucide-react';
 import useCartStore from '@/store/cartStore';
 import useAuthStore from '@/store/authStore';
+import useSettingsStore from '@/store/settingsStore';
 import { formatPrice } from '@/lib/constants';
 
 function loadRazorpayScript() {
@@ -128,6 +129,30 @@ function PaymentSection({ address, onPlaceOrder }) {
   const [error, setError] = useState('');
   const { items, getSubtotal, getDiscount, getShipping, getTotal, coupon, clearCart } = useCartStore();
   const { user, token } = useAuthStore();
+  const { settings, fetchSettings } = useSettingsStore();
+
+  useEffect(() => {
+    fetchSettings();
+  }, [fetchSettings]);
+
+  const availableMethods = [
+    settings.razorpayEnabled !== false && {
+      value: 'RAZORPAY',
+      label: 'Pay Online (Razorpay)',
+      sub: 'UPI, Google Pay, PhonePe, Cards, Net Banking, Wallets',
+    },
+    settings.codEnabled !== false && {
+      value: 'COD',
+      label: 'Cash on Delivery',
+      sub: 'Pay cash or UPI when your delivery arrives',
+    },
+  ].filter(Boolean);
+
+  useEffect(() => {
+    if (availableMethods.length > 0 && !availableMethods.some((m) => m.value === paymentMethod)) {
+      setPaymentMethod(availableMethods[0].value);
+    }
+  }, [settings.razorpayEnabled, settings.codEnabled, paymentMethod, availableMethods.length]);
 
   const handlePlaceOrder = async () => {
     setPlacing(true);
@@ -286,10 +311,7 @@ function PaymentSection({ address, onPlaceOrder }) {
       <div>
         <h3 className="font-bold text-plum-900 mb-4 text-base">Select Payment Method</h3>
         <div className="space-y-3">
-          {[
-            { value: 'RAZORPAY', label: 'Pay Online (Razorpay)', sub: 'UPI, Google Pay, PhonePe, Cards, Net Banking, Wallets' },
-            { value: 'COD', label: 'Cash on Delivery', sub: 'Pay cash or UPI when your delivery arrives' },
-          ].map((method) => (
+          {availableMethods.map((method) => (
             <button
               key={method.value}
               type="button"

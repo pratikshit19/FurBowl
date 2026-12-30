@@ -21,6 +21,7 @@ import {
   ChevronUp,
 } from 'lucide-react';
 import useCartStore from '@/store/cartStore';
+import useSettingsStore from '@/store/settingsStore';
 import { formatPrice } from '@/lib/constants';
 
 // Curated upsell recommendations for "You May Also Like"
@@ -135,6 +136,14 @@ export default function CartDrawer() {
     };
   }, [isDrawerOpen]);
 
+  const { settings, fetchSettings } = useSettingsStore();
+
+  useEffect(() => {
+    if (isDrawerOpen) {
+      fetchSettings();
+    }
+  }, [isDrawerOpen, fetchSettings]);
+
   const subtotal = getSubtotal();
   const discount = getDiscount();
   const shipping = getShipping();
@@ -142,9 +151,10 @@ export default function CartDrawer() {
   const savings = getTotalSavings();
   const itemCount = getItemCount();
 
-  // Free Shipping Calculation (Threshold: 499, Next Tier: 999 for 10% off)
-  const FREE_SHIPPING_LIMIT = 499;
-  const REWARD_LIMIT = 999;
+  // Free Shipping Calculation from Store Settings
+  const FREE_SHIPPING_LIMIT = Number(settings.freeShippingThreshold) || 499;
+  const REWARD_LIMIT = Math.max(999, FREE_SHIPPING_LIMIT * 2);
+  const freeShippingEnabled = settings.freeShippingEnabled !== false;
   const freeShippingProgress = Math.min(100, Math.round((subtotal / FREE_SHIPPING_LIMIT) * 100));
   const rewardProgress = Math.min(100, Math.round((subtotal / REWARD_LIMIT) * 100));
 
@@ -243,37 +253,39 @@ export default function CartDrawer() {
         </div>
 
         {/* ─── Free Delivery / Rewards Milestone Bar ─── */}
-        <div className="bg-cream-100/90 border-b border-plum-900/10 px-5 py-3 shrink-0">
-          <div className="flex items-center justify-between text-xs mb-1.5 font-bold">
-            {subtotal >= FREE_SHIPPING_LIMIT ? (
-              <span className="text-emerald-700 flex items-center gap-1">
-                🎉 <span>YAY! You&apos;ve unlocked <strong>FREE DELIVERY</strong>.</span>
+        {freeShippingEnabled && (
+          <div className="bg-cream-100/90 border-b border-plum-900/10 px-5 py-3 shrink-0">
+            <div className="flex items-center justify-between text-xs mb-1.5 font-bold">
+              {subtotal >= FREE_SHIPPING_LIMIT ? (
+                <span className="text-emerald-700 flex items-center gap-1">
+                  🎉 <span>YAY! You&apos;ve unlocked <strong>FREE DELIVERY</strong>.</span>
+                </span>
+              ) : (
+                <span className="text-plum-900/80">
+                  Add <strong className="text-teal-800">{formatPrice(FREE_SHIPPING_LIMIT - subtotal)}</strong> more for{' '}
+                  <strong className="text-emerald-700">FREE DELIVERY</strong>
+                </span>
+              )}
+              <span className="text-plum-900/50 font-semibold">
+                {subtotal >= FREE_SHIPPING_LIMIT ? '100%' : `${freeShippingProgress}%`}
               </span>
-            ) : (
-              <span className="text-plum-900/80">
-                Add <strong className="text-teal-800">{formatPrice(FREE_SHIPPING_LIMIT - subtotal)}</strong> more for{' '}
-                <strong className="text-emerald-700">FREE DELIVERY</strong>
-              </span>
+            </div>
+
+            {/* Progress track */}
+            <div className="w-full bg-white rounded-full h-2.5 overflow-hidden p-0.5 border border-plum-900/10 shadow-inner relative">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-[#15aec0] to-[#0180a1] transition-all duration-500 ease-out"
+                style={{ width: `${freeShippingProgress}%` }}
+              />
+            </div>
+
+            {subtotal >= FREE_SHIPPING_LIMIT && subtotal < REWARD_LIMIT && (
+              <p className="text-[11px] text-teal-800 font-semibold mt-1">
+                ⭐ Spend {formatPrice(REWARD_LIMIT - subtotal)} more to unlock <strong>10% OFF</strong>!
+              </p>
             )}
-            <span className="text-plum-900/50 font-semibold">
-              {subtotal >= FREE_SHIPPING_LIMIT ? '100%' : `${freeShippingProgress}%`}
-            </span>
           </div>
-
-          {/* Progress track */}
-          <div className="w-full bg-white rounded-full h-2.5 overflow-hidden p-0.5 border border-plum-900/10 shadow-inner relative">
-            <div
-              className="h-full rounded-full bg-gradient-to-r from-[#15aec0] to-[#0180a1] transition-all duration-500 ease-out"
-              style={{ width: `${freeShippingProgress}%` }}
-            />
-          </div>
-
-          {subtotal >= FREE_SHIPPING_LIMIT && subtotal < REWARD_LIMIT && (
-            <p className="text-[11px] text-teal-800 font-semibold mt-1">
-              ⭐ Spend {formatPrice(REWARD_LIMIT - subtotal)} more to unlock <strong>10% OFF</strong>!
-            </p>
-          )}
-        </div>
+        )}
 
         {/* ─── Scrollable Items & Upsells Section ─── */}
         <div className="flex-1 overflow-y-auto px-5 py-4 space-y-5 divide-y divide-plum-900/10">

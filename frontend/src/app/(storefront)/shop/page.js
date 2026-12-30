@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import ShopCatalogVisual from '@/components/product/ShopCatalogVisual';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata = {
   title: 'Shop Fresh Dog Food',
   description:
@@ -236,8 +238,8 @@ async function getProducts(searchParams) {
     const apiUrl = process.env.INTERNAL_API_URL || process.env.NEXT_PUBLIC_API_URL;
     if (!apiUrl || apiUrl.startsWith('/')) throw new Error('No absolute SSR API URL');
     const res = await fetch(
-      `${apiUrl}/products?${params.toString()}`,
-      { next: { revalidate: 60 } }
+      `${apiUrl}/products?limit=100&${params.toString()}`,
+      { cache: 'no-store' }
     );
     if (res.ok) {
       const data = await res.json();
@@ -257,7 +259,8 @@ async function getProducts(searchParams) {
 
 export default async function ShopPage({ searchParams }) {
   const params = await searchParams;
-  
+  const { products: dbProducts } = await getProducts(params);
+
   // Determine initial active tab from query parameters
   let initialTab = 'meals';
   if (params?.category === 'trial-packs' || params?.tab === 'trial-packs') {
@@ -271,17 +274,17 @@ export default async function ShopPage({ searchParams }) {
       <div className="container-main">
         {/* Header & Breadcrumb */}
         <div className="mb-8 pt-2">
-          <nav className="text-xs font-bold text-plum-900/50 uppercase tracking-widest mb-3" aria-label="Breadcrumb">
+          <nav className="text-xs font-medium text-plum-900/50 uppercase tracking-widest mb-3" aria-label="Breadcrumb">
             <ol className="flex items-center gap-2">
               <li><Link href="/" className="hover:text-teal-600 transition-colors">Home</Link></li>
               <li aria-hidden="true"><span>/</span></li>
-              <li className="text-plum-900 font-extrabold" aria-current="page">All Products</li>
+              <li className="text-plum-900 font-semibold" aria-current="page">All Products</li>
             </ol>
           </nav>
 
           <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-plum-900/10 pb-5">
             <div>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-plum-900 tracking-tight mb-2">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#016986] tracking-tight mb-2">
                 All Products
               </h1>
               <p className="text-sm sm:text-base text-plum-900/65 font-normal">
@@ -289,10 +292,10 @@ export default async function ShopPage({ searchParams }) {
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-extrabold text-[#003a6c] bg-[#fef9c3] border border-[#fde047]/80 px-3.5 py-1.5 rounded-full shadow-xs">
+              <span className="text-xs font-semibold text-[#016986] bg-[#fef9c3] border border-[#fde047]/80 px-3.5 py-1.5 rounded-full shadow-xs">
                 100% Human-Grade
               </span>
-              <span className="text-xs font-extrabold text-[#003a6c] bg-[#fef9c3] border border-[#fde047]/80 px-3.5 py-1.5 rounded-full shadow-xs">
+              <span className="text-xs font-semibold text-[#016986] bg-[#fef9c3] border border-[#fde047]/80 px-3.5 py-1.5 rounded-full shadow-xs">
                 0% Preservatives
               </span>
             </div>
@@ -300,7 +303,7 @@ export default async function ShopPage({ searchParams }) {
         </div>
 
         {/* Visual Catalog (Fresh Meals, Curated Trial Packs & Multi-Pack Bundles) */}
-        <ShopCatalogVisual initialTab={initialTab} />
+        <ShopCatalogVisual initialTab={initialTab} dbProducts={dbProducts} />
       </div>
     </div>
   );

@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import api from '@/lib/api';
+import useSettingsStore from '@/store/settingsStore';
 
 /**
  * Storage helpers for user-scoped carts
@@ -314,7 +315,12 @@ const useCartStore = create((set, get) => ({
   },
   getShipping: () => {
     const subtotal = get().getSubtotal();
-    return subtotal >= 499 ? 0 : 49;
+    const { freeShippingEnabled, freeShippingThreshold, flatShippingFee } =
+      useSettingsStore.getState().settings;
+    if (freeShippingEnabled && subtotal >= (Number(freeShippingThreshold) || 499)) {
+      return 0;
+    }
+    return Number(flatShippingFee ?? 49);
   },
   getTotal: () => {
     const subtotal = get().getSubtotal();
