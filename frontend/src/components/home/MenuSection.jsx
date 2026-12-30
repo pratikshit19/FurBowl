@@ -1,9 +1,9 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ChevronLeft, ChevronRight, Check, ArrowRight } from 'lucide-react';
+import { Check, ArrowRight } from 'lucide-react';
 import useCartStore from '@/store/cartStore';
 
 /* ─── Value Bundles (Pack of 6, 10, 14) ──────────────────────────────────── */
@@ -57,17 +57,7 @@ const PACKS = [
 
 export default function MenuSection() {
   const [addedSlug, setAddedSlug] = useState(null);
-  const scrollRef = useRef(null);
   const addItem = useCartStore((state) => state.addItem);
-
-  const scroll = (direction) => {
-    if (scrollRef.current) {
-      const card = scrollRef.current.querySelector('[data-product-card]');
-      const cardWidth = card ? card.offsetWidth + 24 : scrollRef.current.clientWidth * 0.8;
-      const scrollAmount = direction === 'left' ? -cardWidth : cardWidth;
-      scrollRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-    }
-  };
 
   const handleQuickAdd = (e, item) => {
     e.preventDefault();
@@ -120,40 +110,17 @@ export default function MenuSection() {
           </Link>
         </div>
 
-        {/* ─── Carousel Slider with Side Arrows ─── */}
-        <div className="relative group/carousel">
-
-          {/* Left Arrow Button */}
-          <button
-            type="button"
-            onClick={() => scroll('left')}
-            aria-label="Previous packs"
-            className="hidden sm:flex absolute -left-4 md:-left-6 lg:-left-12 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-xl bg-white border border-plum-900/10 shadow-sm hover:shadow-md items-center justify-center text-plum-900 hover:text-teal-700 hover:scale-105 active:scale-95 transition-all cursor-pointer"
-          >
-            <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
-          </button>
-
-          {/* Right Arrow Button */}
-          <button
-            type="button"
-            onClick={() => scroll('right')}
-            aria-label="Next packs"
-            className="hidden sm:flex absolute -right-4 md:-right-6 lg:-right-12 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-xl bg-white border border-plum-900/10 shadow-sm hover:shadow-md items-center justify-center text-plum-900 hover:text-teal-700 hover:scale-105 active:scale-95 transition-all cursor-pointer"
-          >
-            <ChevronRight className="w-5 h-5 stroke-[2.5]" />
-          </button>
-
-          {/* Horizontal Scroll Track */}
+        {/* ─── Centered 3-Pack Grid (Swipeable on Mobile, Centered Grid on Desktop) ─── */}
+        <div>
           <div
-            ref={scrollRef}
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-            className="flex gap-4 sm:gap-5 lg:gap-6 overflow-x-auto pb-4 pt-1 -mx-4 px-4 sm:mx-0 sm:px-0 scroll-pl-4 sm:scroll-pl-0 scroll-smooth no-scrollbar [&::-webkit-scrollbar]:hidden snap-x snap-mandatory items-stretch"
+            className="flex md:grid md:grid-cols-3 gap-4 sm:gap-5 lg:gap-6 overflow-x-auto md:overflow-visible pb-4 pt-1 -mx-4 px-4 md:mx-auto md:px-0 max-w-5xl scroll-pl-4 md:scroll-pl-0 scroll-smooth no-scrollbar [&::-webkit-scrollbar]:hidden snap-x snap-mandatory items-stretch"
           >
             {PACKS.map((item) => (
               <div
                 key={item.id}
                 data-product-card
-                className="w-[82vw] max-w-[320px] sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-3rem)/3)] shrink-0 snap-start rounded-xl bg-white border border-plum-900/10 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between overflow-hidden group hover:-translate-y-1"
+                className="w-[82vw] max-w-[320px] md:max-w-none md:w-full shrink-0 snap-start rounded-xl bg-white border border-plum-900/10 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between overflow-hidden group hover:-translate-y-1"
               >
                 <Link
                   href={`/shop/${item.slug}`}

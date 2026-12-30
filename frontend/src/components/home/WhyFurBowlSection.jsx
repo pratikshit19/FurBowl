@@ -56,7 +56,7 @@ export default function WhyFurBowlSection({ asPageHero = false }) {
             <div className="mt-7 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 max-w-md text-xs sm:text-[13px] font-semibold text-[#003a6c]/80">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#15aec0] shrink-0" />
-                <span>100% Human-Grade Kitchens</span>
+                <span>100% Human-Grade</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#15aec0] shrink-0" />
