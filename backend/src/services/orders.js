@@ -111,7 +111,20 @@ export async function createOrderFromItems({ userId, items, address, couponCode,
     if (coupon.maxDiscount) discount = Math.min(discount, Number(coupon.maxDiscount));
     discount = Math.min(discount, subtotal);
   }
-  const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+  let freeShippingEnabled = true;
+  let freeShippingThreshold = FREE_SHIPPING_THRESHOLD;
+  let shippingFee = SHIPPING_FEE;
+  try {
+    const storeSettings = await prisma.storeSetting.findUnique({ where: { id: 'default' } });
+    if (storeSettings) {
+      freeShippingEnabled = storeSettings.freeShippingEnabled !== false;
+      freeShippingThreshold = Number(storeSettings.freeShippingThreshold ?? FREE_SHIPPING_THRESHOLD);
+      shippingFee = Number(storeSettings.flatShippingFee ?? SHIPPING_FEE);
+    }
+  } catch {
+    // Fallback to default shipping rules if store_settings is not yet initialized
+  }
+  const shipping = freeShippingEnabled && subtotal >= freeShippingThreshold ? 0 : shippingFee;
   const total = Math.max(0, subtotal - discount + shipping);
 
   const createdOrder = await prisma.$transaction(async (tx) => {

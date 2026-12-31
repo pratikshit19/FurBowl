@@ -7,11 +7,16 @@ import { authenticate } from '../middleware/auth.js';
 import { createOrderFromItems, computeAndSyncUserOrderStats } from '../services/orders.js';
 
 const router = Router();
-const paymentGateway = () => new Razorpay({ key_id: env.razorpayKeyId, key_secret: env.razorpayKeySecret });
+const getRazorpayCreds = () => ({
+  keyId: String(env.razorpayKeyId || '').trim(),
+  keySecret: String(env.razorpayKeySecret || '').trim(),
+});
+const paymentGateway = ({ keyId, keySecret }) => new Razorpay({ key_id: keyId, key_secret: keySecret });
 
 router.post('/create-razorpay-order', authenticate, async (req, res, next) => {
   try {
-    if (!env.razorpayKeyId || !env.razorpayKeySecret) {
+    const { keyId, keySecret } = getRazorpayCreds();
+    if (!keyId || !keySecret) {
       return res.status(503).json({ error: 'Online payments are not configured yet. Please use Cash on Delivery or contact support.' });
     }
 
@@ -19,13 +24,14 @@ router.post('/create-razorpay-order', authenticate, async (req, res, next) => {
 
     let razorpayOrder;
     try {
-      razorpayOrder = await paymentGateway().orders.create({
+      razorpayOrder = await paymentGateway({ keyId, keySecret }).orders.create({
         amount: Math.round(Number(order.total) * 100),
         currency: 'INR',
         receipt: order.orderNumber,
         notes: { furbowlOrderId: order.id },
       });
     } catch (gatewayErr) {
+      console.error('Razorpay order creation failed:', gatewayErr?.error || gatewayErr?.message || gatewayErr);
       // If Razorpay API call fails, mark order as failed and restore reserved stock
       await prisma.$transaction([
         prisma.order.update({ where: { id: order.id }, data: { paymentStatus: 'FAILED' } }),
@@ -58,6 +64,7 @@ router.post('/create-razorpay-order', authenticate, async (req, res, next) => {
       orderNumber: order.orderNumber,
       razorpayOrderId: razorpayOrder.id,
       amount: razorpayOrder.amount,
+      keyId,
     });
   } catch (error) {
     next(error);

@@ -6,6 +6,7 @@ import { Check, Phone, ArrowRight, ShieldCheck, Lock } from 'lucide-react';
 import useCartStore from '@/store/cartStore';
 import useAuthStore from '@/store/authStore';
 import useSettingsStore from '@/store/settingsStore';
+import { apiFetch } from '@/lib/api';
 import { formatPrice } from '@/lib/constants';
 
 function loadRazorpayScript() {
@@ -15,17 +16,24 @@ function loadRazorpayScript() {
 
     const existing = document.querySelector('script[src="https://checkout.razorpay.com/v1/checkout.js"]');
     if (existing) {
-      if (window.Razorpay) return resolve(true);
-      existing.addEventListener('load', () => resolve(true));
-      existing.addEventListener('error', () => resolve(false));
-      return;
+      if (existing.dataset.loaded === 'true' && window.Razorpay) return resolve(true);
+      existing.remove();
     }
 
     const script = document.createElement('script');
     script.src = 'https://checkout.razorpay.com/v1/checkout.js';
     script.async = true;
-    script.onload = () => resolve(true);
-    script.onerror = () => resolve(false);
+    const timeout = setTimeout(() => resolve(Boolean(window.Razorpay)), 10000);
+    script.onload = () => {
+      clearTimeout(timeout);
+      script.dataset.loaded = 'true';
+      resolve(Boolean(window.Razorpay));
+    };
+    script.onerror = () => {
+      clearTimeout(timeout);
+      script.remove();
+      resolve(false);
+    };
     document.body.appendChild(script);
   });
 }
@@ -166,14 +174,9 @@ function PaymentSection({ address, onPlaceOrder }) {
           throw new Error('Secure payment gateway is loading. Please check your internet connection and try again.');
         }
 
-        // 1. Create Razorpay order on backend
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/payments/create-razorpay-order`, {
+        // 1. Create Razorpay order on backend (uses apiFetch for auto token refresh & API base fallback)
+        const data = await apiFetch('/payments/create-razorpay-order', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            ...(token ? { Authorization: `Bearer ${token}` } : {}),
-          },
-          credentials: 'include',
           body: JSON.stringify({
             items: items.map((i) => ({
               variantId: i.variantId,
@@ -190,19 +193,19 @@ function PaymentSection({ address, onPlaceOrder }) {
           }),
         });
 
-        const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data.error || 'Failed to initialize payment order');
+        const razorpayKey = data.keyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
+        if (!razorpayKey) {
+          throw new Error('Razorpay payment key is not configured.');
         }
 
         // 2. Open Razorpay modal
         const options = {
-          key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+          key: razorpayKey,
           amount: data.amount,
           currency: 'INR',
           name: 'Praso',
           description: `Order #${data.orderNumber} - Fresh Dog Food`,
-          image: '/images/praso_logo.png',
+          image: typeof window !== 'undefined' ? `${window.location.origin}/images/praso_logo.png` : undefined,
           order_id: data.razorpayOrderId,
           prefill: {
             name: address.fullName,
@@ -224,13 +227,8 @@ function PaymentSection({ address, onPlaceOrder }) {
           handler: async (response) => {
             try {
               // 3. Verify payment signature on backend
-              const verifyRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/payments/verify`, {
+              await apiFetch('/payments/verify', {
                 method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  ...(token ? { Authorization: `Bearer ${token}` } : {}),
-                },
-                credentials: 'include',
                 body: JSON.stringify({
                   orderId: data.orderId,
                   razorpayOrderId: response.razorpay_order_id,
@@ -238,11 +236,6 @@ function PaymentSection({ address, onPlaceOrder }) {
                   razorpaySignature: response.razorpay_signature,
                 }),
               });
-
-              const verifyData = await verifyRes.json();
-              if (!verifyRes.ok) {
-                throw new Error(verifyData.error || 'Payment signature verification failed.');
-              }
 
               clearCart();
               onPlaceOrder(data.orderNumber);
@@ -264,13 +257,8 @@ function PaymentSection({ address, onPlaceOrder }) {
         paymentModalOpen = true;
       } else {
         // COD Order
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/orders`, {
+        const data = await apiFetch('/orders', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            ...(token ? { Authorization: `Bearer ${token}` } : {}),
-          },
-          credentials: 'include',
           body: JSON.stringify({
             items: items.map((i) => ({
               variantId: i.variantId,
@@ -286,9 +274,6 @@ function PaymentSection({ address, onPlaceOrder }) {
             paymentMethod: 'COD',
           }),
         });
-
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'Failed to place order');
 
         clearCart();
         onPlaceOrder(data.orderNumber);

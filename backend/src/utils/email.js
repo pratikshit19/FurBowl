@@ -1,57 +1,9 @@
 import nodemailer from 'nodemailer';
 
-/**
- * Creates a Nodemailer transporter.
- * - Production: requires GMAIL_USER + GMAIL_APP_PASSWORD
- * - Development: falls back to Ethereal fake SMTP (OTP logged to console)
- */
-async function getTransporter() {
-  const gmailUser = process.env.GMAIL_USER;
-  const gmailPass = process.env.GMAIL_APP_PASSWORD;
+const SMTP_TIMEOUT_MS = 8000;
+const RESEND_TIMEOUT_MS = 10000;
 
-  if (gmailUser && gmailPass) {
-    return nodemailer.createTransport({
-      service: 'gmail',
-      auth: { user: gmailUser, pass: gmailPass },
-    });
-  }
-
-  // In production, fail fast if Gmail not configured
-  if (process.env.NODE_ENV === 'production') {
-    return null;
-  }
-
-  // Dev fallback: Ethereal (OTP won't actually be delivered, check console)
-  try {
-    const testAccount = await nodemailer.createTestAccount();
-    return nodemailer.createTransport({
-      host: 'smtp.ethereal.email',
-      port: 587,
-      secure: false,
-      auth: { user: testAccount.user, pass: testAccount.pass },
-    });
-  } catch {
-    return null;
-  }
-}
-
-/**
- * Send an OTP email to the given address.
- * @param {string} to  - recipient email
- * @param {string} otp - 6-digit OTP code
- * @param {'login'|'reset'} [purpose='login'] - OTP purpose
- * @returns {{ success: boolean, error?: string, previewUrl?: string }}
- */
-export async function sendOtpEmail(to, otp, purpose = 'login') {
-  const transporter = await getTransporter();
-
-  if (!transporter) {
-    return {
-      success: false,
-      error: 'Email service is not configured. Please add GMAIL_USER and GMAIL_APP_PASSWORD to your environment variables.',
-    };
-  }
-
+function buildOtpEmailContent(otp, purpose = 'login') {
   const isReset = purpose === 'reset';
   const subject = isReset
     ? `${otp} — Reset your Praso password`
@@ -61,15 +13,9 @@ export async function sendOtpEmail(to, otp, purpose = 'login') {
     ? 'Use this code to reset your Praso account password. It expires in <strong>10 minutes</strong>.'
     : 'Use this code to sign in to Praso. It expires in <strong>10 minutes</strong>.';
 
-  try {
-    const fromAddress = process.env.GMAIL_USER || 'support.praso@gmail.com';
+  const text = `Your Praso ${isReset ? 'password reset' : 'verification'} code is: ${otp}\n\nValid for 10 minutes. Do not share it with anyone.\n\n– Praso Team`;
 
-    const info = await transporter.sendMail({
-      from: `"Praso" <${fromAddress}>`,
-      to,
-      subject,
-      text: `Your Praso ${isReset ? 'password reset' : 'verification'} code is: ${otp}\n\nValid for 10 minutes. Do not share it with anyone.\n\n– Praso Team`,
-      html: `<!DOCTYPE html>
+  const html = `<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/></head>
 <body style="margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#f4fafc;">
@@ -110,20 +56,156 @@ export async function sendOtpEmail(to, otp, purpose = 'login') {
     </td></tr>
   </table>
 </body>
-</html>`,
+</html>`;
+
+  return { subject, text, html };
+}
+
+/** Send via Resend HTTPS API (port 443 — bypasses Render/cloud outbound SMTP port blocks). */
+async function sendViaResend({ to, subject, text, html, replyTo }) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) return { attempted: false };
+
+  const fromEmail = process.env.EMAIL_FROM || 'Praso <noreply@praso.in>';
+  const from = fromEmail.includes('<') ? fromEmail : `Praso <${fromEmail}>`;
+
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from,
+        to: [to],
+        reply_to: replyTo,
+        subject,
+        text,
+        html,
+      }),
+      signal: AbortSignal.timeout(RESEND_TIMEOUT_MS),
     });
 
-    // In dev (Ethereal), log the preview URL
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      return {
+        attempted: true,
+        success: false,
+        error: data?.message || data?.error || `Resend failed (${res.status})`,
+      };
+    }
+    return { attempted: true, success: true, previewUrl: null };
+  } catch (err) {
+    return { attempted: true, success: false, error: err.message };
+  }
+}
+
+/** Create Nodemailer transporter with explicit fast timeouts so cloud firewalls fail fast instead of hanging 2 minutes. */
+async function getSmtpTransporter() {
+  const gmailUser = process.env.GMAIL_USER;
+  const gmailPass = process.env.GMAIL_APP_PASSWORD;
+
+  if (gmailUser && gmailPass) {
+    return nodemailer.createTransport({
+      host: 'smtp.gmail.com',
+      port: 465,
+      secure: true,
+      auth: { user: gmailUser, pass: gmailPass },
+      connectionTimeout: SMTP_TIMEOUT_MS,
+      greetingTimeout: SMTP_TIMEOUT_MS,
+      socketTimeout: SMTP_TIMEOUT_MS,
+    });
+  }
+
+  if (process.env.NODE_ENV === 'production') {
+    return null;
+  }
+
+  // Dev fallback: Ethereal fake SMTP
+  try {
+    const testAccount = await nodemailer.createTestAccount();
+    return nodemailer.createTransport({
+      host: 'smtp.ethereal.email',
+      port: 587,
+      secure: false,
+      auth: { user: testAccount.user, pass: testAccount.pass },
+      connectionTimeout: SMTP_TIMEOUT_MS,
+      greetingTimeout: SMTP_TIMEOUT_MS,
+      socketTimeout: SMTP_TIMEOUT_MS,
+    });
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Send an OTP email to the given address.
+ * @param {string} to  - recipient email
+ * @param {string} otp - 6-digit OTP code
+ * @param {'login'|'reset'} [purpose='login'] - OTP purpose
+ * @returns {Promise<{ success: boolean, error?: string, previewUrl?: string | null }>}
+ */
+export async function sendOtpEmail(to, otp, purpose = 'login') {
+  const { subject, text, html } = buildOtpEmailContent(otp, purpose);
+  const replyToAddress = process.env.SUPPORT_EMAIL || 'support.praso@gmail.com';
+
+  // 1. Prefer HTTPS email API (Resend) when configured — never blocked by Render SMTP restrictions
+  const resendResult = await sendViaResend({
+    to,
+    subject,
+    text,
+    html,
+    replyTo: replyToAddress,
+  });
+  if (resendResult.attempted) {
+    if (resendResult.success) {
+      console.log(`  ✅ OTP email sent via Resend to ${to}`);
+      return { success: true, previewUrl: null };
+    }
+    console.warn('Resend send failed, falling back to SMTP:', resendResult.error);
+  }
+
+  // 2. Fallback to Gmail SMTP (or Ethereal in non-production)
+  const transporter = await getSmtpTransporter();
+  if (!transporter) {
+    return {
+      success: false,
+      error:
+        'Email service is not configured. Add RESEND_API_KEY (recommended for production) or GMAIL_USER and GMAIL_APP_PASSWORD.',
+    };
+  }
+
+  try {
+    const fromAddress = process.env.GMAIL_USER || process.env.EMAIL_FROM || 'support.praso@gmail.com';
+
+    const info = await transporter.sendMail({
+      from: `"Praso" <${fromAddress}>`,
+      replyTo: replyToAddress,
+      to,
+      subject,
+      text,
+      html,
+    });
+
     const previewUrl = nodemailer.getTestMessageUrl(info);
     if (previewUrl) {
       console.log(`\n  📧 [DEV] Email preview URL: ${previewUrl}\n`);
     } else {
-      console.log(`  ✅ OTP email sent to ${to}`);
+      console.log(`  ✅ OTP email sent via SMTP to ${to}`);
     }
 
     return { success: true, previewUrl: previewUrl || null };
   } catch (err) {
-    console.error('Email send error:', err.message);
-    return { success: false, error: err.message };
+    const msg = String(err?.message || err || 'Email send failed');
+    const isTimeout = /timeout|ETIMEDOUT|ECONNREFUSED|ENETUNREACH/i.test(msg);
+    if (isTimeout) {
+      console.error(
+        `Email SMTP network failure (${msg}). Cloud hosts like Render Free Tier block outbound SMTP ports 465/587 — set RESEND_API_KEY to send via HTTPS.`
+      );
+    } else {
+      console.error('Email send error:', msg);
+    }
+    return { success: false, error: msg };
   }
 }
