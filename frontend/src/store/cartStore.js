@@ -9,27 +9,19 @@ function getStorageKey(userId) {
   return userId ? `furbowl-cart-user-${userId}` : 'furbowl-cart-guest';
 }
 
-const KNOWN_VARIANT_MAP = {
-  'var-upsell-paneer-greens': 'e480144e-6f01-4624-9a40-31e45b2e2da8',
-  'var-upsell-bone-broth': '67c21f7a-151d-49e3-b6b9-ecf75f664689',
-  'var-upsell-chicken-harvest': '2802c5b3-8473-4dc6-a57f-10be74fe71e2',
-  'var-upsell-lamb-lentils': '50d5e2ef-b2d7-4bf8-991c-dfae1956b6d0',
-  'variant-fb-ch-1': '2802c5b3-8473-4dc6-a57f-10be74fe71e2',
-  'variant-fb-chs-1': '7f5ecb7f-97b5-4eef-b9b7-58be4adf2e84',
-  'variant-fb-geq-1': '30dba041-f13a-430a-b8f4-465cd74164f9',
-  'variant-fb-pg-1': 'e480144e-6f01-4624-9a40-31e45b2e2da8',
-  'variant-fb-llh-1': '50d5e2ef-b2d7-4bf8-991c-dfae1956b6d0',
-  'variant-fb-gcb-1': '67c21f7a-151d-49e3-b6b9-ecf75f664689',
-};
+const SYNTHETIC_PACK_PATTERN =
+  /^(all-recipes-trial-pack|chicken-lovers-trial-pack|meat-lovers-trial-pack|chicken-egg-trial-pack|meat-veggie-variety-pack|plan-pack-of-\d+|pack-of-\d+|plan-.+)$/i;
+
+function isSyntheticPackItem(item) {
+  return (
+    SYNTHETIC_PACK_PATTERN.test(String(item?.slug || '')) ||
+    SYNTHETIC_PACK_PATTERN.test(String(item?.productId || ''))
+  );
+}
 
 function normalizeCartItems(items) {
   if (!Array.isArray(items)) return [];
-  return items.map((item) => {
-    if (item.variantId && KNOWN_VARIANT_MAP[item.variantId]) {
-      return { ...item, variantId: KNOWN_VARIANT_MAP[item.variantId] };
-    }
-    return item;
-  });
+  return items.filter((item) => Boolean(item && (item.productId || item.variantId || item.slug)));
 }
 
 function loadCartFromStorage(userId) {
@@ -158,8 +150,10 @@ const useCartStore = create((set, get) => ({
         if (finalItems.length > 0) {
           const synced = await api.syncCart(finalItems);
           if (synced?.items) {
-            set({ items: synced.items });
-            saveCartToStorage(userId, { items: synced.items, coupon: finalCoupon });
+            const syntheticPacks = finalItems.filter(isSyntheticPackItem);
+            const merged = [...synced.items, ...syntheticPacks];
+            set({ items: merged });
+            saveCartToStorage(userId, { items: merged, coupon: finalCoupon });
           }
         } else {
           const remote = await api.getCart();
@@ -202,6 +196,7 @@ const useCartStore = create((set, get) => ({
     );
 
     let updatedItems;
+    let tempId = null;
     if (existingIndex >= 0) {
       updatedItems = [...state.items];
       updatedItems[existingIndex] = {
@@ -209,10 +204,11 @@ const useCartStore = create((set, get) => ({
         quantity: updatedItems[existingIndex].quantity + quantity,
       };
     } else {
+      tempId = `${variant.id}-${isSubscription ? 'sub' : 'ot'}-${Date.now()}`;
       updatedItems = [
         ...state.items,
         {
-          id: `${variant.id}-${isSubscription ? 'sub' : 'ot'}-${Date.now()}`,
+          id: tempId,
           productId: product.id,
           variantId: variant.id,
           productName: product.name,
@@ -236,9 +232,23 @@ const useCartStore = create((set, get) => ({
       api.addToCart({
         productId: product.id,
         variantId: variant.id,
+        slug: product.slug,
         quantity,
         isSubscription,
-      }).catch(() => {});
+      })
+        .then((res) => {
+          if (!res?.item) return;
+          const current = get();
+          const reconciled = current.items.map((i) => {
+            const matchesItem =
+              (tempId && i.id === tempId) ||
+              (i.variantId === variant.id && Boolean(i.isSubscription) === Boolean(isSubscription));
+            return matchesItem ? { ...i, ...res.item } : i;
+          });
+          set({ items: reconciled });
+          saveCartToStorage(current.currentUserId, { items: reconciled, coupon: current.coupon });
+        })
+        .catch(() => {});
     }
   },
 

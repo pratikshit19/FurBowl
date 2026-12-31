@@ -22,20 +22,19 @@ import {
 } from 'lucide-react';
 import useCartStore from '@/store/cartStore';
 import useSettingsStore from '@/store/settingsStore';
-import { apiFetch } from '@/lib/api';
+import api, { apiFetch } from '@/lib/api';
 import { formatPrice } from '@/lib/constants';
 
-// Curated upsell recommendations for "You May Also Like"
-const UPSELL_PRODUCTS = [
+// Curated upsell recommendations for "You May Also Like" (IDs hydrated dynamically from API)
+const DEFAULT_UPSELLS = [
   {
     id: 'upsell-bone-broth',
-    productId: '70108cd8-ee3a-4a69-a121-7b298a3a2e1f',
-    variantId: '67c21f7a-151d-49e3-b6b9-ecf75f664689',
     name: 'Chicken Broth',
-    variantName: 'Pack of 7',
+    variantName: 'Pack of 1',
     slug: 'golden-chicken-broth',
-    price: 699,
-    mrp: 839,
+    aliases: ['golden-chicken-broth', 'chicken-broth'],
+    price: 110,
+    mrp: 140,
     isVeg: false,
     imageUrl: '/images/products/product boxes/chickenbroth-front.png',
     fallbackImg: '/images/products/product boxes/chickenbroth-front.png',
@@ -43,13 +42,12 @@ const UPSELL_PRODUCTS = [
   },
   {
     id: 'upsell-chicken-harvest',
-    productId: '6a7f3e53-3108-4921-aa60-4b8d1d988a7c',
-    variantId: '2802c5b3-8473-4dc6-a57f-10be74fe71e2',
     name: 'Chicken Harvest',
-    variantName: '100g Fresh Packet',
+    variantName: 'Pack of 1',
     slug: 'chicken-harvest',
-    price: 199,
-    mrp: 219,
+    aliases: ['chicken-harvest', 'chicken-vegetables'],
+    price: 120,
+    mrp: 150,
     isVeg: false,
     imageUrl: '/images/products/product boxes/chickenharvest-front.png',
     fallbackImg: '/images/products/product boxes/chickenharvest-front.png',
@@ -57,13 +55,12 @@ const UPSELL_PRODUCTS = [
   },
   {
     id: 'upsell-paneer-greens',
-    productId: '1b169e4b-2628-4a57-a0f0-ad6e4b900c5c',
-    variantId: 'e480144e-6f01-4624-9a40-31e45b2e2da8',
     name: 'Paneer Delight',
-    variantName: '100g Fresh Packet',
+    variantName: 'Pack of 1',
     slug: 'paneer-greens',
-    price: 189,
-    mrp: 209,
+    aliases: ['paneer-greens', 'paneer-delight'],
+    price: 130,
+    mrp: 160,
     isVeg: true,
     imageUrl: '/images/products/product boxes/paneerdelight-front.png',
     fallbackImg: '/images/products/product boxes/paneerdelight-front.png',
@@ -71,13 +68,12 @@ const UPSELL_PRODUCTS = [
   },
   {
     id: 'upsell-lamb-lentils',
-    productId: '45ff0ec2-4c9c-4da1-9a01-b9323e44d8c1',
-    variantId: '50d5e2ef-b2d7-4bf8-991c-dfae1956b6d0',
     name: 'Lamb & Lentil',
-    variantName: '100g Fresh Packet',
+    variantName: 'Pack of 1',
     slug: 'lamb-lentil-harvest',
-    price: 229,
-    mrp: 249,
+    aliases: ['lamb-lentil-harvest', 'lamb-lentils'],
+    price: 150,
+    mrp: 190,
     isVeg: false,
     imageUrl: '/images/products/product boxes/lam&lentil-front.png',
     fallbackImg: '/images/products/product boxes/lam&lentil-front.png',
@@ -112,7 +108,41 @@ export default function CartDrawer() {
   const [couponError, setCouponError] = useState('');
   const [noteOpen, setNoteOpen] = useState(false);
   const [couponAccordionOpen, setCouponAccordionOpen] = useState(false);
+  const [upsellProducts, setUpsellProducts] = useState(DEFAULT_UPSELLS);
   const drawerRef = useRef(null);
+
+  // Hydrate upsell items with live PostgreSQL product & variant UUIDs
+  useEffect(() => {
+    let cancelled = false;
+    api.getProducts({ limit: 50 })
+      .then((res) => {
+        if (cancelled || !Array.isArray(res?.products)) return;
+        const hydrated = DEFAULT_UPSELLS.map((upsell) => {
+          const match = res.products.find(
+            (p) => upsell.aliases.includes(p.slug) || p.slug === upsell.slug
+          );
+          if (!match) return upsell;
+          const activeVariant = (match.variants || []).find((v) => v.isActive !== false) || match.variants?.[0];
+          return {
+            ...upsell,
+            productId: match.id,
+            variantId: activeVariant?.id,
+            name: match.name || upsell.name,
+            slug: match.slug || upsell.slug,
+            variantName: activeVariant?.name || upsell.variantName,
+            price: activeVariant ? Number(activeVariant.sellingPrice) : upsell.price,
+            mrp: activeVariant ? Number(activeVariant.mrp) : upsell.mrp,
+            isVeg: match.isVeg ?? upsell.isVeg,
+            imageUrl: match.images?.[0]?.url || upsell.imageUrl,
+          };
+        });
+        setUpsellProducts(hydrated);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Close on Escape key
   useEffect(() => {
@@ -369,7 +399,7 @@ export default function CartDrawer() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
-                  {UPSELL_PRODUCTS.map((upsell) => (
+                  {upsellProducts.map((upsell) => (
                     <div
                       key={upsell.id}
                       className="bg-cream-50/80 rounded-lg p-2 sm:p-2.5 border border-plum-900/10 flex flex-col justify-between hover:border-teal-600/30 transition-all shadow-2xs"

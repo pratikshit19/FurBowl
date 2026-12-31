@@ -70,7 +70,7 @@ const MONTHLY_PLANS = [
     ],
     buttonText: 'Get Full Fresh Plan',
     buttonStyle: 'bg-peach-500 hover:bg-peach-600 text-white shadow-md hover:shadow-lg',
-    image: '/images/home/furbowl-golden-retriever-feast.jpg',
+    image: '/images/home/golden-retriever-bowl-centerpiece.jpg',
   },
   {
     id: 'custom-box-plan',
@@ -97,7 +97,7 @@ const MONTHLY_PLANS = [
     ],
     buttonText: 'Build Custom Monthly Box',
     buttonStyle: 'bg-teal-500 hover:bg-teal-600 text-white',
-    image: '/images/products/furbowl-6-products-lineup.jpg',
+    image: '/images/products/banners/natural_carousel2.png',
   },
 ];
 

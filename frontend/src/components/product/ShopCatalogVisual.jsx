@@ -1,11 +1,12 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ShoppingBag, Check, Package, Star, ShieldCheck, Filter, Heart, X } from 'lucide-react';
 import { MOCKUP_RECIPES } from '@/lib/constants';
 import { TRIAL_PACKS, MULTI_PACK_SIZES } from '@/lib/praso-data';
+import api from '@/lib/api';
 import useCartStore from '@/store/cartStore';
 import useWishlistStore from '@/store/wishlistStore';
 
@@ -228,6 +229,28 @@ export default function ShopCatalogVisual({ initialTab = 'meals', dbProducts = [
   const [addedSlug, setAddedSlug] = useState(null);
   const [selectedMealForOptions, setSelectedMealForOptions] = useState(null);
   const [addedPackKey, setAddedPackKey] = useState(null);
+  const [clientDbProducts, setClientDbProducts] = useState(() =>
+    Array.isArray(dbProducts) ? dbProducts : []
+  );
+
+  useEffect(() => {
+    const hasUuidRecords = Array.isArray(dbProducts) && dbProducts.some((p) => typeof p?.id === 'string' && p.id.length >= 32);
+    if (hasUuidRecords) {
+      setClientDbProducts(dbProducts);
+      return;
+    }
+    let cancelled = false;
+    api.getProducts({ limit: 100 })
+      .then((res) => {
+        if (!cancelled && Array.isArray(res?.products) && res.products.length > 0) {
+          setClientDbProducts(res.products);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [dbProducts]);
 
   const addItem = useCartStore((state) => state.addItem);
   const { toggleItem: toggleWishlist, isWishlisted } = useWishlistStore();
@@ -262,18 +285,20 @@ export default function ShopCatalogVisual({ initialTab = 'meals', dbProducts = [
   const handleQuickAddMeal = (e, recipe) => {
     e.preventDefault();
     e.stopPropagation();
+    const firstVariant = recipe.liveVariants?.[0];
     addItem(
       {
-        id: recipe.id,
+        id: recipe.dbId || recipe.id,
         name: recipe.name,
         slug: recipe.slug,
-        isVeg: recipe.slug.includes('paneer') || recipe.slug.includes('egg'),
+        isVeg: recipe.isVeg ?? (recipe.slug.includes('paneer') || recipe.slug.includes('egg')),
         images: [{ url: recipe.image, altText: recipe.name }],
       },
       {
-        id: `variant-${recipe.id}`,
-        mrp: recipe.price + 20,
-        sellingPrice: recipe.price,
+        id: firstVariant?.id || `variant-${recipe.id}`,
+        name: firstVariant?.name,
+        mrp: firstVariant ? Number(firstVariant.mrp) : recipe.price + 20,
+        sellingPrice: firstVariant ? Number(firstVariant.sellingPrice) : recipe.price,
         size: recipe.weight,
       },
       1
@@ -312,8 +337,8 @@ export default function ShopCatalogVisual({ initialTab = 'meals', dbProducts = [
 
   const filteredMeals = useMemo(() => {
     // Only merge real PostgreSQL records (UUID IDs) over mock recipes
-    const validDbProducts = Array.isArray(dbProducts)
-      ? dbProducts.filter((p) => typeof p?.id === 'string' && p.id.length >= 32)
+    const validDbProducts = Array.isArray(clientDbProducts)
+      ? clientDbProducts.filter((p) => typeof p?.id === 'string' && p.id.length >= 32)
       : [];
     const matchedDbIds = new Set();
 
@@ -362,7 +387,7 @@ export default function ShopCatalogVisual({ initialTab = 'meals', dbProducts = [
       });
 
     return [...merged, ...extraProducts];
-  }, [dbProducts]);
+  }, [clientDbProducts]);
 
   const dynamicTabs = [
     { id: 'meals', label: 'All Products', count: filteredMeals.length },

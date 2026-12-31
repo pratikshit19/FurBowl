@@ -4,7 +4,7 @@ const FREE_SHIPPING_THRESHOLD = 0;
 const SHIPPING_FEE = 0;
 
 const SLUG_ALIASES = {
-  'paneer-vegetables': 'paneer-greens',
+  'paneer-vegetables': 'paneer-rice-feast',
   'lamb-lentils': 'lamb-lentil-harvest',
   'chicken-vegetables': 'chicken-harvest',
   'chicken-rice-vegetables': 'chicken-homestyle',
@@ -112,7 +112,17 @@ export async function createOrderFromItems({ userId, items, address, couponCode,
 
   const variantById = new Map(allVariants.map((v) => [v.id, v]));
   const variantBySku = new Map(allVariants.map((v) => [v.sku.toLowerCase(), v]));
-  const variantByProductSlug = new Map(allVariants.map((v) => [v.product.slug.toLowerCase(), v]));
+  const variantByProductId = new Map();
+  const variantByProductSlug = new Map();
+  for (const v of allVariants) {
+    if (!variantByProductId.has(v.productId)) {
+      variantByProductId.set(v.productId, v);
+    }
+    const slugKey = v.product.slug.toLowerCase();
+    if (!variantByProductSlug.has(slugKey)) {
+      variantByProductSlug.set(slugKey, v);
+    }
+  }
 
   const resolvedItems = [];
   for (const item of items) {
@@ -123,6 +133,10 @@ export async function createOrderFromItems({ userId, items, address, couponCode,
 
     let matchedVariant = item.variantId ? variantById.get(item.variantId) : null;
     let matchedExactDbVariant = Boolean(matchedVariant);
+
+    if (!matchedVariant && item.productId) {
+      matchedVariant = variantByProductId.get(item.productId) || null;
+    }
 
     if (!matchedVariant && item.variantId) {
       const vidLower = String(item.variantId).toLowerCase();

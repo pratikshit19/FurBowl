@@ -42,30 +42,121 @@ const formatCartItem = (item) => ({
   isSubscription: item.isSubscription,
 });
 
+const CART_ITEM_INCLUDE = {
+  product: {
+    select: {
+      id: true,
+      name: true,
+      slug: true,
+      isVeg: true,
+      images: { select: { url: true }, take: 1 },
+    },
+  },
+  variant: {
+    select: {
+      id: true,
+      name: true,
+      sellingPrice: true,
+      mrp: true,
+    },
+  },
+};
+
+const SLUG_ALIAS_GROUPS = [
+  ['chicken-vegetables', 'chicken-harvest'],
+  ['chicken-rice-vegetables', 'chicken-homestyle'],
+  ['egg-superfood', 'golden-egg-quinoa'],
+  ['paneer-vegetables', 'paneer-rice-feast'],
+  ['paneer-delight', 'paneer-greens'],
+  ['lamb-lentils', 'lamb-lentil-harvest'],
+  ['chicken-broth', 'golden-chicken-broth'],
+];
+
+const UUID_PREFIX_REGEX = /^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i;
+
+function getSlugCandidates(requestedSlug) {
+  const clean = String(requestedSlug || '').toLowerCase().trim();
+  if (!clean) return [];
+  const group = SLUG_ALIAS_GROUPS.find((g) => g.includes(clean));
+  return group || [clean];
+}
+
+function resolveActiveProductAndVariant(allVariants, { productId, variantId, slug }) {
+  const variantById = new Map(allVariants.map((v) => [v.id, v]));
+  const variantBySku = new Map(allVariants.map((v) => [v.sku.toLowerCase(), v]));
+  const variantByProductId = new Map();
+  const variantBySlug = new Map();
+  for (const v of allVariants) {
+    if (!variantByProductId.has(v.productId)) {
+      variantByProductId.set(v.productId, v);
+    }
+    const productSlug = v.product.slug.toLowerCase();
+    if (!variantBySlug.has(productSlug)) {
+      variantBySlug.set(productSlug, v);
+    }
+  }
+
+  // 1. Exact active variant UUID
+  if (variantId && variantById.has(variantId)) {
+    const matched = variantById.get(variantId);
+    return { product: matched.product, variant: matched };
+  }
+
+  // 2. Exact active SKU
+  if (variantId) {
+    const skuMatch = variantBySku.get(String(variantId).toLowerCase());
+    if (skuMatch) return { product: skuMatch.product, variant: skuMatch };
+  }
+
+  // 3. Exact active product UUID
+  if (productId && variantByProductId.has(productId)) {
+    const matched = variantByProductId.get(productId);
+    return { product: matched.product, variant: matched };
+  }
+
+  // 4. Slug or storefront alias resolution
+  const slugCandidates = getSlugCandidates(slug);
+  for (const candidate of slugCandidates) {
+    if (variantBySlug.has(candidate)) {
+      const matched = variantBySlug.get(candidate);
+      return { product: matched.product, variant: matched };
+    }
+  }
+
+  // 5. Fallback alias extraction from synthetic productId / variantId (e.g. variant-chicken-vegetables)
+  const syntheticSources = [productId, variantId].filter(Boolean).map((v) => String(v).toLowerCase());
+  for (const source of syntheticSources) {
+    for (const [dbSlug, v] of variantBySlug.entries()) {
+      if (source === dbSlug || source.includes(dbSlug)) {
+        return { product: v.product, variant: v };
+      }
+    }
+    for (const group of SLUG_ALIAS_GROUPS) {
+      for (const alias of group) {
+        if (source === alias || source.includes(alias)) {
+          const matchedSlug = group.find((c) => variantBySlug.has(c));
+          if (matchedSlug) {
+            const v = variantBySlug.get(matchedSlug);
+            return { product: v.product, variant: v };
+          }
+        }
+      }
+    }
+  }
+
+  return null;
+}
+
 // GET /api/v1/cart — Fetch user's cart items
 router.get('/', authenticate, async (req, res, next) => {
   try {
     const cartItems = await prisma.cartItem.findMany({
-      where: { userId: req.userId },
-      include: {
-        product: {
-          select: {
-            id: true,
-            name: true,
-            slug: true,
-            isVeg: true,
-            images: { select: { url: true }, take: 1 },
-          },
-        },
-        variant: {
-          select: {
-            id: true,
-            name: true,
-            sellingPrice: true,
-            mrp: true,
-          },
-        },
+      where: {
+        userId: req.userId,
+        product: { isActive: true },
+        variant: { isActive: true },
       },
+      include: CART_ITEM_INCLUDE,
       orderBy: { createdAt: 'asc' },
     });
 
@@ -80,10 +171,21 @@ router.get('/', authenticate, async (req, res, next) => {
 // POST /api/v1/cart/items — Add or increment item in cart
 router.post('/items', authenticate, async (req, res, next) => {
   try {
-    const { productId, variantId, quantity = 1, isSubscription = false } = req.body;
+    const { productId, variantId, slug, quantity = 1, isSubscription = false } = req.body;
 
-    if (!productId || !variantId) {
-      return res.status(400).json({ error: 'productId and variantId are required' });
+    if (!slug && (!productId || !variantId)) {
+      return res.status(400).json({ error: 'productId and variantId (or slug) are required' });
+    }
+
+    const allVariants = await prisma.productVariant.findMany({
+      where: { isActive: true, product: { isActive: true } },
+      include: { product: { select: { id: true, name: true, slug: true } } },
+      orderBy: { sortOrder: 'asc' },
+    });
+
+    const resolved = resolveActiveProductAndVariant(allVariants, { productId, variantId, slug });
+    if (!resolved) {
+      return res.status(409).json({ error: 'Product is no longer available' });
     }
 
     const qty = Math.max(1, parseInt(quantity, 10) || 1);
@@ -92,7 +194,7 @@ router.post('/items', authenticate, async (req, res, next) => {
     const existing = await prisma.cartItem.findFirst({
       where: {
         userId: req.userId,
-        variantId,
+        variantId: resolved.variant.id,
         isSubscription: Boolean(isSubscription),
       },
     });
@@ -101,55 +203,22 @@ router.post('/items', authenticate, async (req, res, next) => {
     if (existing) {
       savedItem = await prisma.cartItem.update({
         where: { id: existing.id },
-        data: { quantity: existing.quantity + qty },
-        include: {
-          product: {
-            select: {
-              id: true,
-              name: true,
-              slug: true,
-              isVeg: true,
-              images: { select: { url: true }, take: 1 },
-            },
-          },
-          variant: {
-            select: {
-              id: true,
-              name: true,
-              sellingPrice: true,
-              mrp: true,
-            },
-          },
+        data: {
+          productId: resolved.product.id,
+          quantity: existing.quantity + qty,
         },
+        include: CART_ITEM_INCLUDE,
       });
     } else {
       savedItem = await prisma.cartItem.create({
         data: {
           userId: req.userId,
-          productId,
-          variantId,
+          productId: resolved.product.id,
+          variantId: resolved.variant.id,
           quantity: qty,
           isSubscription: Boolean(isSubscription),
         },
-        include: {
-          product: {
-            select: {
-              id: true,
-              name: true,
-              slug: true,
-              isVeg: true,
-              images: { select: { url: true }, take: 1 },
-            },
-          },
-          variant: {
-            select: {
-              id: true,
-              name: true,
-              sellingPrice: true,
-              mrp: true,
-            },
-          },
-        },
+        include: CART_ITEM_INCLUDE,
       });
     }
 
@@ -167,9 +236,18 @@ router.patch('/items/:id', authenticate, async (req, res, next) => {
     const { id } = req.params;
     const { quantity } = req.body;
 
-    const existing = await prisma.cartItem.findFirst({
+    let existing = await prisma.cartItem.findFirst({
       where: { id, userId: req.userId },
     });
+
+    if (!existing) {
+      const uuidMatch = id.match(UUID_PREFIX_REGEX);
+      if (uuidMatch) {
+        existing = await prisma.cartItem.findFirst({
+          where: { userId: req.userId, variantId: uuidMatch[1] },
+        });
+      }
+    }
 
     if (!existing) {
       return res.status(404).json({ error: 'Cart item not found' });
@@ -177,32 +255,14 @@ router.patch('/items/:id', authenticate, async (req, res, next) => {
 
     const qty = parseInt(quantity, 10);
     if (qty <= 0) {
-      await prisma.cartItem.delete({ where: { id } });
+      await prisma.cartItem.delete({ where: { id: existing.id } });
       return res.json({ message: 'Item removed', deletedId: id });
     }
 
     const updated = await prisma.cartItem.update({
-      where: { id },
+      where: { id: existing.id },
       data: { quantity: qty },
-      include: {
-        product: {
-          select: {
-            id: true,
-            name: true,
-            slug: true,
-            isVeg: true,
-            images: { select: { url: true }, take: 1 },
-          },
-        },
-        variant: {
-          select: {
-            id: true,
-            name: true,
-            sellingPrice: true,
-            mrp: true,
-          },
-        },
-      },
+      include: CART_ITEM_INCLUDE,
     });
 
     res.json({ item: formatCartItem(updated) });
@@ -221,13 +281,14 @@ router.delete('/items/:id', authenticate, async (req, res, next) => {
     });
 
     if (!existing) {
-      // If id is in the frontend format (e.g. variantId-sub-timestamp), look it up by variantId
-      const byVariant = await prisma.cartItem.findFirst({
-        where: {
-          userId: req.userId,
-          variantId: id.split('-')[0],
-        },
-      });
+      // If id is in the frontend format (e.g. <variantUuid>-sub-timestamp), extract leading UUID
+      const uuidMatch = id.match(UUID_PREFIX_REGEX);
+      const variantCandidate = uuidMatch ? uuidMatch[1] : null;
+      const byVariant = variantCandidate
+        ? await prisma.cartItem.findFirst({
+            where: { userId: req.userId, variantId: variantCandidate },
+          })
+        : null;
       if (byVariant) {
         await prisma.cartItem.delete({ where: { id: byVariant.id } });
         return res.json({ message: 'Item removed', deletedId: id });
@@ -259,13 +320,22 @@ router.post('/sync', authenticate, async (req, res, next) => {
   try {
     const { items = [] } = req.body;
 
-    // For each incoming item, upsert into DB
+    const allVariants = await prisma.productVariant.findMany({
+      where: { isActive: true, product: { isActive: true } },
+      include: { product: { select: { id: true, name: true, slug: true } } },
+      orderBy: { sortOrder: 'asc' },
+    });
+
+    // For each incoming item, resolve against active DB products/variants and upsert
     for (const item of items) {
-      if (!item.productId || !item.variantId) continue;
+      const resolved = resolveActiveProductAndVariant(allVariants, item);
+      if (!resolved) continue;
+
+      const qty = Math.max(1, parseInt(item.quantity, 10) || 1);
       const existing = await prisma.cartItem.findFirst({
         where: {
           userId: req.userId,
-          variantId: item.variantId,
+          variantId: resolved.variant.id,
           isSubscription: Boolean(item.isSubscription),
         },
       });
@@ -274,16 +344,17 @@ router.post('/sync', authenticate, async (req, res, next) => {
         await prisma.cartItem.update({
           where: { id: existing.id },
           data: {
-            quantity: Math.max(existing.quantity, item.quantity || 1),
+            productId: resolved.product.id,
+            quantity: Math.max(existing.quantity, qty),
           },
         });
       } else {
         await prisma.cartItem.create({
           data: {
             userId: req.userId,
-            productId: item.productId,
-            variantId: item.variantId,
-            quantity: item.quantity || 1,
+            productId: resolved.product.id,
+            variantId: resolved.variant.id,
+            quantity: qty,
             isSubscription: Boolean(item.isSubscription),
           },
         });
@@ -292,26 +363,12 @@ router.post('/sync', authenticate, async (req, res, next) => {
 
     // Return the full updated cart
     const cartItems = await prisma.cartItem.findMany({
-      where: { userId: req.userId },
-      include: {
-        product: {
-          select: {
-            id: true,
-            name: true,
-            slug: true,
-            isVeg: true,
-            images: { select: { url: true }, take: 1 },
-          },
-        },
-        variant: {
-          select: {
-            id: true,
-            name: true,
-            sellingPrice: true,
-            mrp: true,
-          },
-        },
+      where: {
+        userId: req.userId,
+        product: { isActive: true },
+        variant: { isActive: true },
       },
+      include: CART_ITEM_INCLUDE,
       orderBy: { createdAt: 'asc' },
     });
 
