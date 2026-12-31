@@ -163,7 +163,7 @@ export default function AdminOverviewPage() {
             <Link
               key={card.href}
               href={card.href}
-              className="bg-white hover:bg-[#fefce8] rounded-2xl p-4 border border-[#0180a1]/12 hover:border-[#0180a1]/40 transition-all flex items-center justify-between gap-3 group"
+              className="bg-white hover:bg-[#f4fafc] rounded-2xl p-4 border border-[#0180a1]/12 hover:border-[#0180a1]/40 transition-all flex items-center justify-between gap-3 group"
             >
               <div className="min-w-0">
                 <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#016986]">
@@ -276,7 +276,7 @@ export default function AdminOverviewPage() {
               </thead>
               <tbody className="divide-y divide-[#0180a1]/8">
                 {recentOrders.map((order) => (
-                  <tr key={order.id} className="hover:bg-[#fffdf2]">
+                  <tr key={order.id} className="hover:bg-white">
                     <td className="px-4 py-3 font-semibold text-[#016986]">{order.orderNumber}</td>
                     <td className="px-4 py-3 text-[#0f4c5c]">
                       {order.user?.name || order.user?.email || order.guestEmail || order.guestPhone || 'Guest'}

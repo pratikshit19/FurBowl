@@ -83,7 +83,7 @@ export default function FAQSection({ faqs }) {
   const displayFaqs = faqs || FAQS;
 
   return (
-    <section className="section-padding bg-gradient-to-b from-[#fffdf4] via-[#ffffff] to-[#f3fafc]/40 border-t border-plum-900/5" aria-labelledby="faq-heading">
+    <section className="section-padding bg-gradient-to-b from-white via-[#ffffff] to-[#f3fafc]/40 border-t border-plum-900/5" aria-labelledby="faq-heading">
       <div className="container-main">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
           {/* Left — Title */}

@@ -194,7 +194,7 @@ export default function ComparisonSection() {
                     return (
                       <div key={row.standard}>
                         {/* Compact Feature Strip */}
-                        <div className="bg-[#fefce8]/90 px-3 py-1 flex items-center justify-center gap-1.5 border-b border-[#fde047]/40">
+                        <div className="bg-[#f4fafc]/90 px-3 py-1 flex items-center justify-center gap-1.5 border-b border-[#fde047]/40">
                           <RowIcon className="w-3 h-3 text-[#0180a1]" />
                           <span className="text-[10px] font-black uppercase tracking-wider text-[#016986]">
                             {row.standard}

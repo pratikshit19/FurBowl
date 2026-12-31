@@ -85,7 +85,7 @@ export default function ComparisonTableSection({ onDarkBg = false }) {
             </thead>
             <tbody className="divide-y divide-[#003a6c]/10 text-xs">
               {COMPARISON_ROWS.map((row, idx) => (
-                <tr key={row.standard} className={idx % 2 === 1 ? 'bg-[#fffdf2]/90' : 'bg-white/85'}>
+                <tr key={row.standard} className={idx % 2 === 1 ? 'bg-white/90' : 'bg-white/85'}>
                   <td className="px-4 py-3 font-bold text-[#003a6c] align-middle">
                     {row.standard}
                   </td>
@@ -138,7 +138,7 @@ export default function ComparisonTableSection({ onDarkBg = false }) {
                   {row.praso}
                 </p>
               </div>
-              <div className="p-2.5 bg-[#fffdf5]/95 flex items-center gap-2">
+              <div className="p-2.5 bg-white/95 flex items-center gap-2">
                 <span className="w-4 h-4 rounded-full bg-slate-200/80 text-slate-500 flex items-center justify-center shrink-0">
                   <X className="w-2.5 h-2.5 stroke-[2.5]" />
                 </span>

@@ -64,7 +64,7 @@ function AdminLoginCard({ currentUser, onAuthenticated, onLogout }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#fffdf2] flex flex-col items-center justify-center p-4">
+    <div className="min-h-screen bg-white flex flex-col items-center justify-center p-4">
       <div className="w-full max-w-md bg-white rounded-3xl border border-[#0180a1]/15 shadow-xl p-6 sm:p-8">
         <div className="flex flex-col items-center text-center mb-6">
           <Link href="/" className="mb-3">
@@ -123,7 +123,7 @@ function AdminLoginCard({ currentUser, onAuthenticated, onLogout }) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="admin@praso.in"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#0180a1]/25 bg-[#fffdf9] text-sm text-[#016986] focus:border-[#0180a1] focus:outline-none"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#0180a1]/25 bg-white text-sm text-[#016986] focus:border-[#0180a1] focus:outline-none"
             />
           </div>
 
@@ -137,7 +137,7 @@ function AdminLoginCard({ currentUser, onAuthenticated, onLogout }) {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#0180a1]/25 bg-[#fffdf9] text-sm text-[#016986] focus:border-[#0180a1] focus:outline-none"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-[#0180a1]/25 bg-white text-sm text-[#016986] focus:border-[#0180a1] focus:outline-none"
             />
           </div>
 
@@ -212,7 +212,7 @@ export default function AdminShell({ children }) {
 
   if (!hydrated || verifying) {
     return (
-      <div className="min-h-screen bg-[#fffdf2] flex items-center justify-center">
+      <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="flex flex-col items-center gap-2 text-[#016986]">
           <Loader2 className="w-7 h-7 animate-spin text-[#0180a1]" />
           <p className="text-xs font-medium">Loading Praso Admin…</p>
@@ -300,7 +300,7 @@ export default function AdminShell({ children }) {
           <ExternalLink className="w-3.5 h-3.5 text-[#0180a1]" />
         </Link>
 
-        <div className="px-3.5 py-2 rounded-xl bg-[#fffdf2] border border-[#fde047]/70 flex items-center justify-between gap-2">
+        <div className="px-3.5 py-2 rounded-xl bg-white border border-[#fde047]/70 flex items-center justify-between gap-2">
           <div className="min-w-0">
             <p className="text-xs font-semibold text-[#016986] truncate">{user.name || 'Praso Admin'}</p>
             <p className="text-[11px] text-[#0f4c5c]/65 truncate">{user.email || user.phone}</p>
@@ -320,7 +320,7 @@ export default function AdminShell({ children }) {
   );
 
   return (
-    <div className="min-h-screen bg-[#fffdf2] flex">
+    <div className="min-h-screen bg-white flex">
       {/* Desktop Sticky Sidebar */}
       <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-white border-r border-[#0180a1]/12 z-30">
         {SidebarContent}

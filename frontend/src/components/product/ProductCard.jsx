@@ -30,6 +30,15 @@ export default function ProductCard({ product, priority = false }) {
   const imageUrl = primaryImage?.url || '';
 
   const primaryVariant = product.variants?.[0];
+  const allOutOfStock =
+    Array.isArray(product.variants) &&
+    product.variants.length > 0 &&
+    product.variants.every((v) => v.stockQuantity !== undefined && Number(v.stockQuantity) <= 0);
+  const singleOutOfStock =
+    (!product.variants || product.variants.length <= 1) &&
+    primaryVariant?.stockQuantity !== undefined &&
+    Number(primaryVariant.stockQuantity) <= 0;
+  const isOutOfStock = allOutOfStock || singleOutOfStock;
 
   // Find this product's primary variant in the cart
   const cartItem = items.find(
@@ -105,7 +114,11 @@ export default function ProductCard({ product, priority = false }) {
         )}
 
         {/* Discount Badge */}
-        {hasDiscount && discountPercent > 0 && (
+        {isOutOfStock ? (
+          <div className="absolute top-2 left-2 sm:top-3 sm:left-3 bg-stone-700 text-white text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-sm shadow-sm tracking-wide">
+            Out of Stock
+          </div>
+        ) : hasDiscount && discountPercent > 0 && (
           <div className="absolute top-2 left-2 sm:top-3 sm:left-3 bg-[#0180a1] text-white text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-sm shadow-sm tracking-wide">
             {discountPercent}% OFF
           </div>
@@ -205,10 +218,15 @@ export default function ProductCard({ product, priority = false }) {
       ) : (
         <button
           type="button"
+          disabled={isOutOfStock}
           onClick={handleAddToCart}
-          className="w-full flex items-center justify-center gap-1.5 py-2.5 h-9 sm:h-10 rounded-none text-xs sm:text-sm font-bold transition-all active:scale-98 bg-[#0180a1] hover:bg-[#003a6c] text-white cursor-pointer"
+          className={`w-full flex items-center justify-center gap-1.5 py-2.5 h-9 sm:h-10 rounded-none text-xs sm:text-sm font-bold transition-all ${
+            isOutOfStock
+              ? 'bg-stone-200 text-stone-500 cursor-not-allowed'
+              : 'active:scale-98 bg-[#0180a1] hover:bg-[#003a6c] text-white cursor-pointer'
+          }`}
         >
-          <span>Add to Cart</span>
+          <span>{isOutOfStock ? 'Out of Stock' : 'Add to Cart'}</span>
         </button>
       )}
 
@@ -242,23 +260,34 @@ export default function ProductCard({ product, priority = false }) {
               </button>
             </div>
             <div className="space-y-2 mt-3.5">
-              {product.variants.map((v) => (
-                <button
-                  key={v.id || v.name}
-                  type="button"
-                  onClick={() => {
-                    addItem(product, v, 1);
-                    setShowPackModal(false);
-                  }}
-                  className="w-full p-3 rounded-xl border border-plum-900/15 hover:border-[#0180a1] bg-white hover:bg-[#fffdf2] flex items-center justify-between text-left transition-all cursor-pointer"
-                >
-                  <div>
-                    <span className="text-xs font-extrabold text-[#003a6c] block">{v.name || v.size}</span>
-                    {v.subtitle && <span className="text-[10px] text-[#003a6c]/60">{v.subtitle}</span>}
-                  </div>
-                  <span className="text-xs font-black text-[#0180a1]">{formatPrice(v.sellingPrice)}</span>
-                </button>
-              ))}
+              {product.variants.map((v) => {
+                const vOut = v.stockQuantity !== undefined && Number(v.stockQuantity) <= 0;
+                return (
+                  <button
+                    key={v.id || v.name}
+                    type="button"
+                    disabled={vOut}
+                    onClick={() => {
+                      if (vOut) return;
+                      addItem(product, v, 1);
+                      setShowPackModal(false);
+                    }}
+                    className={`w-full p-3 rounded-xl border flex items-center justify-between text-left transition-all ${
+                      vOut
+                        ? 'border-stone-200 bg-stone-50 opacity-65 cursor-not-allowed'
+                        : 'border-plum-900/15 hover:border-[#0180a1] bg-white hover:bg-white cursor-pointer'
+                    }`}
+                  >
+                    <div>
+                      <span className="text-xs font-extrabold text-[#003a6c] block">{v.name || v.size}</span>
+                      {v.subtitle && <span className="text-[10px] text-[#003a6c]/60">{v.subtitle}</span>}
+                    </div>
+                    <span className={`text-xs font-black ${vOut ? 'text-stone-500' : 'text-[#0180a1]'}`}>
+                      {vOut ? 'Out of Stock' : formatPrice(v.sellingPrice)}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>

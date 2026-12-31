@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -14,6 +14,8 @@ import {
   PawPrint,
 } from 'lucide-react';
 
+const CYCLE_MS = 3800;
+
 const STEPS = [
   {
     id: 1,
@@ -23,9 +25,12 @@ const STEPS = [
     detail: 'Real farm chicken, pasture lamb, whole eggs, garden veggies & pumpkin — zero meat meals or fillers.',
     image: '/images/why-furbowl/human-grade.jpg',
     imageAlt: '100% Human-Grade fresh whole ingredients',
-    cardBg: '#fef9c3',
-    borderColor: '#facc15',
+    cardBg: '#f4fafc',
+    borderColor: '#98d5e7',
     badgeBg: '#0180a1',
+    outerShape: 'rounded-[28px] rounded-tl-[50px] rounded-br-[48px]',
+    innerShape: 'rounded-[22px] rounded-tl-[44px] rounded-br-[42px]',
+    inactiveTilt: '-rotate-[0.7deg]',
   },
   {
     id: 2,
@@ -38,6 +43,9 @@ const STEPS = [
     cardBg: '#e0f5f9',
     borderColor: '#7dd3e8',
     badgeBg: '#0180a1',
+    outerShape: 'rounded-[30px] rounded-tr-[52px] rounded-bl-[46px]',
+    innerShape: 'rounded-[24px] rounded-tr-[46px] rounded-bl-[40px]',
+    inactiveTilt: 'rotate-[0.7deg]',
   },
   {
     id: 3,
@@ -48,19 +56,30 @@ const STEPS = [
     image: '/images/products/bundles/bundle-x7.png',
     imageAlt: 'Praso 100g ready-to-serve packs',
     isContain: true,
-    cardBg: '#fefce8',
-    borderColor: '#fde047',
+    cardBg: '#f4fafc',
+    borderColor: '#98d5e7',
     badgeBg: '#0180a1',
+    outerShape: 'rounded-[28px] rounded-bl-[50px] rounded-tr-[48px]',
+    innerShape: 'rounded-[22px] rounded-bl-[44px] rounded-tr-[42px]',
+    inactiveTilt: '-rotate-[0.5deg]',
   },
 ];
 
 export default function KitchenProcessSection() {
   const [activeIndex, setActiveIndex] = useState(0);
 
+  // Auto-cycle steps 1 -> 2 -> 3 -> repeat (resets timer if user taps a card)
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % STEPS.length);
+    }, CYCLE_MS);
+    return () => clearInterval(timer);
+  }, [activeIndex]);
+
   return (
     <section
       id="how-its-made-section"
-      className="py-12 sm:py-16 lg:py-20 relative overflow-hidden bg-[#fffdf2] border-b border-[#0180a1]/10"
+      className="py-12 sm:py-16 lg:py-20 relative overflow-hidden bg-white border-b border-[#0180a1]/10"
     >
       {/* Subtle Organic Corner Curves */}
       <svg
@@ -83,7 +102,7 @@ export default function KitchenProcessSection() {
       >
         <path
           d="M220,220 L55,220 C75,145 115,100 185,78 C205,72 220,70 220,70 Z"
-          fill="#fef9c3"
+          fill="#e6f5fa"
         />
       </svg>
 
@@ -126,8 +145,8 @@ export default function KitchenProcessSection() {
           </div>
         </div>
 
-        {/* 3-Step Interactive Framed Accordion Gallery */}
-        <div className="flex flex-col lg:flex-row gap-4 sm:gap-5 lg:h-[265px]">
+        {/* 3-Step Auto-Cycling Funky Framed Accordion Gallery */}
+        <div className="flex flex-col lg:flex-row gap-4 sm:gap-5 lg:h-[275px]">
           {STEPS.map((step, idx) => {
             const StepIcon = step.icon;
             const isActive = activeIndex === idx;
@@ -137,29 +156,28 @@ export default function KitchenProcessSection() {
                 key={step.id}
                 type="button"
                 onClick={() => setActiveIndex(idx)}
-                onMouseEnter={() => setActiveIndex(idx)}
                 aria-expanded={isActive}
                 style={{
                   backgroundColor: step.cardBg,
                   border: `2px solid ${step.borderColor}`,
                 }}
-                className={`text-left rounded-[26px] p-1.5 transition-all duration-500 ease-out flex flex-col cursor-pointer relative overflow-hidden ${
+                className={`text-left ${step.outerShape} p-1.5 transition-all duration-500 ease-out flex flex-col cursor-pointer relative overflow-hidden ${
                   isActive
-                    ? 'lg:flex-[2.45] shadow-[0_14px_34px_rgba(1,128,161,0.13)]'
-                    : 'lg:flex-[1] shadow-[0_8px_22px_rgba(1,128,161,0.06)] hover:-translate-y-1'
+                    ? 'lg:flex-[2.45] shadow-[0_14px_34px_rgba(1,128,161,0.13)] rotate-0'
+                    : `lg:flex-[1] shadow-[0_8px_22px_rgba(1,128,161,0.06)] ${step.inactiveTilt}`
                 }`}
               >
                 <div
-                  className={`rounded-[20px] p-4 sm:p-5 flex flex-col h-full justify-between gap-3 relative overflow-hidden ${
-                    isActive ? 'bg-white/95' : 'bg-white/55 hover:bg-white/85'
+                  className={`${step.innerShape} p-4 sm:p-5 flex flex-col h-full justify-between gap-3 relative overflow-hidden ${
+                    isActive ? 'bg-white/95' : 'bg-white/60 hover:bg-white/85'
                   }`}
                 >
-                  {/* Top Row: Clean Step Number Circle + Angled Pill */}
+                  {/* Top Row: Big Step Number Circle + Angled Pill */}
                   <div className="flex items-center justify-between gap-2 relative z-10">
                     <span
-                      className={`inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full text-sm sm:text-base font-black transition-all shrink-0 border-2 border-white shadow-sm ${
+                      className={`inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full text-2xl sm:text-3xl font-black leading-none transition-all shrink-0 border-2 border-white shadow-sm ${
                         isActive
-                          ? 'bg-[#0180a1] text-white'
+                          ? 'bg-[#0180a1] text-white scale-105'
                           : 'bg-[#fef08a] text-[#016986]'
                       }`}
                     >
@@ -188,9 +206,9 @@ export default function KitchenProcessSection() {
                         </p>
                       </div>
 
-                      {/* Framed Supporting Thumbnail with Curved Accent */}
+                      {/* Framed Supporting Thumbnail with Organic Funky Corners */}
                       <div
-                        className="sm:col-span-5 relative h-32 sm:h-36 rounded-2xl overflow-hidden shadow-xs"
+                        className="sm:col-span-5 relative h-32 sm:h-36 rounded-[22px] rounded-tr-[42px] rounded-bl-[38px] overflow-hidden shadow-xs"
                         style={{
                           backgroundColor: step.cardBg,
                           border: `2px solid ${step.borderColor}`,

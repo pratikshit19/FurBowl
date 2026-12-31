@@ -140,7 +140,7 @@ function PaymentSection({ address, onPlaceOrder }) {
   const { settings, fetchSettings } = useSettingsStore();
 
   useEffect(() => {
-    fetchSettings();
+    fetchSettings(true);
   }, [fetchSettings]);
 
   const availableMethods = [
@@ -221,6 +221,10 @@ function PaymentSection({ address, onPlaceOrder }) {
           },
           modal: {
             ondismiss: () => {
+              apiFetch('/payments/release-order', {
+                method: 'POST',
+                body: JSON.stringify({ orderId: data.orderId }),
+              }).catch(() => {});
               setPlacing(false);
             },
           },
@@ -249,6 +253,10 @@ function PaymentSection({ address, onPlaceOrder }) {
         const rzp = new window.Razorpay(options);
 
         rzp.on('payment.failed', (response) => {
+          apiFetch('/payments/release-order', {
+            method: 'POST',
+            body: JSON.stringify({ orderId: data.orderId }),
+          }).catch(() => {});
           setError(response.error?.description || 'Payment was unsuccessful. Please try again.');
           setPlacing(false);
         });
@@ -407,7 +415,7 @@ export default function CheckoutPage() {
   ];
 
   return (
-    <div className="section-padding bg-[#fffdf2] min-h-[70vh]">
+    <div className="section-padding bg-white min-h-[70vh]">
       <div className="container-main max-w-4xl mx-auto">
         <h1 className="text-3xl font-bold text-plum-900 mb-8">Checkout</h1>
 

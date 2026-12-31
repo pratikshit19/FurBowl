@@ -85,7 +85,7 @@ export default function MenuSection() {
   };
 
   return (
-    <section id="menu-section" className="py-12 sm:py-16 bg-gradient-to-b from-[#fef8d4]/60 via-[#fffdf5] to-[#fffdf2] relative select-none">
+    <section id="menu-section" className="py-12 sm:py-16 bg-gradient-to-b from-[#f4fafc]/70 via-white to-white relative select-none">
       <div className="container-main max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* ─── Header ─── */}
@@ -127,7 +127,7 @@ export default function MenuSection() {
                   className="flex-1 flex flex-col justify-between focus:outline-none group/link"
                 >
                   {/* Upper Image Area */}
-                  <div className="relative w-full h-[220px] sm:h-[240px] lg:h-[250px] bg-gradient-to-b from-[#fff9db]/75 via-[#fffdf8] to-white flex items-center justify-center overflow-hidden border-b border-plum-900/5">
+                  <div className="relative w-full h-[220px] sm:h-[240px] lg:h-[250px] bg-gradient-to-b from-[#f4fafc] via-white to-white flex items-center justify-center overflow-hidden border-b border-plum-900/5">
                     {/* Top-Left Discount Badge */}
                     <div className="absolute top-2.5 left-2.5 z-20">
                       <span className="text-[10.5px] sm:text-[11px] font-extrabold tracking-wider text-[#003a6c] bg-[#fef08a] border border-[#fde047] px-2.5 py-0.5 rounded-sm shadow-xs uppercase">

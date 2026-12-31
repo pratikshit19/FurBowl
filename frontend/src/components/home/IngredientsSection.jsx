@@ -38,7 +38,7 @@ const TOP_ROW = [
     name: 'Quinoa',
     benefit: 'Protein & fibre',
     image: '/images/ingredients/transparent/quinoa_clean.png',
-    blobColor: '#fef9c3',
+    blobColor: '#e6f5fa',
     blobRadius: '47% 53% 50% 50% / 52% 48% 52% 48%',
     anim: 'floatWobble1',
     duration: '4.9s',
@@ -80,7 +80,7 @@ const BOTTOM_ROW = [
     name: 'Egg',
     benefit: 'Complete protein',
     image: '/images/ingredients/transparent/egg_solid.png',
-    blobColor: '#fef9c3',
+    blobColor: '#e6f5fa',
     blobRadius: '48% 52% 46% 54% / 50% 50% 50% 50%',
     anim: 'floatWobble1',
     duration: '4.2s',
@@ -465,15 +465,15 @@ export default function IngredientsSection() {
       id="ingredients-section"
       className="scroll-mt-20 relative overflow-hidden"
     >
-      {/* ─── Warm Butter-Cream Canvas ─────────────────────────────────── */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#fffdf4] via-[#fef9db]/65 to-[#fffef9]" />
+      {/* ─── Clean White Canvas ─────────────────────────────────── */}
+      <div className="absolute inset-0 bg-gradient-to-b from-white via-[#f4fafc]/55 to-white" />
 
       {/* ─── Decorative Corner Blobs & Curves (Static, No Scroll Shift) ─── */}
-      <div className="absolute -top-12 -left-12 w-40 h-40 sm:w-56 sm:h-56 rounded-full bg-[#fef08a]/40 blur-sm pointer-events-none" />
-      <div className="absolute -top-10 -right-10 w-36 h-36 sm:w-52 sm:h-52 rounded-full bg-[#15aec0]/20 blur-sm pointer-events-none" />
+      <div className="absolute -top-12 -left-12 w-40 h-40 sm:w-56 sm:h-56 rounded-full bg-[#e6f5fa]/65 blur-sm pointer-events-none" />
+      <div className="absolute -top-10 -right-10 w-36 h-36 sm:w-52 sm:h-52 rounded-full bg-[#15aec0]/15 blur-sm pointer-events-none" />
 
-      {/* Bottom-left soft yellow & teal curve behind dog */}
-      <div className="hidden sm:block absolute -bottom-14 -left-14 w-64 h-64 md:w-88 md:h-88 lg:w-110 lg:h-110 rounded-full bg-[#fef08a]/35 pointer-events-none" />
+      {/* Bottom-left soft ice-blue curve behind dog */}
+      <div className="hidden sm:block absolute -bottom-14 -left-14 w-64 h-64 md:w-88 md:h-88 lg:w-110 lg:h-110 rounded-full bg-[#e6f5fa]/60 pointer-events-none" />
 
       {/* ─── Decorative Paw Print ─────────────────────────────────────── */}
       <div className="absolute top-[12%] right-[5%] text-[#98d5e7] text-5xl sm:text-6xl md:text-7xl lg:text-8xl opacity-45 rotate-12 pointer-events-none select-none">

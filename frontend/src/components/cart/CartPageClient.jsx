@@ -5,6 +5,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ShoppingCart, Lock, Truck, RotateCcw, ArrowLeft, ArrowRight } from 'lucide-react';
 import useCartStore from '@/store/cartStore';
+import useSettingsStore from '@/store/settingsStore';
+import { apiFetch } from '@/lib/api';
 import { formatPrice } from '@/lib/constants';
 
 function CartItem({ item }) {
@@ -84,18 +86,14 @@ function CouponInput() {
     if (!code.trim()) return;
     setLoading(true); setError('');
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/cart/apply-coupon`, {
+      const data = await apiFetch('/cart/apply-coupon', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ code: code.trim().toUpperCase() }),
-        credentials: 'include',
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Invalid coupon');
       setCoupon(data.coupon);
       setCode('');
     } catch (e) {
-      setError(e.message);
+      setError(e.message || 'Invalid coupon');
     } finally {
       setLoading(false);
     }
@@ -186,14 +184,24 @@ export default function CartPage() {
     );
   }
 
+  const { settings, fetchSettings } = useSettingsStore();
+
+  useEffect(() => {
+    fetchSettings();
+  }, [fetchSettings]);
+
   const subtotal = getSubtotal();
   const discount = getDiscount();
-  const shipping = getShipping();
-  const total = getTotal();
+  const fee = Number.isFinite(Number(settings.flatShippingFee)) ? Math.max(0, Number(settings.flatShippingFee)) : 0;
+  const threshold = Number.isFinite(Number(settings.freeShippingThreshold))
+    ? Math.max(0, Number(settings.freeShippingThreshold))
+    : 0;
+  const shipping = settings.freeShippingEnabled !== false && subtotal >= threshold ? 0 : fee;
+  const total = Math.max(0, subtotal - discount + shipping);
   const itemCount = getItemCount();
 
   return (
-    <div className="section-padding bg-[#fffdf2] min-h-[70vh]">
+    <div className="section-padding bg-white min-h-[70vh]">
       <div className="container-main max-w-5xl mx-auto">
         <h1 className="text-3xl font-bold text-plum-900 mb-8">
           Shopping Cart <span className="text-plum-900/50 text-xl font-normal">({itemCount} {itemCount === 1 ? 'item' : 'items'})</span>
@@ -230,17 +238,11 @@ export default function CartPage() {
                   </div>
                 )}
                 <div className="flex justify-between text-plum-900/70 font-medium">
-                  <span>Estimated Shipping</span>
+                  <span>Shipping</span>
                   <span className={shipping === 0 ? 'text-emerald-600 font-bold' : 'text-plum-900 font-bold'}>
                     {shipping === 0 ? 'FREE' : formatPrice(shipping)}
                   </span>
                 </div>
-
-                {shipping > 0 && (
-                  <div className="text-xs text-plum-900/70 bg-cream-100 rounded-md px-3.5 py-2.5 font-medium border border-plum-900/5">
-                    Add <span className="font-bold text-teal-800">{formatPrice(499 - subtotal)}</span> more to qualify for <span className="font-bold text-emerald-600">Free Shipping</span>
-                  </div>
-                )}
 
                 <div className="border-t border-plum-900/10 pt-4 flex justify-between text-lg font-extrabold text-plum-900">
                   <span>Total</span>

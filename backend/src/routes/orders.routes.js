@@ -2,123 +2,143 @@ import { Router } from 'express';
 import prisma from '../config/database.js';
 import { authenticate } from '../middleware/auth.js';
 import { createOrderFromItems, computeAndSyncUserOrderStats } from '../services/orders.js';
+import { sendOrderConfirmationEmail } from '../utils/email.js';
 
 const router = Router();
 
 function buildTrackingTimeline(order) {
   const createdAt = order.createdAt ? new Date(order.createdAt) : new Date();
-  const status = (order.fulfillmentStatus || 'PROCESSING').toUpperCase();
+  const updatedAt = order.updatedAt ? new Date(order.updatedAt) : createdAt;
+  const status = (order.fulfillmentStatus || 'PENDING').toUpperCase();
+  const fmt = (d) => d.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
 
-  // Timeline checkpoints
-  const step1Time = new Date(createdAt.getTime()).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
-  const step2Time = new Date(createdAt.getTime() + 4 * 3600000).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
-  const step3Time = new Date(createdAt.getTime() + 12 * 3600000).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
-  const step4Time = new Date(createdAt.getTime() + 24 * 3600000).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
-  const step5Time = new Date(createdAt.getTime() + 36 * 3600000).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+  if (status === 'CANCELLED' || status === 'RETURNED') {
+    const label = status === 'CANCELLED' ? 'Order Cancelled' : 'Order Returned';
+    return {
+      carrier: order.trackingNumber ? 'Cold-Chain Courier' : null,
+      trackingNumber: order.trackingNumber || null,
+      trackingUrl: order.trackingUrl || null,
+      currentStep: 1,
+      statusText: label,
+      isCancelled: status === 'CANCELLED',
+      isReturned: status === 'RETURNED',
+      timeline: [
+        {
+          step: 1,
+          title: 'Order Placed',
+          description: 'Your order was received by Praso.',
+          timestamp: fmt(createdAt),
+          completed: true,
+          current: false,
+        },
+        {
+          step: 2,
+          title: label,
+          description:
+            status === 'CANCELLED'
+              ? 'This order was cancelled and any reserved items were released.'
+              : 'This shipment was marked as returned.',
+          timestamp: fmt(updatedAt),
+          completed: true,
+          current: true,
+        },
+      ],
+    };
+  }
 
   let currentStep = 1;
-  if (status === 'DELIVERED') currentStep = 5;
-  else if (status === 'OUT_FOR_DELIVERY') currentStep = 4;
-  else if (status === 'SHIPPED') currentStep = 3;
-  else if (status === 'PROCESSING') currentStep = 2;
+  let statusText = 'Order Received';
+  if (status === 'DELIVERED') {
+    currentStep = 5;
+    statusText = 'Delivered Fresh';
+  } else if (status === 'OUT_FOR_DELIVERY') {
+    currentStep = 4;
+    statusText = 'Out for Delivery';
+  } else if (status === 'SHIPPED') {
+    currentStep = 3;
+    statusText = 'Dispatched / In Transit';
+  } else if (status === 'PROCESSING') {
+    currentStep = 2;
+    statusText = 'Preparing Fresh in Kitchen';
+  }
 
   const timeline = [
     {
       step: 1,
       title: 'Order Confirmed',
-      description: 'Your fresh meal recipe order was received and verified.',
-      timestamp: step1Time,
+      description: 'Your fresh meal order was received and confirmed.',
+      timestamp: fmt(createdAt),
       completed: currentStep >= 1,
       current: currentStep === 1,
     },
     {
       step: 2,
       title: 'Chef-Cooked in Certified Kitchen',
-      description: 'Human-grade whole proteins & fresh veggies gently cooked at 90°C.',
-      timestamp: currentStep >= 2 ? step2Time : 'Estimated: in 4–6 hrs',
+      description: 'Human-grade whole proteins & fresh veggies gently steam-cooked.',
+      timestamp: currentStep === 2 ? fmt(updatedAt) : currentStep > 2 ? 'Completed' : 'Next stage',
       completed: currentStep >= 2,
       current: currentStep === 2,
     },
     {
       step: 3,
-      title: 'Cold-Chain Insulated & Packed',
-      description: 'Vacuum-sealed pouches packed with food-grade dry ice in thermal coolers.',
-      timestamp: currentStep >= 3 ? step3Time : 'Estimated: within 12 hrs',
+      title: 'Cold-Chain Packed & Dispatched',
+      description: 'Sealed pouches packed with thermal insulation and handed to courier.',
+      timestamp: currentStep === 3 ? fmt(updatedAt) : currentStep > 3 ? 'Completed' : 'Upcoming',
       completed: currentStep >= 3,
       current: currentStep === 3,
     },
     {
       step: 4,
-      title: 'Dispatched with Thermal Express',
-      description: 'In transit via temperature-controlled express logistics.',
-      timestamp: currentStep >= 4 ? step4Time : 'Estimated: next morning',
+      title: 'Out for Delivery',
+      description: 'With local delivery partner heading to your address.',
+      timestamp: currentStep === 4 ? fmt(updatedAt) : currentStep > 4 ? 'Completed' : 'Upcoming',
       completed: currentStep >= 4,
       current: currentStep === 4,
     },
     {
       step: 5,
       title: 'Delivered Fresh to Your Doorstep',
-      description: 'Meals delivered chilled and ready to serve or store.',
-      timestamp: currentStep >= 5 ? step5Time : 'Estimated delivery in 24–48 hrs',
+      description: 'Fresh bowl meals delivered ready to serve or refrigerate.',
+      timestamp: currentStep === 5 ? fmt(updatedAt) : 'Estimated 24–48 hrs after dispatch',
       completed: currentStep >= 5,
       current: currentStep === 5,
     },
   ];
 
   return {
-    carrier: 'BlueDart Air Express / Cold Logistics',
-    trackingNumber: order.trackingNumber || `BLU-${(order.orderNumber || '').replace(/\D/g, '').padEnd(8, '4291')}`,
-    trackingUrl: order.trackingUrl || `https://www.bluedart.com/tracking?track=${order.trackingNumber || 'BLU-882910'}`,
+    carrier: order.trackingNumber ? 'Cold-Chain Courier Partner' : 'Praso Fresh Kitchen Dispatch',
+    trackingNumber: order.trackingNumber || null,
+    trackingUrl: order.trackingUrl || null,
     currentStep,
-    statusText: status === 'DELIVERED' ? 'Delivered' : status === 'SHIPPED' ? 'Out for Delivery / In Transit' : 'Freshly Preparing in Kitchen',
+    statusText,
     timeline,
   };
 }
 
-function generateMockTracking(orderNum) {
-  const now = new Date();
-  const cleanNum = orderNum.toUpperCase().startsWith('FB-') ? orderNum.toUpperCase() : `FB-${orderNum.toUpperCase()}`;
-
-  const mockOrder = {
-    id: `mock-${Date.now()}`,
-    orderNumber: cleanNum,
-    createdAt: new Date(now.getTime() - 14 * 3600000).toISOString(),
-    fulfillmentStatus: 'SHIPPED',
-    paymentStatus: 'PAID',
-    paymentMethod: 'ONLINE',
-    subtotal: 1349,
-    discountAmount: 0,
-    shippingAmount: 0,
-    total: 1349,
-    items: [
-      {
-        id: 'item-1',
-        productNameSnapshot: 'Chicken & Vegetables (Pack of 7)',
-        variantNameSnapshot: 'Pack of 7 (7 × 100g)',
-        priceSnapshot: 699,
-        quantity: 1,
-      },
-      {
-        id: 'item-2',
-        productNameSnapshot: 'Paneer & Vegetables (Pack of 7)',
-        variantNameSnapshot: 'Pack of 7 (7 × 100g)',
-        priceSnapshot: 650,
-        quantity: 1,
-      },
-    ],
-    shippingAddressSnapshot: {
-      fullName: 'Praso Pet Parent',
-      phone: '+91 98765 43210',
-      addressLine1: 'Flat 402, Sunshine Heights',
-      city: 'Gurugram',
-      state: 'Haryana',
-      pincode: '122002',
-    },
-  };
-
+function formatPublicTrackedOrder(order) {
   return {
-    order: mockOrder,
-    tracking: buildTrackingTimeline(mockOrder),
+    id: order.id,
+    orderNumber: order.orderNumber,
+    createdAt: order.createdAt,
+    updatedAt: order.updatedAt,
+    fulfillmentStatus: order.fulfillmentStatus,
+    paymentStatus: order.paymentStatus,
+    paymentMethod: order.paymentMethod,
+    subtotal: Number(order.subtotal),
+    discountAmount: Number(order.discountAmount),
+    shippingAmount: Number(order.shippingAmount),
+    total: Number(order.total),
+    trackingNumber: order.trackingNumber || null,
+    trackingUrl: order.trackingUrl || null,
+    items: (order.items || []).map((it) => ({
+      id: it.id,
+      productNameSnapshot: it.productNameSnapshot,
+      variantNameSnapshot: it.variantNameSnapshot,
+      priceSnapshot: Number(it.priceSnapshot),
+      quantity: it.quantity,
+      total: Number(it.total),
+    })),
+    shippingAddressSnapshot: order.shippingAddressSnapshot || order.shippingAddress || null,
   };
 }
 
@@ -130,7 +150,7 @@ router.post('/track', async (req, res, next) => {
       return res.status(400).json({ error: 'Please enter your Order Number or Phone / Email.' });
     }
 
-    const cleanOrderNumber = (orderNumber || '').trim().toUpperCase();
+    const cleanOrderNumber = (orderNumber || '').trim().replace(/^#/, '').toUpperCase();
     const cleanContact = (phoneOrEmail || '').trim().toLowerCase();
 
     let order = null;
@@ -140,10 +160,9 @@ router.post('/track', async (req, res, next) => {
           OR: [
             { orderNumber: cleanOrderNumber },
             { orderNumber: { contains: cleanOrderNumber, mode: 'insensitive' } },
-            { id: cleanOrderNumber },
           ],
         },
-        include: { items: true, user: true, shippingAddress: true },
+        include: { items: true, shippingAddress: true },
       });
     }
 
@@ -158,17 +177,18 @@ router.post('/track', async (req, res, next) => {
           ],
         },
         orderBy: { createdAt: 'desc' },
-        include: { items: true, user: true, shippingAddress: true },
+        include: { items: true, shippingAddress: true },
       });
     }
 
-    if (order) {
-      const tracking = buildTrackingTimeline(order);
-      return res.json({ order, tracking });
+    if (!order) {
+      return res.status(404).json({
+        error: 'No order found matching those details. Please double-check your Order Number, mobile number, or email.',
+      });
     }
 
-    // Demo / fallback support so testing is always graceful
-    return res.json(generateMockTracking(cleanOrderNumber || 'FB-884210'));
+    const tracking = buildTrackingTimeline(order);
+    return res.json({ order: formatPublicTrackedOrder(order), tracking });
   } catch (error) {
     next(error);
   }
@@ -176,24 +196,23 @@ router.post('/track', async (req, res, next) => {
 
 router.get('/track/:orderNumber', async (req, res, next) => {
   try {
-    const cleanOrderNumber = (req.params.orderNumber || '').trim().toUpperCase();
+    const cleanOrderNumber = (req.params.orderNumber || '').trim().replace(/^#/, '').toUpperCase();
     const order = await prisma.order.findFirst({
       where: {
         OR: [
           { orderNumber: cleanOrderNumber },
           { orderNumber: { contains: cleanOrderNumber, mode: 'insensitive' } },
-          { id: cleanOrderNumber },
         ],
       },
-      include: { items: true, user: true, shippingAddress: true },
+      include: { items: true, shippingAddress: true },
     });
 
-    if (order) {
-      const tracking = buildTrackingTimeline(order);
-      return res.json({ order, tracking });
+    if (!order) {
+      return res.status(404).json({ error: 'Order not found.' });
     }
 
-    return res.json(generateMockTracking(cleanOrderNumber));
+    const tracking = buildTrackingTimeline(order);
+    return res.json({ order: formatPublicTrackedOrder(order), tracking });
   } catch (error) {
     next(error);
   }
@@ -212,6 +231,16 @@ router.post('/', authenticate, async (req, res, next) => {
     const { items, address, couponCode, paymentMethod } = req.body;
     if (paymentMethod !== 'COD') return res.status(400).json({ error: 'Use the online payment endpoint for card, UPI, and wallet payments.' });
     const order = await createOrderFromItems({ userId: req.userId, items, address, couponCode, paymentMethod });
+
+    if (req.userId) {
+      prisma.user.findUnique({ where: { id: req.userId }, select: { email: true } })
+        .then((u) => {
+          const to = u?.email || order.guestEmail || address?.email;
+          if (to) return sendOrderConfirmationEmail(to, order);
+        })
+        .catch(() => {});
+    }
+
     res.status(201).json({ orderNumber: order.orderNumber, orderId: order.id, total: Number(order.total) });
   } catch (error) { next(error); }
 });

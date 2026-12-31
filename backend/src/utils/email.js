@@ -3,6 +3,14 @@ import nodemailer from 'nodemailer';
 const SMTP_TIMEOUT_MS = 8000;
 const RESEND_TIMEOUT_MS = 10000;
 
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 function buildOtpEmailContent(otp, purpose = 'login') {
   const isReset = purpose === 'reset';
   const subject = isReset
@@ -139,18 +147,10 @@ async function getSmtpTransporter() {
   }
 }
 
-/**
- * Send an OTP email to the given address.
- * @param {string} to  - recipient email
- * @param {string} otp - 6-digit OTP code
- * @param {'login'|'reset'} [purpose='login'] - OTP purpose
- * @returns {Promise<{ success: boolean, error?: string, previewUrl?: string | null }>}
- */
-export async function sendOtpEmail(to, otp, purpose = 'login') {
-  const { subject, text, html } = buildOtpEmailContent(otp, purpose);
+/** Shared email dispatcher preferring Resend HTTPS API with Gmail SMTP fallback. */
+async function dispatchEmail({ to, subject, text, html, logLabel = 'Email' }) {
   const replyToAddress = process.env.SUPPORT_EMAIL || 'support.praso@gmail.com';
 
-  // 1. Prefer HTTPS email API (Resend) when configured — never blocked by Render SMTP restrictions
   const resendResult = await sendViaResend({
     to,
     subject,
@@ -160,13 +160,12 @@ export async function sendOtpEmail(to, otp, purpose = 'login') {
   });
   if (resendResult.attempted) {
     if (resendResult.success) {
-      console.log(`  ✅ OTP email sent via Resend to ${to}`);
+      console.log(`  ✅ ${logLabel} sent via Resend to ${to}`);
       return { success: true, previewUrl: null };
     }
-    console.warn('Resend send failed, falling back to SMTP:', resendResult.error);
+    console.warn(`Resend send failed for ${logLabel}, falling back to SMTP:`, resendResult.error);
   }
 
-  // 2. Fallback to Gmail SMTP (or Ethereal in non-production)
   const transporter = await getSmtpTransporter();
   if (!transporter) {
     return {
@@ -190,9 +189,9 @@ export async function sendOtpEmail(to, otp, purpose = 'login') {
 
     const previewUrl = nodemailer.getTestMessageUrl(info);
     if (previewUrl) {
-      console.log(`\n  📧 [DEV] Email preview URL: ${previewUrl}\n`);
+      console.log(`\n  📧 [DEV] ${logLabel} preview URL: ${previewUrl}\n`);
     } else {
-      console.log(`  ✅ OTP email sent via SMTP to ${to}`);
+      console.log(`  ✅ ${logLabel} sent via SMTP to ${to}`);
     }
 
     return { success: true, previewUrl: previewUrl || null };
@@ -204,8 +203,111 @@ export async function sendOtpEmail(to, otp, purpose = 'login') {
         `Email SMTP network failure (${msg}). Cloud hosts like Render Free Tier block outbound SMTP ports 465/587 — set RESEND_API_KEY to send via HTTPS.`
       );
     } else {
-      console.error('Email send error:', msg);
+      console.error(`${logLabel} send error:`, msg);
     }
     return { success: false, error: msg };
   }
+}
+
+/**
+ * Send an OTP email to the given address.
+ * @param {string} to  - recipient email
+ * @param {string} otp - 6-digit OTP code
+ * @param {'login'|'reset'} [purpose='login'] - OTP purpose
+ * @returns {Promise<{ success: boolean, error?: string, previewUrl?: string | null }>}
+ */
+export async function sendOtpEmail(to, otp, purpose = 'login') {
+  const { subject, text, html } = buildOtpEmailContent(otp, purpose);
+  return dispatchEmail({ to, subject, text, html, logLabel: 'OTP email' });
+}
+
+/**
+ * Send a Praso order confirmation email after COD placement or successful Razorpay payment.
+ */
+export async function sendOrderConfirmationEmail(to, order) {
+  if (!to || !order?.orderNumber) return { success: false, error: 'Missing recipient or order' };
+
+  const siteUrl = (process.env.FRONTEND_URL || 'https://praso.in').replace(/\/+$/, '');
+  const trackUrl = `${siteUrl}/track-order?order=${encodeURIComponent(order.orderNumber)}`;
+  const items = Array.isArray(order.items) ? order.items : [];
+  const addr = order.shippingAddressSnapshot || {};
+
+  const itemsText = items
+    .map((i) => `- ${i.productNameSnapshot} (${i.variantNameSnapshot}) x ${i.quantity} = Rs. ${Number(i.total || 0)}`)
+    .join('\n');
+
+  const itemsHtml = items
+    .map(
+      (i) => `
+      <tr>
+        <td style="padding:10px 0;border-bottom:1px solid #e6f5fa;font-size:13px;color:#003a6c;">
+          <strong>${escapeHtml(i.productNameSnapshot)}</strong><br/>
+          <span style="font-size:11px;opacity:0.7;">${escapeHtml(i.variantNameSnapshot)} × ${Number(i.quantity)}</span>
+        </td>
+        <td align="right" style="padding:10px 0;border-bottom:1px solid #e6f5fa;font-size:13px;font-weight:700;color:#003a6c;white-space:nowrap;">
+          ₹${Number(i.total || 0).toLocaleString('en-IN')}
+        </td>
+      </tr>`
+    )
+    .join('');
+
+  const totalFmt = Number(order.total || 0).toLocaleString('en-IN');
+  const subject = `Order Confirmed #${order.orderNumber} — Praso Fresh Dog Food`;
+  const text = `Thank you for your Praso order!\n\nOrder Number: #${order.orderNumber}\nPayment: ${order.paymentMethod} (${order.paymentStatus})\n\nItems:\n${itemsText}\n\nTotal: Rs. ${totalFmt}\n\nTrack your order live: ${trackUrl}\n\n– Praso Team`;
+
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/></head>
+<body style="margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#fffdf2;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#fffdf2;padding:36px 16px;">
+    <tr><td align="center">
+      <table width="540" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #d9eff5;box-shadow:0 4px 20px rgba(0,58,108,0.08);max-width:540px;width:100%;">
+        <tr>
+          <td style="background:#0180a1;padding:26px 32px;text-align:center;">
+            <p style="margin:0;color:#ffffff;font-size:22px;font-weight:800;">Praso</p>
+            <p style="margin:4px 0 0;color:#fef08a;font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;">Order Confirmed</p>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:28px 32px;">
+            <p style="margin:0 0 6px;font-size:19px;font-weight:800;color:#003a6c;">Thank you${addr.fullName ? `, ${escapeHtml(addr.fullName)}` : ''}!</p>
+            <p style="margin:0 0 18px;font-size:13px;color:#003a6c;opacity:0.75;line-height:1.5;">
+              We've received order <strong>#${escapeHtml(order.orderNumber)}</strong> and queued it for fresh small-batch preparation.
+            </p>
+            <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:16px;">
+              ${itemsHtml}
+            </table>
+            <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4fafc;border-radius:10px;padding:12px 14px;margin-bottom:20px;">
+              <tr>
+                <td style="font-size:12px;color:#003a6c;">Subtotal</td>
+                <td align="right" style="font-size:12px;color:#003a6c;">₹${Number(order.subtotal || 0).toLocaleString('en-IN')}</td>
+              </tr>
+              ${Number(order.discountAmount || 0) > 0 ? `<tr><td style="font-size:12px;color:#047857;padding-top:4px;">Discount</td><td align="right" style="font-size:12px;color:#047857;padding-top:4px;">-₹${Number(order.discountAmount).toLocaleString('en-IN')}</td></tr>` : ''}
+              <tr>
+                <td style="font-size:12px;color:#003a6c;padding-top:4px;">Shipping</td>
+                <td align="right" style="font-size:12px;color:#003a6c;padding-top:4px;">${Number(order.shippingAmount || 0) === 0 ? 'FREE' : `₹${Number(order.shippingAmount).toLocaleString('en-IN')}`}</td>
+              </tr>
+              <tr>
+                <td style="font-size:15px;font-weight:800;color:#003a6c;padding-top:8px;border-top:1px solid #d9eff5;">Total (${escapeHtml(order.paymentMethod)})</td>
+                <td align="right" style="font-size:15px;font-weight:800;color:#0180a1;padding-top:8px;border-top:1px solid #d9eff5;">₹${totalFmt}</td>
+              </tr>
+            </table>
+            ${addr.addressLine1 ? `<p style="margin:0 0 20px;font-size:12px;color:#003a6c;opacity:0.8;line-height:1.5;"><strong>Delivering to:</strong> ${escapeHtml(addr.fullName || '')}, ${escapeHtml(addr.addressLine1)}${addr.city ? `, ${escapeHtml(addr.city)}` : ''}${addr.state ? `, ${escapeHtml(addr.state)}` : ''} ${escapeHtml(addr.pincode || '')}</p>` : ''}
+            <div style="text-align:center;">
+              <a href="${trackUrl}" style="display:inline-block;background:#0180a1;color:#ffffff;text-decoration:none;font-size:13px;font-weight:700;padding:12px 24px;border-radius:10px;">Track Your Order Live →</a>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td style="background:#f4fafc;border-top:1px solid #e6f5fa;padding:14px 32px;text-align:center;">
+            <p style="margin:0;font-size:11px;color:#003a6c;opacity:0.65;">© ${new Date().getFullYear()} Praso · Questions? Reply to support.praso@gmail.com</p>
+          </td>
+        </tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`;
+
+  return dispatchEmail({ to, subject, text, html, logLabel: `Order confirmation (${order.orderNumber})` });
 }

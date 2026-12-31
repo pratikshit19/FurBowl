@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import prisma from '../config/database.js';
 import { authenticate, requireAdmin } from '../middleware/auth.js';
+import { restoreOrderStockAndCoupon } from '../services/orders.js';
 
 const router = Router();
 
@@ -30,8 +31,8 @@ async function ensureStoreSettingsTable() {
       "whatsapp_number" TEXT NOT NULL DEFAULT '918076400762',
       "announcement_text" TEXT NOT NULL DEFAULT 'Free Shipping available',
       "free_shipping_enabled" BOOLEAN NOT NULL DEFAULT true,
-      "free_shipping_threshold" DECIMAL(10,2) NOT NULL DEFAULT 499,
-      "flat_shipping_fee" DECIMAL(10,2) NOT NULL DEFAULT 49,
+      "free_shipping_threshold" DECIMAL(10,2) NOT NULL DEFAULT 0,
+      "flat_shipping_fee" DECIMAL(10,2) NOT NULL DEFAULT 0,
       "cod_enabled" BOOLEAN NOT NULL DEFAULT true,
       "razorpay_enabled" BOOLEAN NOT NULL DEFAULT true,
       "gst_number" TEXT,
@@ -770,6 +771,14 @@ router.patch('/orders/:id', async (req, res, next) => {
   try {
     const { id } = req.params;
     const { fulfillmentStatus, paymentStatus, trackingNumber, trackingUrl, notes } = req.body;
+    const existing = await prisma.order.findUnique({
+      where: { id },
+      include: { items: true },
+    });
+    if (!existing) {
+      return res.status(404).json({ error: 'Order not found.' });
+    }
+
     const data = {};
     if (fulfillmentStatus !== undefined) data.fulfillmentStatus = fulfillmentStatus;
     if (paymentStatus !== undefined) data.paymentStatus = paymentStatus;
@@ -777,13 +786,21 @@ router.patch('/orders/:id', async (req, res, next) => {
     if (trackingUrl !== undefined) data.trackingUrl = trackingUrl || null;
     if (notes !== undefined) data.notes = notes || null;
 
-    const updated = await prisma.order.update({
-      where: { id },
-      data,
-      include: {
-        user: { select: { id: true, name: true, email: true, phone: true } },
-        items: true,
-      },
+    const transitioningToCancelled =
+      fulfillmentStatus === 'CANCELLED' && existing.fulfillmentStatus !== 'CANCELLED';
+
+    const updated = await prisma.$transaction(async (tx) => {
+      if (transitioningToCancelled) {
+        await restoreOrderStockAndCoupon(tx, existing);
+      }
+      return tx.order.update({
+        where: { id },
+        data,
+        include: {
+          user: { select: { id: true, name: true, email: true, phone: true } },
+          items: true,
+        },
+      });
     });
     res.json({ order: updated });
   } catch (error) {

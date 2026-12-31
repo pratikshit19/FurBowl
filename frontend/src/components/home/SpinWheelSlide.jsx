@@ -104,8 +104,8 @@ export default function SpinWheelSlide({ onSpinStateChange }) {
           sizes="100vw"
           className="object-cover object-[56%_58%] sm:object-[54%_58%] md:object-[52%_60%] lg:object-[50%_58%]"
         />
-        {/* Subtle left-edge warm cream readability wash on smaller screens so dark navy text stays crisp */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#fff9db]/92 via-[#fffdf2]/60 to-transparent sm:from-[#fff9db]/80 sm:via-[#fffdf2]/30 lg:from-[#fff9db]/55 lg:via-transparent" />
+        {/* Subtle left-edge clean light wash on smaller screens so dark navy text stays crisp */}
+        <div className="absolute inset-0 bg-gradient-to-r from-white/85 via-white/45 to-transparent sm:from-white/70 sm:via-white/25 lg:from-white/45 lg:via-transparent" />
       </div>
 
       {/* ─── 2. INTERACTIVE SPINNING WHEEL (RIGHT STUDIO SPACE, Z-20) ─── */}

@@ -3,7 +3,7 @@ import Image from 'next/image';
 
 export default function AuthLayout({ children }) {
   return (
-    <div className="min-h-screen bg-[#fffdf2] flex flex-col items-center justify-center py-12 px-4">
+    <div className="min-h-screen bg-white flex flex-col items-center justify-center py-12 px-4">
       {/* Logo */}
       <Link href="/" className="mb-8 block">
         <Image

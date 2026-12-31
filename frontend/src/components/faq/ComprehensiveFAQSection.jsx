@@ -142,17 +142,17 @@ export default function ComprehensiveFAQSection() {
   return (
     <section
       id="faq-section"
-      className="py-12 sm:py-16 bg-[#fffdf2] relative overflow-hidden"
+      className="py-12 sm:py-16 bg-white relative overflow-hidden"
       aria-labelledby="faq-section-heading"
     >
       <div className="container-main max-w-5xl mx-auto px-4 sm:px-6">
         {/* Visual Trust Highlights Strip */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-10">
           {[
-            { num: '100%', text: 'Human-Grade Food', bg: 'bg-[#fef9c3] border-[#fde047]' },
+            { num: '100%', text: 'Human-Grade Food', bg: 'bg-[#f4fafc] border-[#98d5e7]' },
             { num: '0%', text: 'Preservatives', bg: 'bg-[#e0f5f9] border-[#98d5e7]' },
             { num: 'No Fridge', text: 'Pantry Friendly', bg: 'bg-white border-[#003a6c]/12' },
-            { num: 'Up to 40%', text: 'Off Value Packs', bg: 'bg-[#fef9c3]/75 border-[#fde047]' },
+            { num: 'Up to 40%', text: 'Off Value Packs', bg: 'bg-[#fef9c3]/50 border-[#fde047]' },
           ].map((pill) => (
             <div
               key={pill.text}
@@ -227,7 +227,7 @@ export default function ComprehensiveFAQSection() {
                     <div className="flex items-center gap-3.5">
                       <div
                         className={`relative w-14 h-14 rounded-2xl overflow-hidden shrink-0 border border-[#003a6c]/10 ${
-                          category.isContain ? 'bg-[#fefce8] p-1' : 'bg-[#f3fafc]'
+                          category.isContain ? 'bg-[#f4fafc] p-1' : 'bg-[#f3fafc]'
                         }`}
                       >
                         <Image
@@ -259,7 +259,7 @@ export default function ComprehensiveFAQSection() {
                         <div
                           key={faq.id}
                           className={`rounded-xl transition-colors duration-200 ${
-                            isOpen ? 'bg-[#fefce8]/75 my-1 px-3' : 'hover:bg-[#fffdf2] px-2'
+                            isOpen ? 'bg-[#f4fafc]/75 my-1 px-3' : 'hover:bg-white px-2'
                           }`}
                         >
                           <button
@@ -308,7 +308,7 @@ export default function ComprehensiveFAQSection() {
         </div>
 
         {/* Playful Help Footer Card */}
-        <div className="mt-10 bg-gradient-to-r from-[#fef9c3] via-[#fffdf2] to-[#e0f5f9] border border-[#fde047] rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left shadow-xs">
+        <div className="mt-10 bg-gradient-to-r from-[#f4fafc] via-white to-[#e0f5f9] border border-[#0180a1]/20 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left shadow-xs">
           <div className="flex items-center gap-4">
             <div className="relative w-14 h-14 rounded-2xl overflow-hidden border-2 border-white shadow-sm hidden sm:block shrink-0">
               <Image src="/images/home/pack/luna.jpg" alt="Happy Praso dog" fill className="object-cover" />

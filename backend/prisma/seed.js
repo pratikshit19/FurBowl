@@ -662,7 +662,7 @@ async function main() {
     },
     {
       question: 'Do you offer free shipping?',
-      answer: 'Yes! We offer free shipping on all orders above ₹499. Orders below ₹499 have a flat shipping fee of ₹49.',
+      answer: 'Yes! We offer free shipping on all orders across India.',
       category: 'Shipping',
       sortOrder: 8,
     },

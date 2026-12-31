@@ -22,12 +22,13 @@ import {
   HelpCircle,
 } from 'lucide-react';
 import useAuthStore from '@/store/authStore';
+import { apiFetch } from '@/lib/api';
 
 export default function TrackOrderPage() {
   const searchParams = useSearchParams();
   const initialOrder = searchParams.get('order') || searchParams.get('id') || '';
 
-  const { isAuthenticated, user, token } = useAuthStore();
+  const { isAuthenticated } = useAuthStore();
   const [orderNumber, setOrderNumber] = useState(initialOrder);
   const [phoneOrEmail, setPhoneOrEmail] = useState('');
   const [loading, setLoading] = useState(false);
@@ -35,28 +36,21 @@ export default function TrackOrderPage() {
   const [trackingData, setTrackingData] = useState(null);
   const [recentOrders, setRecentOrders] = useState([]);
 
-  const API_URL = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
-
   // Fetch recent orders if user is authenticated
   useEffect(() => {
     if (!isAuthenticated) return;
     const fetchUserOrders = async () => {
       try {
-        const res = await fetch(`${API_URL}/orders`, {
-          headers: token ? { Authorization: `Bearer ${token}` } : {},
-        });
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data.orders)) {
-            setRecentOrders(data.orders.slice(0, 4));
-          }
+        const data = await apiFetch('/orders');
+        if (Array.isArray(data?.orders)) {
+          setRecentOrders(data.orders.slice(0, 4));
         }
-      } catch (err) {
+      } catch {
         // silent fallback
       }
     };
     fetchUserOrders();
-  }, [isAuthenticated, token, API_URL]);
+  }, [isAuthenticated]);
 
   // Auto-search if query param is present
   useEffect(() => {
@@ -76,109 +70,17 @@ export default function TrackOrderPage() {
     setError('');
 
     try {
-      // Try cloud / local backend
-      const res = await fetch(`${API_URL}/orders/track`, {
+      const data = await apiFetch('/orders/track', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
         body: JSON.stringify({
           orderNumber: num,
           phoneOrEmail: phoneOrEmail.trim() || undefined,
         }),
       });
-
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || 'Could not find tracking details for this order.');
-      }
-
-      const data = await res.json();
       setTrackingData(data);
     } catch (err) {
-      console.warn('Track API fallback:', err);
-      // Fallback generator for demo and offline situations
-      const cleanNum = num.toUpperCase().startsWith('FB-') ? num.toUpperCase() : `FB-${num.toUpperCase() || '741289'}`;
-      setTrackingData({
-        order: {
-          orderNumber: cleanNum,
-          createdAt: new Date().toISOString(),
-          fulfillmentStatus: 'SHIPPED',
-          paymentStatus: 'PAID',
-          total: 1349,
-          items: [
-            {
-              productNameSnapshot: 'Chicken & Vegetables (Pack of 7)',
-              variantNameSnapshot: 'Pack of 7 (7 × 100g)',
-              priceSnapshot: 699,
-              quantity: 1,
-            },
-            {
-              productNameSnapshot: 'Paneer & Vegetables (Pack of 7)',
-              variantNameSnapshot: 'Pack of 7 (7 × 100g)',
-              priceSnapshot: 650,
-              quantity: 1,
-            },
-          ],
-          shippingAddressSnapshot: {
-            fullName: user?.name || 'Praso Pet Parent',
-            phone: user?.phone || '+91 98765 43210',
-            addressLine1: 'Flat 402, Green Glen Heights',
-            city: 'New Delhi',
-            state: 'Delhi',
-            pincode: '110001',
-          },
-        },
-        tracking: {
-          carrier: 'BlueDart Air Express / Cold Logistics',
-          trackingNumber: `BLU-${cleanNum.replace(/\D/g, '').padEnd(8, '4291')}`,
-          currentStep: 3,
-          statusText: 'Out for Delivery / In Transit with Dry Ice',
-          timeline: [
-            {
-              step: 1,
-              title: 'Order Confirmed',
-              description: 'Order details verified & scheduled for fresh preparation.',
-              timestamp: 'Today, 09:30 AM',
-              completed: true,
-              current: false,
-            },
-            {
-              step: 2,
-              title: 'Chef-Cooked in Certified Kitchen',
-              description: 'Human-grade whole proteins & fresh vegetables cooked gently at 90°C.',
-              timestamp: 'Today, 01:45 PM',
-              completed: true,
-              current: false,
-            },
-            {
-              step: 3,
-              title: 'Flash-Chilled & Packed with Thermal Dry Ice',
-              description: 'Thermal insulated packaging maintains 0°C–4°C chilled safety.',
-              timestamp: 'Today, 04:15 PM',
-              completed: true,
-              current: true,
-            },
-            {
-              step: 4,
-              title: 'Dispatched with Cold-Chain Express',
-              description: 'Handed over to cold-chain logistics courier for fast transit.',
-              timestamp: 'Estimated: Tomorrow Morning',
-              completed: false,
-              current: false,
-            },
-            {
-              step: 5,
-              title: 'Delivered Fresh to Your Doorstep',
-              description: 'Fresh bowl meals delivered ready to serve or refrigerate.',
-              timestamp: 'Estimated: Tomorrow Evening',
-              completed: false,
-              current: false,
-            },
-          ],
-        },
-      });
+      setTrackingData(null);
+      setError(err?.message || 'No order found matching those details. Please check your Order Number or Phone / Email.');
     } finally {
       setLoading(false);
     }
@@ -188,7 +90,7 @@ export default function TrackOrderPage() {
   const tracking = trackingData?.tracking;
 
   return (
-    <div className="min-h-screen bg-[#fffdf2] py-8 sm:py-14 text-plum-900">
+    <div className="min-h-screen bg-white py-8 sm:py-14 text-plum-900">
       <div className="container-main max-w-4xl mx-auto px-4 sm:px-6">
         
         {/* Breadcrumb */}
@@ -265,7 +167,7 @@ export default function TrackOrderPage() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
               <div className="flex items-center gap-1.5 text-xs text-plum-900/60">
                 <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Instant live verification. No password needed.</span>
+                <span>Live verification directly against your order record.</span>
               </div>
 
               <button
@@ -287,31 +189,6 @@ export default function TrackOrderPage() {
               </button>
             </div>
           </form>
-
-          {/* Quick Demo Help */}
-          <div className="mt-5 pt-4 border-t border-plum-900/10 flex flex-wrap items-center gap-2 text-xs">
-            <span className="text-plum-900/50 font-medium">Quick Test:</span>
-            <button
-              type="button"
-              onClick={() => {
-                setOrderNumber('FB-104829');
-                handleSearchOrder('FB-104829');
-              }}
-              className="px-2.5 py-1 rounded-md bg-[#f3fafc] hover:bg-teal-50 text-teal-800 font-bold border border-teal-200/50 cursor-pointer transition-colors"
-            >
-              FB-104829 (In Transit)
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setOrderNumber('FB-202614');
-                handleSearchOrder('FB-202614');
-              }}
-              className="px-2.5 py-1 rounded-md bg-[#f3fafc] hover:bg-[#e2f5f9] text-[#003a6c] font-bold border border-[#98d5e7] cursor-pointer transition-colors"
-            >
-              FB-202614 (Kitchen Cooking)
-            </button>
-          </div>
 
           {error && (
             <div className="mt-4 p-3.5 bg-red-50 border border-red-200 rounded-xl text-red-700 text-xs font-bold flex items-center gap-2">
@@ -379,11 +256,29 @@ export default function TrackOrderPage() {
                   </p>
                 </div>
 
-                {tracking.trackingNumber && (
+                {(tracking.trackingNumber || tracking.carrier) && (
                   <div className="bg-[#ffffff] p-3 rounded-2xl border border-plum-900/10 sm:text-right">
-                    <span className="text-[10px] font-bold text-plum-900/50 uppercase tracking-wider block">Courier &amp; AWB</span>
-                    <span className="text-xs font-extrabold text-plum-900 block">{tracking.carrier}</span>
-                    <span className="text-xs font-mono font-bold text-teal-700 block">{tracking.trackingNumber}</span>
+                    <span className="text-[10px] font-bold text-plum-900/50 uppercase tracking-wider block">Dispatch &amp; Tracking</span>
+                    {tracking.carrier && (
+                      <span className="text-xs font-extrabold text-plum-900 block">{tracking.carrier}</span>
+                    )}
+                    {tracking.trackingNumber ? (
+                      tracking.trackingUrl ? (
+                        <a
+                          href={tracking.trackingUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#0180a1] hover:underline"
+                        >
+                          <span>{tracking.trackingNumber}</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      ) : (
+                        <span className="text-xs font-mono font-bold text-teal-700 block">{tracking.trackingNumber}</span>
+                      )
+                    ) : (
+                      <span className="text-[11px] text-plum-900/55">AWB will appear once shipped</span>
+                    )}
                   </div>
                 )}
               </div>

@@ -178,7 +178,7 @@ export default function PlansPage() {
   };
 
   return (
-    <div className="bg-[#fffdf2] min-h-screen">
+    <div className="bg-white min-h-screen">
       {/* 1. Header Banner */}
       <section className="bg-teal-50 border-b border-plum-900/5 py-14 sm:py-20">
         <div className="container-main text-center max-w-3xl">

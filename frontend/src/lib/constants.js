@@ -135,8 +135,8 @@ export const FOOTER_LINKS = {
 
 // ─── Shipping ───────────────────────────────────────────────────────────────
 
-export const FREE_SHIPPING_THRESHOLD = 499;
-export const FLAT_SHIPPING_RATE = 49;
+export const FREE_SHIPPING_THRESHOLD = 0;
+export const FLAT_SHIPPING_RATE = 0;
 
 // ─── Subscription ───────────────────────────────────────────────────────────
 

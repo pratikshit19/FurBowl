@@ -47,7 +47,7 @@ export default function ContactClient() {
   };
 
   return (
-    <div className="section-padding bg-[#fffdf2] min-h-screen py-12 sm:py-16">
+    <div className="section-padding bg-white min-h-screen py-12 sm:py-16">
       <div className="container-main max-w-5xl">
         <div className="text-center mb-10 sm:mb-14">
           <span className="text-[11px] font-bold uppercase tracking-widest text-teal-700 bg-teal-50 px-3.5 py-1 rounded-full border border-teal-200/60 inline-block mb-3">

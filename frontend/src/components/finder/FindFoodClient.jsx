@@ -138,7 +138,7 @@ export default function FindFoodPage() {
   const results = getResults();
 
   return (
-    <div className="pt-8 pb-16 sm:pt-10 sm:pb-20 bg-[#fffdf2] min-h-[78vh]">
+    <div className="pt-8 pb-16 sm:pt-10 sm:pb-20 bg-white min-h-[78vh]">
       <div className="container-main max-w-5xl mx-auto px-4 sm:px-6">
         {/* Soothing Header */}
         <div className="text-center max-w-2xl mx-auto mb-7 sm:mb-9">
@@ -179,7 +179,7 @@ export default function FindFoodPage() {
                       ? 'bg-[#0180a1] text-white shadow-sm'
                       : done
                       ? 'bg-[#fef9c3] border border-[#fde047] text-[#016986]'
-                      : 'bg-white border border-[#0180a1]/20 text-[#016986]/75 hover:bg-[#fefce8]'
+                      : 'bg-white border border-[#0180a1]/20 text-[#016986]/75 hover:bg-[#f4fafc]'
                   }`}
                 >
                   <span
@@ -225,8 +225,8 @@ export default function FindFoodPage() {
                             onClick={() => setSelectedProtein(item.id)}
                             className={`group relative flex flex-col items-center text-center p-4 rounded-2xl border-2 transition-all duration-200 cursor-pointer ${
                               isSelected
-                                ? 'bg-[#fefce8] border-[#0180a1] shadow-md'
-                                : 'bg-[#fffef9] border-[#003a6c]/10 hover:border-[#0180a1]/45 hover:bg-[#fefce8]/50'
+                                ? 'bg-[#f4fafc] border-[#0180a1] shadow-md'
+                                : 'bg-white border-[#003a6c]/10 hover:border-[#0180a1]/45 hover:bg-[#f4fafc]/50'
                             }`}
                           >
                             <div
@@ -303,8 +303,8 @@ export default function FindFoodPage() {
                             onClick={() => setSelectedVibe(vibe.id)}
                             className={`group relative flex items-start gap-3.5 p-4 rounded-2xl border-2 text-left transition-all duration-200 cursor-pointer ${
                               isSelected
-                                ? 'bg-[#fefce8] border-[#0180a1] shadow-md'
-                                : 'bg-[#fffef9] border-[#003a6c]/10 hover:border-[#0180a1]/45'
+                                ? 'bg-[#f4fafc] border-[#0180a1] shadow-md'
+                                : 'bg-white border-[#003a6c]/10 hover:border-[#0180a1]/45'
                             }`}
                           >
                             <div
@@ -348,7 +348,7 @@ export default function FindFoodPage() {
                       <button
                         type="button"
                         onClick={() => setStep(1)}
-                        className="bg-[#fffdf2] border border-[#003a6c]/15 hover:bg-[#fef9c3] text-[#003a6c] font-bold text-sm px-5 py-3.5 rounded-full transition-all inline-flex items-center gap-1.5 cursor-pointer"
+                        className="bg-white border border-[#003a6c]/15 hover:bg-[#fef9c3] text-[#003a6c] font-bold text-sm px-5 py-3.5 rounded-full transition-all inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <ArrowLeft className="w-4 h-4 shrink-0" />
                         <span>Back</span>
@@ -429,7 +429,7 @@ export default function FindFoodPage() {
                 {/* Center Best Match Card */}
                 <div className="lg:col-span-5">
                   {results.topMatch && (
-                    <div className="bg-[#fefce8] rounded-2xl border-2 border-[#0180a1]/35 p-5 shadow-md relative overflow-hidden group hover:border-[#0180a1] transition-all">
+                    <div className="bg-[#f4fafc] rounded-2xl border-2 border-[#0180a1]/35 p-5 shadow-md relative overflow-hidden group hover:border-[#0180a1] transition-all">
                       <div className="flex items-center justify-between mb-3">
                         <span className="bg-[#0180a1] text-white text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider inline-flex items-center gap-1">
                           <Star className="w-3 h-3 fill-[#fef08a] text-[#fef08a] shrink-0" />

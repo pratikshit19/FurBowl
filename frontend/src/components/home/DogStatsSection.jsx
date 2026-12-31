@@ -13,9 +13,9 @@ const STATS = [
     pill: 'REAL WHOLE FOODS',
     icon: ShieldCheck,
     image: '/images/why-furbowl/human-grade.jpg',
-    cardBg: '#fef9c3',
-    borderColor: '#facc15',
-    iconBg: '#fef08a',
+    cardBg: '#f4fafc',
+    borderColor: '#98d5e7',
+    iconBg: '#fef9c3',
     iconColor: '#0180a1',
     numberColor: '#016986',
   },
@@ -41,9 +41,9 @@ const STATS = [
     pill: 'HAPPY TUMMIES!',
     icon: Activity,
     image: '/images/home/pack/luna.jpg',
-    cardBg: '#fefce8',
-    borderColor: '#fde047',
-    iconBg: '#fef9c3',
+    cardBg: '#ffffff',
+    borderColor: '#98d5e7',
+    iconBg: '#e6f5fa',
     iconColor: '#0180a1',
     numberColor: '#0180a1',
   },
@@ -78,7 +78,7 @@ export default function DogStatsSection() {
   return (
     <section
       id="dog-stats-section"
-      className="py-12 sm:py-16 lg:py-20 relative overflow-hidden bg-[#fffdf2] border-b border-[#0180a1]/10"
+      className="py-12 sm:py-16 lg:py-20 relative overflow-hidden bg-white border-b border-[#0180a1]/10"
     >
       {/* Subtle Organic Corner Shapes & Dainty Paw Accents */}
       <svg
@@ -89,7 +89,7 @@ export default function DogStatsSection() {
       >
         <path
           d="M0,0 L165,0 C150,70 110,120 45,140 C20,148 0,150 0,150 Z"
-          fill="#fef9c3"
+          fill="#e6f5fa"
         />
         <path
           d="M175,0 C160,80 115,135 0,165"

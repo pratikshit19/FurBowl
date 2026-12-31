@@ -317,10 +317,12 @@ const useCartStore = create((set, get) => ({
     const subtotal = get().getSubtotal();
     const { freeShippingEnabled, freeShippingThreshold, flatShippingFee } =
       useSettingsStore.getState().settings;
-    if (freeShippingEnabled && subtotal >= (Number(freeShippingThreshold) || 499)) {
+    const fee = Number.isFinite(Number(flatShippingFee)) ? Math.max(0, Number(flatShippingFee)) : 0;
+    const threshold = Number.isFinite(Number(freeShippingThreshold)) ? Math.max(0, Number(freeShippingThreshold)) : 0;
+    if (freeShippingEnabled !== false && subtotal >= threshold) {
       return 0;
     }
-    return Number(flatShippingFee ?? 49);
+    return fee;
   },
   getTotal: () => {
     const subtotal = get().getSubtotal();

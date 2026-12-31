@@ -4,7 +4,8 @@ import Razorpay from 'razorpay';
 import prisma from '../config/database.js';
 import env from '../config/env.js';
 import { authenticate } from '../middleware/auth.js';
-import { createOrderFromItems, computeAndSyncUserOrderStats } from '../services/orders.js';
+import { createOrderFromItems, computeAndSyncUserOrderStats, restoreOrderStockAndCoupon } from '../services/orders.js';
+import { sendOrderConfirmationEmail } from '../utils/email.js';
 
 const router = Router();
 const getRazorpayCreds = () => ({
@@ -32,16 +33,11 @@ router.post('/create-razorpay-order', authenticate, async (req, res, next) => {
       });
     } catch (gatewayErr) {
       console.error('Razorpay order creation failed:', gatewayErr?.error || gatewayErr?.message || gatewayErr);
-      // If Razorpay API call fails, mark order as failed and restore reserved stock
-      await prisma.$transaction([
-        prisma.order.update({ where: { id: order.id }, data: { paymentStatus: 'FAILED' } }),
-        ...order.items.map((item) =>
-          prisma.productVariant.update({
-            where: { id: item.variantId },
-            data: { stockQuantity: { increment: item.quantity } },
-          })
-        ),
-      ]).catch(() => {});
+      // If Razorpay API call fails, mark order as failed and restore reserved stock & coupon
+      await prisma.$transaction(async (tx) => {
+        await tx.order.update({ where: { id: order.id }, data: { paymentStatus: 'FAILED', fulfillmentStatus: 'CANCELLED' } });
+        await restoreOrderStockAndCoupon(tx, order);
+      }).catch(() => {});
 
       const desc = gatewayErr.error?.description || gatewayErr.message || 'Payment gateway initialization failed';
       return res.status(502).json({ error: desc });
@@ -78,7 +74,10 @@ router.post('/verify', authenticate, async (req, res, next) => {
       return res.status(400).json({ error: 'Payment verification details are incomplete.' });
     }
 
-    const order = await prisma.order.findFirst({ where: { id: orderId, userId: req.userId } });
+    const order = await prisma.order.findFirst({
+      where: { id: orderId, userId: req.userId },
+      include: { items: true, user: { select: { email: true } } },
+    });
     if (!order || order.razorpayOrderId !== razorpayOrderId) {
       return res.status(404).json({ error: 'Order not found.' });
     }
@@ -103,11 +102,46 @@ router.post('/verify', authenticate, async (req, res, next) => {
       }),
     ]);
 
+    const recipient = order.user?.email || order.guestEmail;
+    if (recipient) {
+      sendOrderConfirmationEmail(recipient, { ...order, paymentStatus: 'PAID' }).catch(() => {});
+    }
+
     if (req.userId) {
       computeAndSyncUserOrderStats(req.userId).catch(() => {});
     }
 
     res.json({ orderNumber: order.orderNumber, message: 'Payment verified successfully.' });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// Release reserved stock & coupon if customer dismisses/cancels Razorpay popup before paying
+router.post('/release-order', authenticate, async (req, res, next) => {
+  try {
+    const { orderId } = req.body;
+    if (!orderId) return res.status(400).json({ error: 'orderId is required' });
+
+    const order = await prisma.order.findFirst({
+      where: { id: orderId, userId: req.userId },
+      include: { items: true },
+    });
+    if (!order) return res.status(404).json({ error: 'Order not found.' });
+
+    if (order.paymentMethod !== 'RAZORPAY' || order.paymentStatus !== 'PENDING' || order.fulfillmentStatus === 'CANCELLED') {
+      return res.json({ released: false });
+    }
+
+    await prisma.$transaction(async (tx) => {
+      await tx.order.update({
+        where: { id: order.id },
+        data: { paymentStatus: 'FAILED', fulfillmentStatus: 'CANCELLED' },
+      });
+      await restoreOrderStockAndCoupon(tx, order);
+    });
+
+    res.json({ released: true });
   } catch (error) {
     next(error);
   }
@@ -143,7 +177,10 @@ router.post('/webhook', async (req, res, next) => {
       const razorpayPaymentId = paymentEntity?.id;
 
       if (razorpayOrderId) {
-        const order = await prisma.order.findFirst({ where: { razorpayOrderId } });
+        const order = await prisma.order.findFirst({
+          where: { razorpayOrderId },
+          include: { items: true, user: { select: { email: true } } },
+        });
         if (order && order.paymentStatus !== 'PAID') {
           await prisma.$transaction([
             prisma.order.update({
@@ -162,6 +199,10 @@ router.post('/webhook', async (req, res, next) => {
               },
             }),
           ]);
+          const recipient = order.user?.email || order.guestEmail;
+          if (recipient) {
+            sendOrderConfirmationEmail(recipient, { ...order, paymentStatus: 'PAID' }).catch(() => {});
+          }
         }
       }
     } else if (event === 'payment.failed') {

@@ -253,7 +253,17 @@ export default function ProductDetail({ product }) {
     ? Math.round(((totalMrp - totalSellingPrice) / totalMrp) * 100)
     : 0;
 
+  const allVariantsOutOfStock =
+    availableVariants.length > 0 &&
+    availableVariants.every((v) => v.stockQuantity !== undefined && Number(v.stockQuantity) <= 0);
+  const selectedStock = selectedVariant?.stockQuantity !== undefined ? Number(selectedVariant.stockQuantity) : null;
+  const singleVariantOutOfStock = availableVariants.length <= 1 && selectedStock !== null && selectedStock <= 0;
+  const isOutOfStock = allVariantsOutOfStock || singleVariantOutOfStock;
+  const maxSelectableQty =
+    availableVariants.length <= 1 && selectedStock !== null && selectedStock > 0 ? selectedStock : 50;
+
   const handleAddToCart = () => {
+    if (isOutOfStock) return;
     if (availableVariants.length > 1) {
       setShowPackModal(true);
       return;
@@ -271,6 +281,7 @@ export default function ProductDetail({ product }) {
   };
 
   const handleSelectPackAndAdd = (variant) => {
+    if (variant.stockQuantity !== undefined && Number(variant.stockQuantity) <= 0) return;
     setSelectedVariantId(variant.id);
     addItem(product, variant, quantity, isSubscription);
     setAdded(true);
@@ -284,7 +295,7 @@ export default function ProductDetail({ product }) {
   const keyBenefitsList = product.keyBenefits && product.keyBenefits.length > 0 ? product.keyBenefits : [];
 
   return (
-    <div className="pt-2 pb-16 sm:py-8 lg:py-10 bg-[#fffdf2] w-full overflow-x-clip">
+    <div className="pt-2 pb-16 sm:py-8 lg:py-10 bg-white w-full overflow-x-clip">
       <div className="container-main w-full max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-12 items-start w-full min-w-0">
           
@@ -443,21 +454,33 @@ export default function ProductDetail({ product }) {
                       const vUnitPrice = isSubscription
                         ? Math.floor(Number(v.sellingPrice) * (1 - SUBSCRIPTION_DISCOUNT_PERCENT / 100))
                         : Number(v.sellingPrice);
+                      const vOut = v.stockQuantity !== undefined && Number(v.stockQuantity) <= 0;
+                      const vLow = !vOut && v.stockQuantity !== undefined && Number(v.stockQuantity) <= 5;
                       return (
                         <button
                           key={v.id}
                           type="button"
+                          disabled={vOut}
                           onClick={() => handleSelectPackAndAdd(v)}
-                          className="w-full p-3.5 rounded-xl border border-plum-900/15 hover:border-[#0180a1] bg-white hover:bg-[#fffdf2] transition-all flex items-center justify-between gap-3 text-left cursor-pointer group"
+                          className={`w-full p-3.5 rounded-xl border transition-all flex items-center justify-between gap-3 text-left group ${
+                            vOut
+                              ? 'border-stone-200 bg-stone-50 opacity-65 cursor-not-allowed'
+                              : 'border-plum-900/15 hover:border-[#0180a1] bg-white hover:bg-white cursor-pointer'
+                          }`}
                         >
                           <div>
-                            <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-2 flex-wrap">
                               <span className="text-sm font-extrabold text-[#003a6c]">
                                 {v.name}
                               </span>
-                              {v.badge && (
+                              {v.badge && !vOut && (
                                 <span className="text-[9px] font-extrabold text-[#003a6c] bg-[#fef9c3] border border-[#fde047]/70 px-2 py-0.5 rounded-full uppercase">
                                   {v.badge}
+                                </span>
+                              )}
+                              {vLow && (
+                                <span className="text-[9px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">
+                                  Only {v.stockQuantity} left
                                 </span>
                               )}
                             </div>
@@ -466,13 +489,19 @@ export default function ProductDetail({ product }) {
                             )}
                           </div>
                           <div className="text-right shrink-0">
-                            <span className="block text-sm font-black text-[#003a6c]">
-                              {formatPrice(vUnitPrice * quantity)}
-                            </span>
-                            {v.mrp > vUnitPrice && (
-                              <span className="block text-[10px] text-[#003a6c]/40 line-through">
-                                {formatPrice(Number(v.mrp) * quantity)}
-                              </span>
+                            {vOut ? (
+                              <span className="text-xs font-bold text-stone-500 uppercase">Out of Stock</span>
+                            ) : (
+                              <>
+                                <span className="block text-sm font-black text-[#003a6c]">
+                                  {formatPrice(vUnitPrice * quantity)}
+                                </span>
+                                {v.mrp > vUnitPrice && (
+                                  <span className="block text-[10px] text-[#003a6c]/40 line-through">
+                                    {formatPrice(Number(v.mrp) * quantity)}
+                                  </span>
+                                )}
+                              </>
                             )}
                           </div>
                         </button>
@@ -485,7 +514,7 @@ export default function ProductDetail({ product }) {
 
             {/* Trial Pack / Multi Pack Visual Contents Breakdown */}
             {(product.foodType === 'TRIAL_PACK' || product.foodType === 'MULTI_PACK' || product.breakdown) && (
-              <div className="mb-5 p-4 bg-[#fefce8]/80 rounded-2xl border border-[#fde047]/70 shadow-2xs">
+              <div className="mb-5 p-4 bg-[#f4fafc] rounded-2xl border border-[#0180a1]/15 shadow-2xs">
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-1.5">
                     <Package className="w-4 h-4 text-[#0180a1] shrink-0" />
@@ -508,7 +537,7 @@ export default function ProductDetail({ product }) {
                           className="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-[#003a6c]/10 shadow-2xs"
                         >
                           {boxImg ? (
-                            <div className="relative w-11 h-11 rounded-lg bg-[#fffdf2] border border-[#003a6c]/8 shrink-0 overflow-hidden p-1">
+                            <div className="relative w-11 h-11 rounded-lg bg-white border border-[#003a6c]/8 shrink-0 overflow-hidden p-1">
                               <Image
                                 src={boxImg}
                                 alt={item.name}
@@ -534,12 +563,19 @@ export default function ProductDetail({ product }) {
 
             {/* Quantity Selector */}
             <div className="mb-5">
-              <span className="text-xs font-bold text-plum-900 block mb-2">Quantity:</span>
+              <div className="flex items-center gap-3 mb-2">
+                <span className="text-xs font-bold text-plum-900">Quantity:</span>
+                {selectedStock !== null && selectedStock > 0 && selectedStock <= 5 && (
+                  <span className="text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">
+                    Only {selectedStock} left in stock
+                  </span>
+                )}
+              </div>
               <div className="inline-flex items-center border border-plum-900/15 rounded-xl bg-white overflow-hidden shadow-2xs">
                 <button
                   type="button"
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  disabled={quantity <= 1}
+                  disabled={quantity <= 1 || isOutOfStock}
                   className="w-10 h-10 flex items-center justify-center text-plum-900 hover:text-teal-700 hover:bg-teal-50/60 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-colors"
                   aria-label="Decrease quantity"
                 >
@@ -550,8 +586,9 @@ export default function ProductDetail({ product }) {
                 </span>
                 <button
                   type="button"
-                  onClick={() => setQuantity(quantity + 1)}
-                  className="w-10 h-10 flex items-center justify-center text-plum-900 hover:text-teal-700 hover:bg-teal-50/60 cursor-pointer transition-colors"
+                  onClick={() => setQuantity(Math.min(maxSelectableQty, quantity + 1))}
+                  disabled={isOutOfStock || quantity >= maxSelectableQty}
+                  className="w-10 h-10 flex items-center justify-center text-plum-900 hover:text-teal-700 hover:bg-teal-50/60 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-colors"
                   aria-label="Increase quantity"
                 >
                   <Plus className="w-4 h-4" />
@@ -564,14 +601,18 @@ export default function ProductDetail({ product }) {
               id="add-to-cart-btn"
               type="button"
               onClick={handleAddToCart}
-              disabled={addingToCart}
-              className={`w-full py-4 px-6 rounded-xl font-bold text-sm tracking-wider uppercase transition-all flex items-center justify-center gap-2 cursor-pointer mb-6 shadow-md ${
-                added
-                  ? 'bg-[#016986] text-white shadow-[#016986]/20'
-                  : 'bg-[#0180a1] hover:bg-[#15aec0] active:scale-[0.99] text-white shadow-[#0180a1]/25'
+              disabled={addingToCart || isOutOfStock}
+              className={`w-full py-4 px-6 rounded-xl font-bold text-sm tracking-wider uppercase transition-all flex items-center justify-center gap-2 mb-6 shadow-md ${
+                isOutOfStock
+                  ? 'bg-stone-200 text-stone-500 cursor-not-allowed shadow-none'
+                  : added
+                  ? 'bg-[#016986] text-white shadow-[#016986]/20 cursor-pointer'
+                  : 'bg-[#0180a1] hover:bg-[#15aec0] active:scale-[0.99] text-white shadow-[#0180a1]/25 cursor-pointer'
               }`}
             >
-              {addingToCart ? (
+              {isOutOfStock ? (
+                <span>Out of Stock</span>
+              ) : addingToCart ? (
                 'Adding…'
               ) : added ? (
                 <span className="inline-flex items-center gap-2">

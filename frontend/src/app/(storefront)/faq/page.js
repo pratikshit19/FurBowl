@@ -8,9 +8,9 @@ export const metadata = {
 
 export default function FAQPage() {
   return (
-    <div className="bg-[#fffdf2] min-h-screen">
+    <div className="bg-white min-h-screen">
       {/* Lively Visual Header Banner */}
-      <div className="bg-gradient-to-br from-[#fef9c3]/85 via-[#fffdf2] to-[#e0f5f9]/85 border-b border-[#003a6c]/10 py-10 sm:py-14">
+      <div className="bg-gradient-to-br from-[#f4fafc] via-white to-[#e0f5f9]/60 border-b border-[#003a6c]/10 py-10 sm:py-14">
         <div className="container-main max-w-5xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
             <div className="md:col-span-8 text-center md:text-left">

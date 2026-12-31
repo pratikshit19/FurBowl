@@ -62,7 +62,7 @@ export default function ShopByCategorySection() {
   };
 
   return (
-    <section id="categories-section" className="py-12 sm:py-16 bg-gradient-to-br from-[#fef9db]/70 via-[#fffdf5] to-[#fef6cf]/60 border-b border-plum-900/5">
+    <section id="categories-section" className="py-12 sm:py-16 bg-gradient-to-br from-[#f4fafc] via-white to-[#e6f5fa]/50 border-b border-plum-900/5">
       <div className="container-main max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-7 sm:mb-9 gap-3">
@@ -102,7 +102,7 @@ export default function ShopByCategorySection() {
                 className="rounded-lg bg-white border border-plum-900/10 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between overflow-hidden group focus:outline-none flex-1 hover:-translate-y-1"
               >
                 {/* ─── Upper Image Area (Proportional & Rich) ─── */}
-                <div className="relative w-full h-[195px] sm:h-[225px] lg:h-[235px] shrink-0 bg-gradient-to-b from-[#fff9db]/75 via-[#fffdf6] to-white flex items-center justify-center overflow-hidden select-none">
+                <div className="relative w-full h-[195px] sm:h-[225px] lg:h-[235px] shrink-0 bg-gradient-to-b from-[#f4fafc] via-white to-white flex items-center justify-center overflow-hidden select-none">
                   
                   {/* Top-Left Discount Badge — Logo Blue */}
                   <div className="absolute top-2.5 left-2.5 z-20">

@@ -114,7 +114,7 @@ export default function AdminCustomersPage() {
               </thead>
               <tbody className="divide-y divide-[#0180a1]/10">
                 {customers.map((c) => (
-                  <tr key={c.id} className="hover:bg-[#fffdf2]/75">
+                  <tr key={c.id} className="hover:bg-white/75">
                     <td className="px-4 py-3">
                       <p className="font-semibold text-[#016986]">{c.name || 'Unnamed User'}</p>
                       <p className="text-[11px] text-[#0f4c5c]/65">

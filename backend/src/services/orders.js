@@ -1,10 +1,102 @@
 import prisma from '../config/database.js';
 
-const FREE_SHIPPING_THRESHOLD = 499;
-const SHIPPING_FEE = 49;
+const FREE_SHIPPING_THRESHOLD = 0;
+const SHIPPING_FEE = 0;
+
+const SLUG_ALIASES = {
+  'paneer-vegetables': 'paneer-greens',
+  'lamb-lentils': 'lamb-lentil-harvest',
+  'chicken-vegetables': 'chicken-harvest',
+  'chicken-rice-vegetables': 'chicken-homestyle',
+  'egg-superfood': 'golden-egg-quinoa',
+  'paneer-delight': 'paneer-greens',
+  'bone-broth': 'golden-chicken-broth',
+  'chicken-broth': 'golden-chicken-broth',
+};
+
+// Server-side authoritative prices for pack/bundle items not yet stored as separate DB variants
+const SERVER_BUNDLE_PRICES = {
+  'all-recipes-trial-pack': 699,
+  'chicken-lovers-trial-pack': 649,
+  'meat-lovers-trial-pack': 699,
+  'chicken-egg-trial-pack': 649,
+  'meat-veggie-variety-pack': 699,
+  'plan-pack-of-6': 600,
+  'plan-pack-of-10': 930,
+  'plan-pack-of-14': 1260,
+  'pack-of-6': 600,
+  'pack-of-10': 930,
+  'pack-of-14': 1260,
+};
+
+const SERVER_RECIPE_PACK_PRICES = {
+  'chicken-vegetables': { 1: 120, 6: 600, 10: 930, 14: 1260 },
+  'chicken-harvest': { 1: 120, 6: 600, 10: 930, 14: 1260 },
+  'chicken-rice-vegetables': { 1: 120, 6: 600, 10: 930, 14: 1260 },
+  'chicken-homestyle': { 1: 120, 6: 600, 10: 930, 14: 1260 },
+  'egg-superfood': { 1: 110, 6: 630, 10: 990, 14: 1345 },
+  'golden-egg-quinoa': { 1: 110, 6: 630, 10: 990, 14: 1345 },
+  'lamb-lentils': { 1: 150, 6: 750, 10: 1180, 14: 1595 },
+  'lamb-lentil-harvest': { 1: 150, 6: 750, 10: 1180, 14: 1595 },
+  'chicken-broth': { 1: 110, 6: 550, 10: 870, 14: 1175 },
+  'golden-chicken-broth': { 1: 110, 6: 550, 10: 870, 14: 1175 },
+  'paneer-delight': { 1: 130, 6: 630, 10: 990, 14: 1345 },
+  'paneer-greens': { 1: 130, 6: 630, 10: 990, 14: 1345 },
+  'paneer-vegetables': { 1: 130, 6: 630, 10: 990, 14: 1345 },
+  'paneer-rice-feast': { 1: 130, 6: 630, 10: 990, 14: 1345 },
+};
+
+function resolveServerUnitPrice(item, matchedVariant, matchedExactDbVariant) {
+  if (matchedExactDbVariant && matchedVariant) {
+    return Number(matchedVariant.sellingPrice);
+  }
+  const slugLower = String(item.slug || '').toLowerCase();
+  const variantLower = String(item.variantId || '').toLowerCase();
+  const productLower = String(item.productId || '').toLowerCase();
+
+  for (const [key, bundlePrice] of Object.entries(SERVER_BUNDLE_PRICES)) {
+    if (slugLower === key || variantLower.includes(key) || productLower.includes(key)) {
+      return bundlePrice;
+    }
+  }
+
+  const packMatch = variantLower.match(/-(6|10|14)$/) || productLower.match(/-pack-(6|10|14)$/);
+  if (packMatch) {
+    const count = Number(packMatch[1]);
+    const recipePrices = SERVER_RECIPE_PACK_PRICES[slugLower] || SERVER_RECIPE_PACK_PRICES[matchedVariant?.product?.slug?.toLowerCase()];
+    if (recipePrices && recipePrices[count]) {
+      return recipePrices[count];
+    }
+  }
+
+  return matchedVariant ? Number(matchedVariant.sellingPrice) : 0;
+}
+
+/** Restore reserved productVariant stock & coupon usage inside an active Prisma transaction. */
+export async function restoreOrderStockAndCoupon(tx, order) {
+  const quantities = new Map();
+  for (const item of order.items || []) {
+    if (!item.variantId) continue;
+    quantities.set(item.variantId, (quantities.get(item.variantId) || 0) + (Number(item.quantity) || 0));
+  }
+  await Promise.all(
+    [...quantities.entries()].map(([variantId, qty]) =>
+      tx.productVariant.update({
+        where: { id: variantId },
+        data: { stockQuantity: { increment: qty } },
+      }).catch(() => {})
+    )
+  );
+  if (order.couponId) {
+    await tx.coupon.updateMany({
+      where: { id: order.couponId, usedCount: { gt: 0 } },
+      data: { usedCount: { decrement: 1 } },
+    }).catch(() => {});
+  }
+}
 
 function orderNumber() {
-  return `FB${Date.now().toString().slice(-8)}${Math.floor(Math.random() * 900 + 100)}`;
+  return `PR${Date.now().toString().slice(-8)}${Math.floor(Math.random() * 900 + 100)}`;
 }
 
 export async function createOrderFromItems({ userId, items, address, couponCode, paymentMethod }) {
@@ -22,13 +114,6 @@ export async function createOrderFromItems({ userId, items, address, couponCode,
   const variantBySku = new Map(allVariants.map((v) => [v.sku.toLowerCase(), v]));
   const variantByProductSlug = new Map(allVariants.map((v) => [v.product.slug.toLowerCase(), v]));
 
-  const SLUG_ALIASES = {
-    'paneer-vegetables': 'paneer-greens',
-    'lamb-lentils': 'lamb-lentil-harvest',
-    'chicken-vegetables': 'chicken-harvest',
-    'bone-broth': 'golden-chicken-broth',
-  };
-
   const resolvedItems = [];
   for (const item of items) {
     const quantity = Number.parseInt(item.quantity, 10);
@@ -37,10 +122,12 @@ export async function createOrderFromItems({ userId, items, address, couponCode,
     }
 
     let matchedVariant = item.variantId ? variantById.get(item.variantId) : null;
+    let matchedExactDbVariant = Boolean(matchedVariant);
 
     if (!matchedVariant && item.variantId) {
       const vidLower = String(item.variantId).toLowerCase();
       matchedVariant = variantBySku.get(vidLower);
+      if (matchedVariant) matchedExactDbVariant = true;
 
       if (!matchedVariant) {
         for (const [slug, variant] of variantByProductSlug.entries()) {
@@ -74,11 +161,12 @@ export async function createOrderFromItems({ userId, items, address, couponCode,
       throw Object.assign(new Error('A product in your cart is no longer available.'), { statusCode: 409 });
     }
 
+    const unitPrice = resolveServerUnitPrice(item, matchedVariant, matchedExactDbVariant);
     resolvedItems.push({
       variant: matchedVariant,
       quantity,
       isSubscription: Boolean(item.isSubscription),
-      requestedPrice: item.price ? Number(item.price) : null,
+      unitPrice,
     });
   }
 
@@ -94,10 +182,7 @@ export async function createOrderFromItems({ userId, items, address, couponCode,
     }
   }
 
-  const subtotal = resolvedItems.reduce((sum, r) => {
-    const unitPrice = (r.requestedPrice && r.requestedPrice > 0) ? r.requestedPrice : Number(r.variant.sellingPrice);
-    return sum + unitPrice * r.quantity;
-  }, 0);
+  const subtotal = resolvedItems.reduce((sum, r) => sum + r.unitPrice * r.quantity, 0);
 
   let coupon = null;
   let discount = 0;
@@ -144,19 +229,16 @@ export async function createOrderFromItems({ userId, items, address, couponCode,
         paymentMethod,
         paymentStatus: paymentMethod === 'COD' ? 'COD_PENDING' : 'PENDING',
         items: {
-          create: resolvedItems.map((r) => {
-            const unitPrice = (r.requestedPrice && r.requestedPrice > 0) ? r.requestedPrice : Number(r.variant.sellingPrice);
-            return {
-              productId: r.variant.product.id,
-              variantId: r.variant.id,
-              productNameSnapshot: r.variant.product.name,
-              variantNameSnapshot: r.variant.name,
-              priceSnapshot: unitPrice,
-              quantity: r.quantity,
-              total: unitPrice * r.quantity,
-              isSubscription: r.isSubscription,
-            };
-          }),
+          create: resolvedItems.map((r) => ({
+            productId: r.variant.product.id,
+            variantId: r.variant.id,
+            productNameSnapshot: r.variant.product.name,
+            variantNameSnapshot: r.variant.name,
+            priceSnapshot: r.unitPrice,
+            quantity: r.quantity,
+            total: r.unitPrice * r.quantity,
+            isSubscription: r.isSubscription,
+          })),
         },
       },
       include: { items: true },

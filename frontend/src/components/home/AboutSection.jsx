@@ -5,7 +5,7 @@ import ScrollReveal from '@/components/common/ScrollReveal';
 
 export default function AboutSection() {
   return (
-    <section className="section-padding bg-[#fffdf2]" aria-labelledby="about-heading">
+    <section className="section-padding bg-white" aria-labelledby="about-heading">
       <div className="container-main max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
           {/* Left — Visual Photo Mosaic & Quote */}

@@ -36,9 +36,9 @@ const VISUAL_COMMITMENTS = [
 
 export default function AboutPage() {
   return (
-    <div className="bg-[#fffdf2] min-h-screen">
+    <div className="bg-white min-h-screen">
       {/* Lively Visual Hero */}
-      <section className="bg-gradient-to-br from-[#fef9c3]/85 via-[#fffdf2] to-[#e0f5f9]/75 border-b border-[#003a6c]/10 py-10 sm:py-16">
+      <section className="bg-gradient-to-br from-[#f4fafc] via-white to-[#e0f5f9]/60 border-b border-[#003a6c]/10 py-10 sm:py-16">
         <div className="container-main max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 text-center lg:text-left">
@@ -92,7 +92,7 @@ export default function AboutPage() {
       <AboutSection />
 
       {/* Photo-First Visual Commitments */}
-      <section className="section-padding bg-gradient-to-b from-[#fef9c3]/45 to-[#fffdf2] border-t border-[#003a6c]/8">
+      <section className="section-padding bg-gradient-to-b from-[#f4fafc]/60 to-white border-t border-[#003a6c]/8">
         <div className="container-main max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-xl mx-auto mb-10">
             <span className="inline-block text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#003a6c] bg-[#fef9c3] border border-[#fde047] px-3.5 py-1 rounded-full mb-2.5">

@@ -89,6 +89,7 @@ function getPackOptionsForRecipe(recipe) {
         mrp,
         discount: pct > 0 ? `${pct}% OFF` : 'FRESH',
         perMeal: `₹${selling.toLocaleString('en-IN')}`,
+        stockQuantity: v.stockQuantity !== undefined ? Number(v.stockQuantity) : 100,
         badge: idx === 2 ? 'POPULAR' : idx === 3 ? 'BEST VALUE' : null,
       };
     });
@@ -234,6 +235,7 @@ export default function ShopCatalogVisual({ initialTab = 'meals', dbProducts = [
   const handleAddPackOption = (e, recipe, pack) => {
     e.preventDefault();
     e.stopPropagation();
+    if (pack.stockQuantity !== undefined && pack.stockQuantity <= 0) return;
     addItem(
       {
         id: recipe.dbId || (pack.count === 1 ? recipe.id : `${recipe.id}-pack-${pack.count}`),
@@ -251,9 +253,10 @@ export default function ShopCatalogVisual({ initialTab = 'meals', dbProducts = [
       },
       1
     );
-    const key = `${recipe.id}-${pack.count}`;
-    setAddedPackKey(key);
-    setTimeout(() => setAddedPackKey(null), 1800);
+    setAddedPackKey(null);
+    setSelectedMealForOptions(null);
+    setAddedSlug(recipe.slug);
+    setTimeout(() => setAddedSlug((prev) => (prev === recipe.slug ? null : prev)), 1800);
   };
 
   const handleQuickAddMeal = (e, recipe) => {
@@ -379,17 +382,15 @@ export default function ShopCatalogVisual({ initialTab = 'meals', dbProducts = [
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`rounded-none px-2 sm:px-5 py-2 sm:py-2.5 text-[11px] sm:text-sm font-semibold transition-colors duration-150 cursor-pointer flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 text-center leading-tight ${
-                  isActive
+                className={`rounded-none px-2 sm:px-5 py-2 sm:py-2.5 text-[11px] sm:text-sm font-semibold transition-colors duration-150 cursor-pointer flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 text-center leading-tight ${isActive
                     ? 'bg-[#0180a1] text-white'
                     : 'bg-white text-[#003a6c]/75 hover:bg-[#f3fafc] hover:text-[#0180a1]'
-                }`}
+                  }`}
               >
                 <span>{tab.label}</span>
                 <span
-                  className={`text-[10px] sm:text-[11px] font-medium ${
-                    isActive ? 'text-white/85' : 'text-plum-900/45'
-                  }`}
+                  className={`text-[10px] sm:text-[11px] font-medium ${isActive ? 'text-white/85' : 'text-plum-900/45'
+                    }`}
                 >
                   ({tab.count})
                 </span>
@@ -424,8 +425,8 @@ export default function ShopCatalogVisual({ initialTab = 'meals', dbProducts = [
                   className="flex-1 flex flex-col justify-between focus:outline-none group/link"
                 >
                   {/* ─── Upper Image Area ─── */}
-                  <div className="relative w-full h-[165px] sm:h-[240px] bg-gradient-to-b from-[#fff9db]/70 via-[#fffdf6] to-white flex items-center justify-center overflow-hidden select-none border-b border-plum-900/5">
-                    
+                  <div className="relative w-full h-[165px] sm:h-[240px] bg-gradient-to-b from-[#f4fafc] via-white to-white flex items-center justify-center overflow-hidden select-none border-b border-plum-900/5">
+
                     {/* Top-Left Badge */}
                     <div className="absolute top-2 sm:top-2.5 left-2 sm:left-2.5 z-20">
                       <span className="text-[9px] sm:text-[11px] font-extrabold tracking-wider text-[#003a6c] bg-[#fef08a] border border-[#fde047] px-1.5 sm:px-2.5 py-0.5 rounded-[3px] shadow-xs uppercase">
@@ -466,11 +467,10 @@ export default function ShopCatalogVisual({ initialTab = 'meals', dbProducts = [
                       }}
                       aria-label={isWishlisted(recipe.id) ? "Remove from wishlist" : "Add to wishlist"}
                       title={isWishlisted(recipe.id) ? "In your Wishlist" : "Add to Wishlist"}
-                      className={`absolute top-2 ${visual.isSuperSaver ? 'right-14 sm:right-16' : 'right-2'} z-30 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all cursor-pointer active:scale-90 ${
-                        isWishlisted(recipe.id)
+                      className={`absolute top-2 ${visual.isSuperSaver ? 'right-14 sm:right-16' : 'right-2'} z-30 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all cursor-pointer active:scale-90 ${isWishlisted(recipe.id)
                           ? 'bg-coral-50 text-coral-600 shadow-sm ring-1 ring-coral-400/40'
                           : 'bg-white/85 backdrop-blur-xs text-plum-900/40 hover:text-coral-500 hover:bg-white shadow-2xs'
-                      }`}
+                        }`}
                     >
                       <Heart className={`w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-200 ${isWishlisted(recipe.id) ? 'fill-coral-500 text-coral-500 scale-110' : ''}`} />
                     </button>
@@ -521,18 +521,42 @@ export default function ShopCatalogVisual({ initialTab = 'meals', dbProducts = [
                 </Link>
 
                 {/* Edge-to-Edge Add to Cart Button Footer */}
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    setSelectedMealForOptions(recipe);
-                  }}
-                  className="w-full py-2.5 sm:py-3 rounded-none text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-98 bg-[#0180a1] hover:bg-[#15aec0] text-white"
-                >
-                  <ShoppingBag className="w-3.5 h-3.5" />
-                  <span>Add to Cart</span>
-                </button>
+                {(() => {
+                  const hasLiveVariants = Array.isArray(recipe.liveVariants) && recipe.liveVariants.length > 0;
+                  const allOutOfStock = hasLiveVariants && recipe.liveVariants.every((v) => Number(v.stockQuantity ?? 1) <= 0);
+                  const justAdded = addedSlug === recipe.slug;
+                  return (
+                    <button
+                      type="button"
+                      disabled={allOutOfStock}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        if (!allOutOfStock) setSelectedMealForOptions(recipe);
+                      }}
+                      className={`w-full py-2.5 sm:py-3 rounded-none text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 ${allOutOfStock
+                          ? 'bg-stone-200 text-stone-500 cursor-not-allowed'
+                          : justAdded
+                            ? 'bg-emerald-600 text-white cursor-pointer'
+                            : 'bg-[#0180a1] hover:bg-[#15aec0] text-white cursor-pointer active:scale-98'
+                        }`}
+                    >
+                      {allOutOfStock ? (
+                        <span>Out of Stock</span>
+                      ) : justAdded ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 stroke-[3]" />
+                          <span>Added to Cart</span>
+                        </>
+                      ) : (
+                        <>
+                          <ShoppingBag className="w-3.5 h-3.5" />
+                          <span>Add to Cart</span>
+                        </>
+                      )}
+                    </button>
+                  );
+                })()}
               </div>
             );
           })}
@@ -556,7 +580,7 @@ export default function ShopCatalogVisual({ initialTab = 'meals', dbProducts = [
                   className="flex-1 flex flex-col justify-between focus:outline-none group/link"
                 >
                   {/* Upper Image Area */}
-                  <div className="relative w-full h-[165px] sm:h-[240px] bg-gradient-to-b from-[#fff9db]/70 via-[#fffdf6] to-white flex items-center justify-center overflow-hidden select-none border-b border-plum-900/5">
+                  <div className="relative w-full h-[165px] sm:h-[240px] bg-gradient-to-b from-[#f4fafc] via-white to-white flex items-center justify-center overflow-hidden select-none border-b border-plum-900/5">
                     {/* Top-Left Discount Badge */}
                     <div className="absolute top-2 sm:top-2.5 left-2 sm:left-2.5 z-20">
                       <span className="text-[9px] sm:text-[11px] font-extrabold tracking-wider text-[#003a6c] bg-[#fef08a] border border-[#fde047] px-1.5 sm:px-2.5 py-0.5 rounded-[3px] shadow-xs uppercase">
@@ -596,11 +620,10 @@ export default function ShopCatalogVisual({ initialTab = 'meals', dbProducts = [
                       }}
                       aria-label={isWishlisted(pack.id) ? "Remove from wishlist" : "Add to wishlist"}
                       title={isWishlisted(pack.id) ? "In your Wishlist" : "Add to Wishlist"}
-                      className={`absolute top-2 ${pack.flagship ? 'right-14 sm:right-16' : 'right-2'} z-30 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all cursor-pointer active:scale-90 ${
-                        isWishlisted(pack.id)
+                      className={`absolute top-2 ${pack.flagship ? 'right-14 sm:right-16' : 'right-2'} z-30 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all cursor-pointer active:scale-90 ${isWishlisted(pack.id)
                           ? 'bg-coral-50 text-coral-600 shadow-sm ring-1 ring-coral-400/40'
                           : 'bg-white/85 backdrop-blur-xs text-plum-900/40 hover:text-coral-500 hover:bg-white shadow-2xs'
-                      }`}
+                        }`}
                     >
                       <Heart className={`w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-200 ${isWishlisted(pack.id) ? 'fill-coral-500 text-coral-500 scale-110' : ''}`} />
                     </button>
@@ -649,11 +672,10 @@ export default function ShopCatalogVisual({ initialTab = 'meals', dbProducts = [
                 <button
                   type="button"
                   onClick={(e) => handleQuickAddPack(e, pack)}
-                  className={`w-full py-2.5 sm:py-3 rounded-none text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1 cursor-pointer active:scale-98 ${
-                    addedSlug === pack.slug
+                  className={`w-full py-2.5 sm:py-3 rounded-none text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1 cursor-pointer active:scale-98 ${addedSlug === pack.slug
                       ? 'bg-[#016986] text-white'
                       : 'bg-[#0180a1] hover:bg-[#15aec0] text-white'
-                  }`}
+                    }`}
                 >
                   {addedSlug === pack.slug ? (
                     <>
@@ -690,7 +712,7 @@ export default function ShopCatalogVisual({ initialTab = 'meals', dbProducts = [
                   className="flex-1 flex flex-col justify-between focus:outline-none"
                 >
                   {/* Upper Image Area */}
-                  <div className="relative w-full h-[165px] sm:h-[240px] bg-gradient-to-b from-[#fff9db]/70 via-[#fffdf6] to-white flex items-center justify-center overflow-hidden select-none border-b border-plum-900/5">
+                  <div className="relative w-full h-[165px] sm:h-[240px] bg-gradient-to-b from-[#f4fafc] via-white to-white flex items-center justify-center overflow-hidden select-none border-b border-plum-900/5">
                     {/* Top-Left Discount Badge */}
                     <div className="absolute top-2 sm:top-2.5 left-2 sm:left-2.5 z-20">
                       <span className="text-[9px] sm:text-[11px] font-extrabold tracking-wider text-[#003a6c] bg-[#fef08a] border border-[#fde047] px-1.5 sm:px-2.5 py-0.5 rounded-[3px] shadow-xs uppercase">
@@ -817,36 +839,43 @@ export default function ShopCatalogVisual({ initialTab = 'meals', dbProducts = [
               {getPackOptionsForRecipe(selectedMealForOptions).map((pack) => {
                 const key = `${selectedMealForOptions.id}-${pack.count}`;
                 const isAdded = addedPackKey === key;
+                const isOutOfStock = pack.stockQuantity !== undefined && pack.stockQuantity <= 0;
+                const isLowStock = !isOutOfStock && pack.stockQuantity !== undefined && pack.stockQuantity <= 5;
 
                 return (
                   <div
                     key={pack.count}
-                    className={`relative p-3.5 sm:p-4 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
-                      pack.badge === 'POPULAR'
-                        ? 'bg-teal-50/40 border-teal-600/40 shadow-xs'
-                        : pack.badge === 'BEST VALUE'
-                        ? 'bg-[#f3fafc] border-[#003a6c]/30 shadow-xs'
-                        : 'bg-white border-plum-900/15 hover:border-plum-900/30'
-                    }`}
+                    className={`relative p-3.5 sm:p-4 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${isOutOfStock
+                        ? 'bg-stone-50 border-stone-200 opacity-75'
+                        : pack.badge === 'POPULAR'
+                          ? 'bg-teal-50/40 border-teal-600/40 shadow-xs'
+                          : pack.badge === 'BEST VALUE'
+                            ? 'bg-[#f3fafc] border-[#003a6c]/30 shadow-xs'
+                            : 'bg-white border-plum-900/15 hover:border-plum-900/30'
+                      }`}
                   >
-                    {pack.badge && (
+                    {pack.badge && !isOutOfStock && (
                       <span
-                        className={`absolute -top-2.5 right-4 text-[9px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider text-white shadow-2xs ${
-                          pack.badge === 'POPULAR' ? 'bg-[#0180a1]' : 'bg-[#15aec0]'
-                        }`}
+                        className={`absolute -top-2.5 right-4 text-[9px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider text-white shadow-2xs ${pack.badge === 'POPULAR' ? 'bg-[#0180a1]' : 'bg-[#15aec0]'
+                          }`}
                       >
                         {pack.badge}
                       </span>
                     )}
 
                     <div className="space-y-0.5">
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2 flex-wrap">
                         <span className="font-extrabold text-sm sm:text-base text-plum-900">
                           {pack.title}
                         </span>
                         <span className="text-[11px] font-bold text-teal-800 bg-white border border-teal-200 px-2 py-0.2 rounded-full">
                           {pack.label}
                         </span>
+                        {isLowStock && (
+                          <span className="text-[10px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.2 rounded-full">
+                            Only {pack.stockQuantity} left
+                          </span>
+                        )}
                       </div>
                       <p className="text-xs text-plum-900/60 font-medium">
                         {pack.pouches} • <span className="font-bold text-plum-900/80">{pack.perMeal}</span>
@@ -866,14 +895,18 @@ export default function ShopCatalogVisual({ initialTab = 'meals', dbProducts = [
 
                     <button
                       type="button"
+                      disabled={isOutOfStock}
                       onClick={(e) => handleAddPackOption(e, selectedMealForOptions, pack)}
-                      className={`px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs shrink-0 ${
-                        isAdded
-                          ? 'bg-emerald-600 text-white'
-                          : 'bg-[#0180a1] hover:bg-[#15aec0] text-white active:scale-95'
-                      }`}
+                      className={`px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 shadow-xs shrink-0 ${isOutOfStock
+                          ? 'bg-stone-200 text-stone-500 cursor-not-allowed'
+                          : isAdded
+                            ? 'bg-emerald-600 text-white cursor-pointer'
+                            : 'bg-[#0180a1] hover:bg-[#15aec0] text-white active:scale-95 cursor-pointer'
+                        }`}
                     >
-                      {isAdded ? (
+                      {isOutOfStock ? (
+                        <span>Out of Stock</span>
+                      ) : isAdded ? (
                         <>
                           <Check className="w-3.5 h-3.5 stroke-[3]" />
                           <span>Added to Cart</span>

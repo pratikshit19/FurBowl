@@ -351,10 +351,10 @@ export default function AdminProductsPage() {
                     0
                   );
                   return (
-                    <tr key={product.id} className="hover:bg-[#fffdf2]/75">
+                    <tr key={product.id} className="hover:bg-white/75">
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-3 min-w-[200px]">
-                          <div className="relative w-12 h-12 rounded-xl bg-[#fffdf2] border border-[#0180a1]/12 shrink-0 overflow-hidden p-1">
+                          <div className="relative w-12 h-12 rounded-xl bg-white border border-[#0180a1]/12 shrink-0 overflow-hidden p-1">
                             {product.images?.[0]?.url ? (
                               <Image
                                 src={product.images[0].url}
@@ -512,7 +512,7 @@ export default function AdminProductsPage() {
               </div>
 
               {/* Toggles */}
-              <div className="flex flex-wrap gap-5 bg-[#fffdf2] p-3.5 rounded-2xl border border-[#fde047]/70 text-xs font-semibold text-[#016986]">
+              <div className="flex flex-wrap gap-5 bg-white p-3.5 rounded-2xl border border-[#fde047]/70 text-xs font-semibold text-[#016986]">
                 <label className="inline-flex items-center gap-2 cursor-pointer">
                   <input
                     type="checkbox"
@@ -596,7 +596,7 @@ export default function AdminProductsPage() {
                   {form.variants.map((v, idx) => (
                     <div
                       key={v.id || idx}
-                      className="p-3.5 rounded-2xl bg-[#fffdf9] border border-[#0180a1]/15 grid grid-cols-2 sm:grid-cols-6 gap-2.5 items-end"
+                      className="p-3.5 rounded-2xl bg-white border border-[#0180a1]/15 grid grid-cols-2 sm:grid-cols-6 gap-2.5 items-end"
                     >
                       <div className="col-span-2">
                         <label className="block text-[10px] font-semibold text-[#016986] mb-1">Pack Name</label>

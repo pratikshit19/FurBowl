@@ -270,7 +270,7 @@ export default async function ShopPage({ searchParams }) {
   }
 
   return (
-    <div className="py-8 sm:py-12 bg-[#fffdf2]">
+    <div className="py-8 sm:py-12 bg-white">
       <div className="container-main">
         {/* Header & Breadcrumb */}
         <div className="mb-8 pt-2">

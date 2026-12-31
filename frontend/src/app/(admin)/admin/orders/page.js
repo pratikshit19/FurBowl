@@ -164,7 +164,7 @@ export default function AdminOrdersPage() {
               </thead>
               <tbody className="divide-y divide-[#0180a1]/10">
                 {orders.map((order) => (
-                  <tr key={order.id} className="hover:bg-[#fffdf2]/75">
+                  <tr key={order.id} className="hover:bg-white/75">
                     <td className="px-4 py-3 font-semibold text-[#016986]">
                       {order.orderNumber}
                       <span className="block text-[10px] text-[#0f4c5c]/55">
@@ -242,7 +242,7 @@ export default function AdminOrdersPage() {
             </div>
 
             {/* Line Items */}
-            <div className="mb-4 rounded-2xl bg-[#fffdf2] border border-[#fde047]/70 p-4 space-y-2">
+            <div className="mb-4 rounded-2xl bg-white border border-[#fde047]/70 p-4 space-y-2">
               <p className="text-xs font-bold text-[#016986] uppercase">Order Items</p>
               {(selectedOrder.items || []).map((item) => (
                 <div key={item.id} className="flex justify-between text-xs text-[#016986]">

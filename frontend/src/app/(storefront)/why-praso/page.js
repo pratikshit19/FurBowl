@@ -31,7 +31,7 @@ export default function WhyPrasoPage() {
       <IngredientsSection />
 
       {/* ═══ 6. BOTTOM CTA ═══ */}
-      <div className="section-padding bg-[#fffdf2] text-center border-t border-[#003a6c]/10">
+      <div className="section-padding bg-white text-center border-t border-[#003a6c]/10">
         <div className="container-main max-w-2xl">
           <h2 className="text-3xl font-black text-[#016986] mb-4">
             Ready to Upgrade Your Dog&apos;s Bowl?

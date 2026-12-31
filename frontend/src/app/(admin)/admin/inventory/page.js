@@ -191,10 +191,10 @@ export default function AdminInventoryPage() {
                     Boolean(rowEdit.isActive) !== item.isActive;
 
                   return (
-                    <tr key={item.id} className="hover:bg-[#fffdf2]/75">
+                    <tr key={item.id} className="hover:bg-white/75">
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2.5 min-w-[200px]">
-                          <div className="relative w-10 h-10 rounded-lg bg-[#fffdf2] border border-[#0180a1]/12 overflow-hidden shrink-0">
+                          <div className="relative w-10 h-10 rounded-lg bg-white border border-[#0180a1]/12 overflow-hidden shrink-0">
                             {item.product?.images?.[0]?.url && (
                               <Image
                                 src={item.product.images[0].url}
