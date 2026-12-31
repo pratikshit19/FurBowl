@@ -1,0 +1,21 @@
+# Copy this file to caddy/sites/sriraaj.caddy once sriraaj containers are running on praso_net,
+# then reload Caddy: docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile
+sriraaj.com, www.sriraaj.com {
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	@api path /api/*
+	handle @api {
+		reverse_proxy sriraaj-backend:5000
+	}
+
+	handle {
+		reverse_proxy sriraaj-frontend:3000
+	}
+}

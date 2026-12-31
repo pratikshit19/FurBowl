@@ -71,6 +71,7 @@ services:
       MSG91_SENDER_ID: ${MSG91_SENDER_ID:-FURBOWL}
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       EMAIL_FROM: ${EMAIL_FROM:-noreply@praso.in}
+      SUPPORT_EMAIL: ${SUPPORT_EMAIL:-support.praso@gmail.com}
       GMAIL_USER: ${GMAIL_USER:-}
       GMAIL_APP_PASSWORD: ${GMAIL_APP_PASSWORD:-}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
@@ -132,6 +133,7 @@ services:
       - "443:443/udp"
     volumes:
       - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy/sites:/etc/caddy/sites:ro
       - caddy_data:/data
       - caddy_config:/config
     networks:
@@ -145,4 +147,5 @@ volumes:
 
 networks:
   praso_net:
+    name: praso_net
     driver: bridge

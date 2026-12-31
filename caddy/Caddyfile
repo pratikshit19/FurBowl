@@ -17,3 +17,7 @@
 		reverse_proxy frontend:3000
 	}
 }
+
+# Drop-in site configs for additional apps sharing this VPS (e.g. caddy/sites/sriraaj.caddy)
+import /etc/caddy/sites/*.caddy
+
