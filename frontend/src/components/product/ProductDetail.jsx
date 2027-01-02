@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import ProductGallery from '@/components/product/ProductGallery';
 import ProductReviews from '@/components/product/ProductReviews';
+import api from '@/lib/api';
 import useCartStore from '@/store/cartStore';
 import useWishlistStore from '@/store/wishlistStore';
 import { formatPrice, SUBSCRIPTION_DISCOUNT_PERCENT } from '@/lib/constants';
@@ -98,7 +99,7 @@ const INGREDIENT_DEFINITIONS = [
     name: 'Eggs',
     badge: 'Complete Protein',
     benefit: 'Full bioavailable amino acid spectrum',
-    image: '/images/products/product boxes/egg&ricefeast-front.png',
+    image: '/images/products/product boxes/eggricefeast-front.png',
   },
   {
     match: /paneer/i,
@@ -119,9 +120,9 @@ const INGREDIENT_DEFINITIONS = [
 const MEAL_BOX_IMAGE_MAP = {
   'chicken-vegetables': '/images/products/product boxes/chickenharvest-front.png',
   'chicken-rice-vegetables': '/images/products/product boxes/chickenricefeast-front.png',
-  'egg-superfood': '/images/products/product boxes/egg&ricefeast-front.png',
-  'paneer-vegetables': '/images/products/product boxes/paneer&ricefeast-front.png',
-  'lamb-lentils': '/images/products/product boxes/lam&lentil-front.png',
+  'egg-superfood': '/images/products/product boxes/eggricefeast-front.png',
+  'paneer-vegetables': '/images/products/product boxes/paneerricefeast-front.png',
+  'lamb-lentils': '/images/products/product boxes/lamblentil-front.png',
   'paneer-delight': '/images/products/product boxes/paneerdelight-front.png',
   'chicken-broth': '/images/products/product boxes/chickenbroth-front.png',
 };
@@ -176,42 +177,64 @@ export default function ProductDetail({ product }) {
   const [added, setAdded] = useState(false);
   const [wishlistToast, setWishlistToast] = useState('');
   const [reviews, setReviews] = useState(() => (Array.isArray(product.reviews) ? product.reviews : []));
+  const [totalReviewCount, setTotalReviewCount] = useState(
+    () => product.reviewCount ?? (Array.isArray(product.reviews) ? product.reviews.length : 0)
+  );
+  const [syncedAvgRating, setSyncedAvgRating] = useState(
+    () => Number(product.averageRating) || 0
+  );
 
-  // Load reviews from localStorage on product change
+  // Sync shared customer reviews directly from PostgreSQL on mount/product change
   useEffect(() => {
-    try {
-      const storageKey = `furbowl_reviews_${product.slug || product.id || 'general'}`;
-      const saved = localStorage.getItem(storageKey);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          setReviews(parsed);
-          return;
-        }
-      }
-    } catch {
-      // ignore
-    }
-    setReviews(Array.isArray(product.reviews) ? product.reviews : []);
-  }, [product.slug, product.id, product.reviews]);
+    const initialList = Array.isArray(product.reviews) ? product.reviews : [];
+    setReviews(initialList);
+    setTotalReviewCount(product.reviewCount ?? initialList.length);
+    setSyncedAvgRating(Number(product.averageRating) || 0);
 
-  const reviewCount = reviews.length;
+    const targetSlug = product.slug || product.id;
+    if (!targetSlug) return;
+
+    let cancelled = false;
+    api.getProductReviews(targetSlug)
+      .then((res) => {
+        if (cancelled || !Array.isArray(res?.reviews)) return;
+        setReviews(res.reviews);
+        setTotalReviewCount(res.reviewCount ?? res.reviews.length);
+        setSyncedAvgRating(Number(res.averageRating) || 0);
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+    };
+  }, [product.slug, product.id, product.reviews, product.reviewCount, product.averageRating]);
+
+  const reviewCount = Math.max(reviews.length, Number(totalReviewCount) || 0);
   const averageRating =
-    reviewCount > 0
-      ? (reviews.reduce((acc, r) => acc + (Number(r.rating) || 0), 0) / reviewCount).toFixed(1)
-      : '0.0';
+    reviews.length > 0
+      ? (reviews.reduce((acc, r) => acc + (Number(r.rating) || 0), 0) / reviews.length).toFixed(1)
+      : syncedAvgRating > 0
+        ? Number(syncedAvgRating).toFixed(1)
+        : '0.0';
 
   const handleAddReview = (newReview) => {
     setReviews((prev) => {
-      const updated = [newReview, ...prev];
-      try {
-        const storageKey = `furbowl_reviews_${product.slug || product.id || 'general'}`;
-        localStorage.setItem(storageKey, JSON.stringify(updated));
-      } catch {
-        // ignore
-      }
-      return updated;
+      if (newReview?.id && prev.some((r) => r.id === newReview.id)) return prev;
+      return [newReview, ...prev];
     });
+    setTotalReviewCount((c) => c + 1);
+
+    const targetSlug = product.slug || product.id;
+    if (targetSlug) {
+      api.getProductReviews(targetSlug)
+        .then((res) => {
+          if (!Array.isArray(res?.reviews)) return;
+          setReviews(res.reviews);
+          setTotalReviewCount(res.reviewCount ?? res.reviews.length);
+          setSyncedAvgRating(Number(res.averageRating) || 0);
+        })
+        .catch(() => {});
+    }
   };
 
   // Accordion state

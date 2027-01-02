@@ -1,9 +1,47 @@
 import { Router } from 'express';
+import multer from 'multer';
+import path from 'path';
+import fs from 'fs';
 import prisma from '../config/database.js';
 import { authenticate, requireAdmin } from '../middleware/auth.js';
 import { restoreOrderStockAndCoupon } from '../services/orders.js';
+import { normalizeProductImageUrl, normalizeProductMedia } from '../utils/imageUrl.js';
+import {
+  DEFAULT_PACK_BUNDLES,
+  ensurePackBundlesSeeded,
+  formatPackBundle,
+} from './pack.routes.js';
 
 const router = Router();
+
+const uploadsDir = path.resolve(process.cwd(), 'uploads');
+fs.mkdirSync(uploadsDir, { recursive: true });
+
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => cb(null, uploadsDir),
+  filename: (req, file, cb) => {
+    const ext = path.extname(file.originalname || '').toLowerCase();
+    const safeExt = ['.png', '.jpg', '.jpeg', '.webp', '.gif', '.avif'].includes(ext) ? ext : '.png';
+    const baseName = path
+      .basename(file.originalname || 'photo', ext)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 32) || 'photo';
+    cb(null, `${baseName}-${Date.now()}-${Math.floor(Math.random() * 1000)}${safeExt}`);
+  },
+});
+
+const uploadMiddleware = multer({
+  storage,
+  limits: { fileSize: 10 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    if (!file.mimetype || !file.mimetype.startsWith('image/')) {
+      return cb(Object.assign(new Error('Only image files are allowed.'), { statusCode: 400 }));
+    }
+    cb(null, true);
+  },
+});
 
 function slugify(input) {
   return String(input || '')
@@ -245,7 +283,7 @@ router.get('/products', async (req, res, next) => {
 
     res.json({
       products: products.map((p) => ({
-        ...p,
+        ...normalizeProductMedia(p),
         variants: p.variants.map((v) => ({
           ...v,
           weightValue: Number(v.weightValue),
@@ -277,6 +315,7 @@ router.post('/products', async (req, res, next) => {
       isActive = true,
       sortOrder = 0,
       imageUrl,
+      galleryImages,
       variants = [],
     } = req.body;
 
@@ -323,6 +362,30 @@ router.post('/products', async (req, res, next) => {
       };
     });
 
+    const normalizedImages = [];
+    const primaryClean = normalizeProductImageUrl(imageUrl ? String(imageUrl).trim() : '');
+    if (primaryClean) {
+      normalizedImages.push({
+        url: primaryClean,
+        altText: name.trim(),
+        isPrimary: true,
+        sortOrder: 1,
+      });
+    }
+    if (Array.isArray(galleryImages)) {
+      galleryImages.forEach((url, idx) => {
+        const clean = normalizeProductImageUrl(String(url || '').trim());
+        if (clean && clean !== primaryClean) {
+          normalizedImages.push({
+            url: clean,
+            altText: `${name.trim()} - Photo ${idx + 2}`,
+            isPrimary: normalizedImages.length === 0,
+            sortOrder: normalizedImages.length + 1,
+          });
+        }
+      });
+    }
+
     const created = await prisma.product.create({
       data: {
         name: name.trim(),
@@ -338,15 +401,10 @@ router.post('/products', async (req, res, next) => {
         isFeatured: Boolean(isFeatured),
         isActive: Boolean(isActive),
         sortOrder: parseInt(sortOrder, 10) || 0,
-        ...(imageUrl
+        ...(normalizedImages.length > 0
           ? {
               images: {
-                create: {
-                  url: imageUrl.trim(),
-                  altText: name.trim(),
-                  isPrimary: true,
-                  sortOrder: 1,
-                },
+                create: normalizedImages,
               },
             }
           : {}),
@@ -397,6 +455,7 @@ router.patch('/products/:id', async (req, res, next) => {
       isActive,
       sortOrder,
       imageUrl,
+      galleryImages,
       variants,
       deletedVariantIds,
     } = req.body;
@@ -422,8 +481,30 @@ router.patch('/products/:id', async (req, res, next) => {
         data: productUpdate,
       });
 
-      if (imageUrl !== undefined) {
-        const cleanUrl = String(imageUrl || '').trim();
+      if (Array.isArray(galleryImages)) {
+        const primaryClean = normalizeProductImageUrl(
+          String(imageUrl !== undefined ? imageUrl : existing.images.find((i) => i.isPrimary)?.url || existing.images[0]?.url || '').trim()
+        );
+        const allUrls = [];
+        if (primaryClean) allUrls.push(primaryClean);
+        for (const u of galleryImages) {
+          const clean = normalizeProductImageUrl(String(u || '').trim());
+          if (clean && !allUrls.includes(clean)) allUrls.push(clean);
+        }
+        await tx.productImage.deleteMany({ where: { productId: id } });
+        for (let idx = 0; idx < allUrls.length; idx++) {
+          await tx.productImage.create({
+            data: {
+              productId: id,
+              url: allUrls[idx],
+              altText: `${productUpdate.name || existing.name}${idx === 0 ? '' : ` - Photo ${idx + 1}`}`,
+              isPrimary: idx === 0,
+              sortOrder: idx + 1,
+            },
+          });
+        }
+      } else if (imageUrl !== undefined) {
+        const cleanUrl = normalizeProductImageUrl(String(imageUrl || '').trim());
         const primaryImg = existing.images.find((img) => img.isPrimary) || existing.images[0];
         if (cleanUrl) {
           if (primaryImg) {
@@ -578,9 +659,9 @@ router.post('/products/sync-defaults', async (req, res, next) => {
     const DEFAULT_CATALOG = [
       { slug: 'chicken-harvest', altSlug: 'chicken-vegetables', name: 'Chicken Harvest', categoryId: mealsCat.id, foodType: 'WET', isVeg: false, sortOrder: 1, mrp: 150, pack1: 120, pack6: 600, pack10: 930, pack14: 1260, imageUrl: '/images/products/product boxes/chickenharvest-front.png', shortDescription: 'Whole chicken, liver, heart & gizzard with pumpkin, carrot, peas & sweet potato.' },
       { slug: 'chicken-homestyle', altSlug: 'chicken-rice-vegetables', name: 'Chicken Rice Feast', categoryId: mealsCat.id, foodType: 'WET', isVeg: false, sortOrder: 2, mrp: 150, pack1: 120, pack6: 600, pack10: 930, pack14: 1260, imageUrl: '/images/products/product boxes/chickenricefeast-front.png', shortDescription: 'Whole chicken, liver & heart with gentle cooked rice, vegetables & flaxseed.' },
-      { slug: 'golden-egg-quinoa', altSlug: 'egg-superfood', name: 'Egg & Rice Feast', categoryId: mealsCat.id, foodType: 'WET', isVeg: true, sortOrder: 3, mrp: 160, pack1: 110, pack6: 630, pack10: 990, pack14: 1345, imageUrl: '/images/products/product boxes/egg&ricefeast-front.png', shortDescription: 'Egg, rice, carrots, peas, corn, vegetable oils, vitamins & minerals.' },
-      { slug: 'paneer-rice-feast', altSlug: 'paneer-vegetables', name: 'Paneer Rice Feast', categoryId: mealsCat.id, foodType: 'WET', isVeg: true, sortOrder: 4, mrp: 160, pack1: 130, pack6: 630, pack10: 990, pack14: 1345, imageUrl: '/images/products/product boxes/paneer&ricefeast-front.png', shortDescription: 'Fresh paneer & split yellow mung dal cooked with rice, pumpkin & green beans.' },
-      { slug: 'lamb-lentil-harvest', altSlug: 'lamb-lentils', name: 'Lamb & Lentil', categoryId: mealsCat.id, foodType: 'WET', isVeg: false, sortOrder: 5, mrp: 190, pack1: 150, pack6: 750, pack10: 1180, pack14: 1595, imageUrl: '/images/products/product boxes/lam&lentil-front.png', shortDescription: 'Tender lamb paired with cooked lentils, carrots, peas & sweet potato.' },
+      { slug: 'golden-egg-quinoa', altSlug: 'egg-superfood', name: 'Egg & Rice Feast', categoryId: mealsCat.id, foodType: 'WET', isVeg: true, sortOrder: 3, mrp: 160, pack1: 110, pack6: 630, pack10: 990, pack14: 1345, imageUrl: '/images/products/product boxes/eggricefeast-front.png', shortDescription: 'Egg, rice, carrots, peas, corn, vegetable oils, vitamins & minerals.' },
+      { slug: 'paneer-rice-feast', altSlug: 'paneer-vegetables', name: 'Paneer Rice Feast', categoryId: mealsCat.id, foodType: 'WET', isVeg: true, sortOrder: 4, mrp: 160, pack1: 130, pack6: 630, pack10: 990, pack14: 1345, imageUrl: '/images/products/product boxes/paneerricefeast-front.png', shortDescription: 'Fresh paneer & split yellow mung dal cooked with rice, pumpkin & green beans.' },
+      { slug: 'lamb-lentil-harvest', altSlug: 'lamb-lentils', name: 'Lamb & Lentil', categoryId: mealsCat.id, foodType: 'WET', isVeg: false, sortOrder: 5, mrp: 190, pack1: 150, pack6: 750, pack10: 1180, pack14: 1595, imageUrl: '/images/products/product boxes/lamblentil-front.png', shortDescription: 'Tender lamb paired with cooked lentils, carrots, peas & sweet potato.' },
       { slug: 'paneer-greens', altSlug: 'paneer-delight', name: 'Paneer Delight', categoryId: mealsCat.id, foodType: 'WET', isVeg: true, sortOrder: 6, mrp: 160, pack1: 130, pack6: 630, pack10: 990, pack14: 1345, imageUrl: '/images/products/product boxes/paneerdelight-front.png', shortDescription: 'High-protein vegetarian meal with 20% fresh paneer, moong dal, oats & veggies.' },
       { slug: 'golden-chicken-broth', altSlug: 'chicken-broth', name: 'Chicken Broth', categoryId: brothCat.id, foodType: 'BROTH', isVeg: false, sortOrder: 7, mrp: 140, pack1: 110, pack6: 550, pack10: 870, pack14: 1175, imageUrl: '/images/products/product boxes/chickenbroth-front.png', shortDescription: 'Slow-simmered chicken broth with carrots, potatoes, peas, minerals & vitamins.' },
     ];
@@ -1145,6 +1226,205 @@ router.put('/settings', async (req, res, next) => {
         flatShippingFee: Number(updated.flatShippingFee),
       },
     });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// ─── 9. DIRECT PHOTO UPLOAD (/api/v1/admin/upload) ──────────────────────────
+
+router.post('/upload', (req, res, next) => {
+  uploadMiddleware.single('photo')(req, res, (err) => {
+    if (err) {
+      return res.status(err.statusCode || 400).json({ error: err.message || 'Image upload failed' });
+    }
+    if (!req.file) {
+      return res.status(400).json({ error: 'Please select an image file to upload.' });
+    }
+    return res.status(201).json({
+      url: `/api/v1/uploads/${req.file.filename}`,
+      filename: req.file.filename,
+    });
+  });
+});
+
+// ─── 10. PACKS & BUNDLES (/api/v1/admin/packs) ─────────────────────────────
+
+router.get('/packs', async (req, res, next) => {
+  try {
+    await ensurePackBundlesSeeded();
+    const { type } = req.query;
+    const where = {};
+    if (type && type !== 'ALL') {
+      where.type = String(type).toUpperCase();
+    }
+    const packs = await prisma.packBundle.findMany({
+      where,
+      orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],
+    });
+    res.json({ packs: packs.map(formatPackBundle) });
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.post('/packs/sync-defaults', async (req, res, next) => {
+  try {
+    await ensurePackBundlesSeeded();
+    let createdCount = 0;
+    for (const pack of DEFAULT_PACK_BUNDLES) {
+      const existing = await prisma.packBundle.findUnique({ where: { slug: pack.slug } });
+      if (!existing) {
+        await prisma.packBundle.create({ data: pack });
+        createdCount += 1;
+      }
+    }
+    res.json({ createdCount, message: `Synced ${createdCount} pack(s) to PostgreSQL.` });
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.post('/packs', async (req, res, next) => {
+  try {
+    await ensurePackBundlesSeeded();
+    const {
+      title,
+      shortName,
+      slug,
+      type = 'VALUE_BUNDLE',
+      subtitle,
+      description,
+      packCount = 6,
+      sizeLabel,
+      badge,
+      isSuperSaver = false,
+      isFeaturedOnHome = false,
+      mrp,
+      sellingPrice,
+      imageUrl,
+      ingredientsSummary,
+      breakdown,
+      isActive = true,
+      sortOrder = 0,
+    } = req.body;
+
+    if (!title || !sellingPrice) {
+      return res.status(400).json({ error: 'Pack title and selling price are required.' });
+    }
+
+    let candidateSlug = slugify(slug || title);
+    const existingSlug = await prisma.packBundle.findUnique({ where: { slug: candidateSlug } });
+    if (existingSlug) {
+      candidateSlug = `${candidateSlug}-${Date.now().toString().slice(-4)}`;
+    }
+
+    const cleanPrice = Number(sellingPrice) || 0;
+    const cleanMrp = Number(mrp) || cleanPrice;
+
+    const created = await prisma.packBundle.create({
+      data: {
+        slug: candidateSlug,
+        type: String(type).toUpperCase() === 'TRIAL_PACK' ? 'TRIAL_PACK' : 'VALUE_BUNDLE',
+        title: String(title).trim(),
+        shortName: shortName ? String(shortName).trim() : String(title).trim(),
+        subtitle: subtitle ? String(subtitle).trim() : null,
+        description: description ? String(description).trim() : null,
+        packCount: Math.max(1, parseInt(packCount, 10) || 6),
+        sizeLabel: sizeLabel ? String(sizeLabel).trim() : `${parseInt(packCount, 10) || 6} × 100g`,
+        badge: badge ? String(badge).trim() : null,
+        isSuperSaver: Boolean(isSuperSaver),
+        isFeaturedOnHome: Boolean(isFeaturedOnHome),
+        mrp: cleanMrp,
+        sellingPrice: cleanPrice,
+        imageUrl: normalizeProductImageUrl(imageUrl ? String(imageUrl).trim() : null),
+        ingredientsSummary: ingredientsSummary ? String(ingredientsSummary).trim() : null,
+        breakdown: Array.isArray(breakdown) ? breakdown : [],
+        isActive: Boolean(isActive),
+        sortOrder: parseInt(sortOrder, 10) || 0,
+      },
+    });
+
+    res.status(201).json({ pack: formatPackBundle(created) });
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.patch('/packs/:id', async (req, res, next) => {
+  try {
+    await ensurePackBundlesSeeded();
+    const { id } = req.params;
+    const existing = await prisma.packBundle.findUnique({ where: { id } });
+    if (!existing) {
+      return res.status(404).json({ error: 'Pack or bundle not found.' });
+    }
+
+    const {
+      title,
+      shortName,
+      slug,
+      type,
+      subtitle,
+      description,
+      packCount,
+      sizeLabel,
+      badge,
+      isSuperSaver,
+      isFeaturedOnHome,
+      mrp,
+      sellingPrice,
+      imageUrl,
+      ingredientsSummary,
+      breakdown,
+      isActive,
+      sortOrder,
+    } = req.body;
+
+    const data = {};
+    if (title !== undefined) data.title = String(title).trim();
+    if (shortName !== undefined) data.shortName = shortName ? String(shortName).trim() : null;
+    if (slug !== undefined && String(slug).trim()) data.slug = slugify(slug);
+    if (type !== undefined) data.type = String(type).toUpperCase() === 'TRIAL_PACK' ? 'TRIAL_PACK' : 'VALUE_BUNDLE';
+    if (subtitle !== undefined) data.subtitle = subtitle ? String(subtitle).trim() : null;
+    if (description !== undefined) data.description = description ? String(description).trim() : null;
+    if (packCount !== undefined) data.packCount = Math.max(1, parseInt(packCount, 10) || 1);
+    if (sizeLabel !== undefined) data.sizeLabel = sizeLabel ? String(sizeLabel).trim() : null;
+    if (badge !== undefined) data.badge = badge ? String(badge).trim() : null;
+    if (isSuperSaver !== undefined) data.isSuperSaver = Boolean(isSuperSaver);
+    if (isFeaturedOnHome !== undefined) data.isFeaturedOnHome = Boolean(isFeaturedOnHome);
+    if (mrp !== undefined) data.mrp = Number(mrp) || 0;
+    if (sellingPrice !== undefined) data.sellingPrice = Number(sellingPrice) || 0;
+    if (imageUrl !== undefined) data.imageUrl = normalizeProductImageUrl(imageUrl ? String(imageUrl).trim() : null);
+    if (ingredientsSummary !== undefined) data.ingredientsSummary = ingredientsSummary ? String(ingredientsSummary).trim() : null;
+    if (breakdown !== undefined) data.breakdown = Array.isArray(breakdown) ? breakdown : [];
+    if (isActive !== undefined) data.isActive = Boolean(isActive);
+    if (sortOrder !== undefined) data.sortOrder = parseInt(sortOrder, 10) || 0;
+
+    const updated = await prisma.packBundle.update({
+      where: { id },
+      data,
+    });
+
+    res.json({ pack: formatPackBundle(updated) });
+  } catch (error) {
+    if (error.code === 'P2002') {
+      return res.status(400).json({ error: 'A pack with this slug already exists.' });
+    }
+    next(error);
+  }
+});
+
+router.delete('/packs/:id', async (req, res, next) => {
+  try {
+    await ensurePackBundlesSeeded();
+    const { id } = req.params;
+    const existing = await prisma.packBundle.findUnique({ where: { id } });
+    if (!existing) {
+      return res.status(404).json({ error: 'Pack or bundle not found.' });
+    }
+    await prisma.packBundle.delete({ where: { id } });
+    res.json({ deleted: true });
   } catch (error) {
     next(error);
   }

@@ -31,7 +31,7 @@ const CORE_RECIPES = [
     slug: 'golden-egg-quinoa',
     price: 189,
     size: '100g Packet',
-    image: '/images/products/product boxes/egg&ricefeast-front.png',
+    image: '/images/products/product boxes/eggricefeast-front.png',
     description: 'Farm eggs, ancient Andean quinoa, and pumpkin — perfect for next week’s superfood energy boost.',
   },
   {
@@ -47,7 +47,7 @@ const CORE_RECIPES = [
     slug: 'lamb-lentil-harvest',
     price: 219,
     size: '100g Packet',
-    image: '/images/products/product boxes/lam&lentil-front.png',
+    image: '/images/products/product boxes/lamblentil-front.png',
     description: 'Slow-cooked lamb with sprouted lentils & zucchini for peak stamina and muscle recovery.',
   },
   {

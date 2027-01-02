@@ -77,6 +77,8 @@ services:
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
       RUN_DB_SEED: ${RUN_DB_SEED:-false}
+    volumes:
+      - uploads_data:/app/uploads
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:5000/api/health >/dev/null 2>&1 || exit 1"]
       interval: 15s
@@ -142,6 +144,7 @@ services:
 volumes:
   pgdata:
   redisdata:
+  uploads_data:
   caddy_data:
   caddy_config:
 

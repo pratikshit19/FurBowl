@@ -177,6 +177,13 @@ export const api = {
   getFeaturedProducts: () => apiFetch('/products/featured'),
   getProduct: (slug) => apiFetch(`/products/${slug}`),
 
+  // Packs & Bundles (Trial Packs + Value Bundles)
+  getPacks: (params) => {
+    const query = params ? new URLSearchParams(params).toString() : '';
+    return apiFetch(`/packs${query ? `?${query}` : ''}`);
+  },
+  getPack: (slug) => apiFetch(`/packs/${slug}`),
+
   // Categories
   getCategories: () => apiFetch('/categories'),
 

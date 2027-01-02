@@ -142,8 +142,8 @@ const MOCK_PRODUCTS = {
     foodType: 'WET',
     category: { name: 'Meals', slug: 'meals' },
     images: [
-      { url: '/images/products/product boxes/egg&ricefeast-front.png', altText: 'Egg & Rice Feast' },
-      { url: '/images/products/product boxes/egg&ricefeast-back.png', altText: 'Egg & Rice Feast — Ingredients & Nutrition' },
+      { url: '/images/products/product boxes/eggricefeast-front.png', altText: 'Egg & Rice Feast' },
+      { url: '/images/products/product boxes/eggricefeast-back.png', altText: 'Egg & Rice Feast — Ingredients & Nutrition' },
     ],
     variants: [
       { id: 'v3-1', name: 'Pack of 1', count: 1, badge: '31% OFF', subtitle: '1 × 100g • Single Pack', mrp: 160, sellingPrice: 110, stockQuantity: 100 },
@@ -275,8 +275,8 @@ const MOCK_PRODUCTS = {
     foodType: 'WET',
     category: { name: 'Meals', slug: 'meals' },
     images: [
-      { url: '/images/products/product boxes/lam&lentil-front.png', altText: 'Lamb & Lentil' },
-      { url: '/images/products/product boxes/lam&lentil-back.png', altText: 'Lamb & Lentil — Ingredients & Nutrition' },
+      { url: '/images/products/product boxes/lamblentil-front.png', altText: 'Lamb & Lentil' },
+      { url: '/images/products/product boxes/lamblentil-back.png', altText: 'Lamb & Lentil — Ingredients & Nutrition' },
     ],
     variants: [
       { id: 'v5-1', name: 'Pack of 1', count: 1, badge: '21% OFF', subtitle: '1 × 100g • Single Pack', mrp: 190, sellingPrice: 150, stockQuantity: 100 },
@@ -421,8 +421,8 @@ const MOCK_PRODUCTS = {
     foodType: 'WET',
     category: { name: 'Meals', slug: 'meals' },
     images: [
-      { url: '/images/products/product boxes/egg&ricefeast-front.png', altText: 'Egg & Rice Feast' },
-      { url: '/images/products/product boxes/egg&ricefeast-back.png', altText: 'Egg & Rice Feast — Ingredients & Nutrition' },
+      { url: '/images/products/product boxes/eggricefeast-front.png', altText: 'Egg & Rice Feast' },
+      { url: '/images/products/product boxes/eggricefeast-back.png', altText: 'Egg & Rice Feast — Ingredients & Nutrition' },
     ],
     variants: [
       { id: 'v-es-1', name: 'Pack of 1', count: 1, badge: '31% OFF', subtitle: '1 × 100g • Single Pack', mrp: 160, sellingPrice: 110, stockQuantity: 100 },
@@ -468,8 +468,8 @@ const MOCK_PRODUCTS = {
     foodType: 'WET',
     category: { name: 'Meals', slug: 'meals' },
     images: [
-      { url: '/images/products/product boxes/paneer&ricefeast-front.png', altText: 'Paneer Rice Feast' },
-      { url: '/images/products/product boxes/paneer&ricefeast-back.png', altText: 'Paneer Rice Feast — Ingredients & Nutrition' },
+      { url: '/images/products/product boxes/paneerricefeast-front.png', altText: 'Paneer Rice Feast' },
+      { url: '/images/products/product boxes/paneerricefeast-back.png', altText: 'Paneer Rice Feast — Ingredients & Nutrition' },
     ],
     variants: [
       { id: 'v-prf-1', name: 'Pack of 1', count: 1, badge: '19% OFF', subtitle: '1 × 150g • Single Pack', mrp: 160, sellingPrice: 130, stockQuantity: 100 },
@@ -515,8 +515,8 @@ const MOCK_PRODUCTS = {
     foodType: 'WET',
     category: { name: 'Meals', slug: 'meals' },
     images: [
-      { url: '/images/products/product boxes/paneer&ricefeast-front.png', altText: 'Paneer Rice Feast' },
-      { url: '/images/products/product boxes/paneer&ricefeast-back.png', altText: 'Paneer Rice Feast — Ingredients & Nutrition' },
+      { url: '/images/products/product boxes/paneerricefeast-front.png', altText: 'Paneer Rice Feast' },
+      { url: '/images/products/product boxes/paneerricefeast-back.png', altText: 'Paneer Rice Feast — Ingredients & Nutrition' },
     ],
     variants: [
       { id: 'v-pv-1', name: 'Pack of 1', count: 1, badge: '19% OFF', subtitle: '1 × 150g • Single Pack', mrp: 160, sellingPrice: 130, stockQuantity: 100 },
@@ -560,8 +560,8 @@ const MOCK_PRODUCTS = {
     foodType: 'WET',
     category: { name: 'Meals', slug: 'meals' },
     images: [
-      { url: '/images/products/product boxes/lam&lentil-front.png', altText: 'Lamb & Lentil' },
-      { url: '/images/products/product boxes/lam&lentil-back.png', altText: 'Lamb & Lentil — Ingredients & Nutrition' },
+      { url: '/images/products/product boxes/lamblentil-front.png', altText: 'Lamb & Lentil' },
+      { url: '/images/products/product boxes/lamblentil-back.png', altText: 'Lamb & Lentil — Ingredients & Nutrition' },
     ],
     variants: [
       { id: 'v-ll-1', name: 'Pack of 1', count: 1, badge: '21% OFF', subtitle: '1 × 100g • Single Pack', mrp: 190, sellingPrice: 150, stockQuantity: 100 },
@@ -608,9 +608,9 @@ const MOCK_PRODUCTS = {
     images: [
       { url: '/images/products/bundles/bundle-x7.png', altText: 'All Recipes Wet Dog Food Pack – 7 x 100g' },
       { url: '/images/products/product boxes/chickenharvest-front.png', altText: 'Chicken & Vegetables' },
-      { url: '/images/products/product boxes/lam&lentil-front.png', altText: 'Lamb & Lentils' },
-      { url: '/images/products/product boxes/egg&ricefeast-front.png', altText: 'Egg Superfood' },
-      { url: '/images/products/product boxes/paneer&ricefeast-front.png', altText: 'Paneer & Vegetables' },
+      { url: '/images/products/product boxes/lamblentil-front.png', altText: 'Lamb & Lentils' },
+      { url: '/images/products/product boxes/eggricefeast-front.png', altText: 'Egg Superfood' },
+      { url: '/images/products/product boxes/paneerricefeast-front.png', altText: 'Paneer & Vegetables' },
     ],
     variants: [
       { id: 'v-tp-7a', name: 'Pack of 7 (7 x 100g)', mrp: 839, sellingPrice: 699, stockQuantity: 100 },
@@ -694,7 +694,7 @@ const MOCK_PRODUCTS = {
     category: { name: 'Trial Packs', slug: 'trial-packs' },
     images: [
       { url: '/images/products/bundles/chickenharvest-chickenfeast-lamblentil-trial-pack.png', altText: 'Chicken & Lamb Wet Dog Food Pack – 7 x 100g' },
-      { url: '/images/products/product boxes/lam&lentil-front.png', altText: 'Lamb & Lentils' },
+      { url: '/images/products/product boxes/lamblentil-front.png', altText: 'Lamb & Lentils' },
       { url: '/images/products/product boxes/chickenharvest-front.png', altText: 'Chicken & Vegetables' },
     ],
     variants: [
@@ -783,8 +783,8 @@ const MOCK_PRODUCTS = {
     images: [
       { url: '/images/products/bundles/2chickenharvest-2lamblentil-3different.png', altText: 'Meat & Veggie Wet Dog Food Pack – 7 x 100g' },
       { url: '/images/products/product boxes/chickenharvest-front.png', altText: 'Chicken & Vegetables' },
-      { url: '/images/products/product boxes/lam&lentil-front.png', altText: 'Lamb & Lentils' },
-      { url: '/images/products/product boxes/paneer&ricefeast-front.png', altText: 'Paneer & Vegetables' },
+      { url: '/images/products/product boxes/lamblentil-front.png', altText: 'Lamb & Lentils' },
+      { url: '/images/products/product boxes/paneerricefeast-front.png', altText: 'Paneer & Vegetables' },
     ],
     variants: [
       { id: 'v-tp-7mv', name: 'Pack of 7 (7 x 100g)', mrp: 839, sellingPrice: 699, stockQuantity: 100 },
@@ -828,7 +828,7 @@ const MOCK_PRODUCTS = {
     images: [
       { url: '/images/products/bundles/bundle-x7.png', altText: 'Pack of 7 Fresh Dog Food' },
       { url: '/images/products/product boxes/chickenharvest-front.png', altText: 'Chicken & Vegetables' },
-      { url: '/images/products/product boxes/lam&lentil-front.png', altText: 'Lamb & Lentils' },
+      { url: '/images/products/product boxes/lamblentil-front.png', altText: 'Lamb & Lentils' },
     ],
     variants: [{ id: 'v-mp-7', name: 'Pack of 7 (7 x 100g)', mrp: 839, sellingPrice: 699, stockQuantity: 100 }],
   },
@@ -867,7 +867,7 @@ const MOCK_PRODUCTS = {
     images: [
       { url: '/images/products/bundles/bundle-x7.png', altText: 'Pack of 7 Fresh Dog Food' },
       { url: '/images/products/product boxes/chickenharvest-front.png', altText: 'Chicken & Vegetables' },
-      { url: '/images/products/product boxes/lam&lentil-front.png', altText: 'Lamb & Lentils' },
+      { url: '/images/products/product boxes/lamblentil-front.png', altText: 'Lamb & Lentils' },
     ],
     variants: [{ id: 'v-mp-7', name: 'Pack of 7 (7 x 100g)', mrp: 839, sellingPrice: 699, stockQuantity: 100 }],
   },
@@ -942,7 +942,7 @@ const MOCK_PRODUCTS = {
       { url: '/images/products/bundles/bundle-x21.png', altText: 'Pack of 14 Fresh Dog Food' },
       { url: '/images/products/bundles/bundle-x14.png', altText: 'Pack of 14 Variety' },
       { url: '/images/products/product boxes/chickenharvest-front.png', altText: 'Chicken Harvest' },
-      { url: '/images/products/product boxes/lam&lentil-front.png', altText: 'Lamb & Lentil' },
+      { url: '/images/products/product boxes/lamblentil-front.png', altText: 'Lamb & Lentil' },
     ],
     variants: [{ id: 'v-mp-14', name: 'Pack of 14 (14 x 100g)', mrp: 2100, sellingPrice: 1260, stockQuantity: 100 }],
   },
@@ -1021,7 +1021,7 @@ const MOCK_PRODUCTS = {
       { url: '/images/products/bundles/bundle-x28.png', altText: 'Pack of 28 Fresh Dog Food' },
       { url: '/images/products/bundles/bundle-x14.png', altText: 'All Recipes Multi-Pack' },
       { url: '/images/products/product boxes/chickenharvest-front.png', altText: 'Chicken & Vegetables' },
-      { url: '/images/products/product boxes/lam&lentil-front.png', altText: 'Lamb & Lentils' },
+      { url: '/images/products/product boxes/lamblentil-front.png', altText: 'Lamb & Lentils' },
     ],
     variants: [{ id: 'v-mp-28', name: 'Pack of 28 (28 x 100g)', mrp: 3359, sellingPrice: 2499, stockQuantity: 100 }],
   },
@@ -1113,8 +1113,8 @@ const MOCK_PRODUCTS = {
     images: [
       { url: '/images/products/bundles/bundle-x28.png', altText: 'All Recipes Dog Food Monthly Pack' },
       { url: '/images/products/product boxes/chickenharvest-front.png', altText: 'Chicken & Vegetables' },
-      { url: '/images/products/product boxes/lam&lentil-front.png', altText: 'Lamb & Lentils' },
-      { url: '/images/products/product boxes/paneer&ricefeast-front.png', altText: 'Paneer & Vegetables' },
+      { url: '/images/products/product boxes/lamblentil-front.png', altText: 'Lamb & Lentils' },
+      { url: '/images/products/product boxes/paneerricefeast-front.png', altText: 'Paneer & Vegetables' },
     ],
     variants: [{ id: 'v-mp-30', name: '30 x 100g Pack', mrp: 3599, sellingPrice: 2699, stockQuantity: 100 }],
   },
@@ -1250,6 +1250,42 @@ async function getProduct(slug) {
       { cache: 'no-store' }
     );
     if (res.status === 404) {
+      // Check managed Packs & Bundles before falling back to static mocks
+      try {
+        const packRes = await fetch(`${apiUrl}/packs/${slug}`, { cache: 'no-store' });
+        if (packRes.ok) {
+          const packData = await packRes.json();
+          const p = packData?.pack;
+          if (p) {
+            const packProduct = {
+              ...(mockFallback || {}),
+              id: p.id,
+              name: p.title,
+              slug: p.slug,
+              badge: p.badge || (p.type === 'TRIAL_PACK' ? '7-Day Discovery Pack' : 'Value Bundle'),
+              shortDescription: p.subtitle || p.description || `${p.packCount} × 100g Fresh Meals`,
+              description: p.description || p.subtitle || '100% human-grade gently steam-cooked meals.',
+              ingredients: p.ingredientsSummary || mockFallback?.ingredients || 'Chicken, Lamb, Egg, Paneer, Pumpkin, Carrots & Rice.',
+              images: p.imageUrl
+                ? [{ url: p.imageUrl, altText: p.title }]
+                : mockFallback?.images || [{ url: '/images/products/bundles/bundle-x7.png', altText: p.title }],
+              variants: [
+                {
+                  id: p.id,
+                  name: p.sizeLabel || `Pack of ${p.packCount}`,
+                  mrp: Number(p.mrp) || Number(p.sellingPrice),
+                  sellingPrice: Number(p.sellingPrice),
+                  stockQuantity: 100,
+                },
+              ],
+              reviews: [],
+            };
+            return { product: packProduct, relatedProducts: [] };
+          }
+        }
+      } catch {
+        // fallback below
+      }
       // API doesn't know this slug — use mock if available, otherwise 404
       if (mockFallback) {
         const related = Object.values(MOCK_PRODUCTS).filter((p) => p.slug !== slug);

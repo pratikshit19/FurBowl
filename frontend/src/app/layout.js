@@ -62,7 +62,6 @@ const jsonLd = {
       'email': 'support.praso@gmail.com',
       'sameAs': [
         'https://instagram.com/praso.in',
-        'https://facebook.com/praso.in',
       ],
       'contactPoint': {
         '@type': 'ContactPoint',

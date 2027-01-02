@@ -75,8 +75,8 @@ const DEFAULT_UPSELLS = [
     price: 150,
     mrp: 190,
     isVeg: false,
-    imageUrl: '/images/products/product boxes/lam&lentil-front.png',
-    fallbackImg: '/images/products/product boxes/lam&lentil-front.png',
+    imageUrl: '/images/products/product boxes/lamblentil-front.png',
+    fallbackImg: '/images/products/product boxes/lamblentil-front.png',
     badge: 'High Iron',
   },
 ];

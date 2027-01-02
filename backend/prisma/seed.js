@@ -282,8 +282,8 @@ async function main() {
   });
 
   for (const img of [
-    { id: 'img-geq-1', url: '/images/products/product boxes/egg&ricefeast-front.png', altText: 'Praso Egg & Rice Feast - Front', sortOrder: 1, isPrimary: true },
-    { id: 'img-geq-2', url: '/images/products/product boxes/egg&ricefeast-back.png', altText: 'Praso Egg & Rice Feast - Back', sortOrder: 2, isPrimary: false },
+    { id: 'img-geq-1', url: '/images/products/product boxes/eggricefeast-front.png', altText: 'Praso Egg & Rice Feast - Front', sortOrder: 1, isPrimary: true },
+    { id: 'img-geq-2', url: '/images/products/product boxes/eggricefeast-back.png', altText: 'Praso Egg & Rice Feast - Back', sortOrder: 2, isPrimary: false },
   ]) {
     await prisma.productImage.upsert({
       where: { id: img.id },
@@ -437,8 +437,8 @@ async function main() {
   });
 
   for (const img of [
-    { id: 'img-prf-1', url: '/images/products/product boxes/paneer&ricefeast-front.png', altText: 'Praso Paneer Rice Feast - Front', sortOrder: 1, isPrimary: true },
-    { id: 'img-prf-2', url: '/images/products/product boxes/paneer&ricefeast-back.png', altText: 'Praso Paneer Rice Feast - Back', sortOrder: 2, isPrimary: false },
+    { id: 'img-prf-1', url: '/images/products/product boxes/paneerricefeast-front.png', altText: 'Praso Paneer Rice Feast - Front', sortOrder: 1, isPrimary: true },
+    { id: 'img-prf-2', url: '/images/products/product boxes/paneerricefeast-back.png', altText: 'Praso Paneer Rice Feast - Back', sortOrder: 2, isPrimary: false },
   ]) {
     await prisma.productImage.upsert({
       where: { id: img.id },
@@ -521,8 +521,8 @@ async function main() {
   });
 
   for (const img of [
-    { id: 'img-llh-1', url: '/images/products/product boxes/lam&lentil-front.png', altText: 'Praso Lamb & Lentil - Front', sortOrder: 1, isPrimary: true },
-    { id: 'img-llh-2', url: '/images/products/product boxes/lam&lentil-back.png', altText: 'Praso Lamb & Lentil - Back', sortOrder: 2, isPrimary: false },
+    { id: 'img-llh-1', url: '/images/products/product boxes/lamblentil-front.png', altText: 'Praso Lamb & Lentil - Front', sortOrder: 1, isPrimary: true },
+    { id: 'img-llh-2', url: '/images/products/product boxes/lamblentil-back.png', altText: 'Praso Lamb & Lentil - Back', sortOrder: 2, isPrimary: false },
   ]) {
     await prisma.productImage.upsert({
       where: { id: img.id },

@@ -5,7 +5,11 @@ const nextConfig = {
   async rewrites() {
     const backendOrigin =
       process.env.BACKEND_ORIGIN ||
-      (process.env.VERCEL ? 'https://furbowl.onrender.com' : '');
+      (process.env.VERCEL
+        ? 'https://furbowl.onrender.com'
+        : process.env.NODE_ENV === 'development'
+          ? 'http://127.0.0.1:5000'
+          : '');
     if (!backendOrigin) return [];
     const normalizedOrigin = backendOrigin.replace(/\/+$/, '');
     return [

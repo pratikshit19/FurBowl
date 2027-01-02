@@ -44,7 +44,7 @@ const PLACEHOLDER_PRODUCTS = [
     isFeatured: true,
     foodType: 'WET',
     category: { slug: 'meals' },
-    images: [{ url: '/images/products/product boxes/egg&ricefeast-front.png', altText: 'Egg & Rice Feast' }],
+    images: [{ url: '/images/products/product boxes/eggricefeast-front.png', altText: 'Egg & Rice Feast' }],
     variants: [{ mrp: 160, sellingPrice: 110, size: '100g Packet' }],
   },
   {
@@ -56,7 +56,7 @@ const PLACEHOLDER_PRODUCTS = [
     isFeatured: true,
     foodType: 'WET',
     category: { slug: 'meals' },
-    images: [{ url: '/images/products/product boxes/paneer&ricefeast-front.png', altText: 'Paneer Rice Feast' }],
+    images: [{ url: '/images/products/product boxes/paneerricefeast-front.png', altText: 'Paneer Rice Feast' }],
     variants: [{ mrp: 160, sellingPrice: 130, size: '150g Packet' }],
   },
   {
@@ -68,7 +68,7 @@ const PLACEHOLDER_PRODUCTS = [
     isFeatured: true,
     foodType: 'WET',
     category: { slug: 'meals' },
-    images: [{ url: '/images/products/product boxes/lam&lentil-front.png', altText: 'Lamb & Lentil' }],
+    images: [{ url: '/images/products/product boxes/lamblentil-front.png', altText: 'Lamb & Lentil' }],
     variants: [{ mrp: 190, sellingPrice: 150, size: '100g Packet' }],
   },
   {
@@ -257,9 +257,27 @@ async function getProducts(searchParams) {
   return { products: filteredProducts, pagination: null };
 }
 
+async function getPacks() {
+  try {
+    const apiUrl = process.env.INTERNAL_API_URL || process.env.NEXT_PUBLIC_API_URL;
+    if (!apiUrl || apiUrl.startsWith('/')) return [];
+    const res = await fetch(`${apiUrl}/packs`, { cache: 'no-store' });
+    if (res.ok) {
+      const data = await res.json();
+      return Array.isArray(data?.packs) ? data.packs : [];
+    }
+  } catch {
+    // fallback handled in ShopCatalogVisual
+  }
+  return [];
+}
+
 export default async function ShopPage({ searchParams }) {
   const params = await searchParams;
-  const { products: dbProducts } = await getProducts(params);
+  const [{ products: dbProducts }, dbPacks] = await Promise.all([
+    getProducts(params),
+    getPacks(),
+  ]);
 
   // Determine initial active tab from query parameters
   let initialTab = 'meals';
@@ -303,7 +321,7 @@ export default async function ShopPage({ searchParams }) {
         </div>
 
         {/* Visual Catalog (Fresh Meals, Curated Trial Packs & Multi-Pack Bundles) */}
-        <ShopCatalogVisual initialTab={initialTab} dbProducts={dbProducts} />
+        <ShopCatalogVisual initialTab={initialTab} dbProducts={dbProducts} dbPacks={dbPacks} />
       </div>
     </div>
   );

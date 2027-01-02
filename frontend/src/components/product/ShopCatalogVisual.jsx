@@ -164,9 +164,9 @@ const TABS = [
 const POUCH_IMAGE_MAP = {
   'chicken-vegetables': '/images/products/product boxes/chickenharvest-front.png',
   'chicken-rice-vegetables': '/images/products/product boxes/chickenricefeast-front.png',
-  'egg-superfood': '/images/products/product boxes/egg&ricefeast-front.png',
-  'paneer-vegetables': '/images/products/product boxes/paneer&ricefeast-front.png',
-  'lamb-lentils': '/images/products/product boxes/lam&lentil-front.png',
+  'egg-superfood': '/images/products/product boxes/eggricefeast-front.png',
+  'paneer-vegetables': '/images/products/product boxes/paneerricefeast-front.png',
+  'lamb-lentils': '/images/products/product boxes/lamblentil-front.png',
   'paneer-delight': '/images/products/product boxes/paneerdelight-front.png',
   'chicken-broth': '/images/products/product boxes/chickenbroth-front.png',
 };
@@ -223,7 +223,7 @@ const RECIPE_VISUALS = {
   },
 };
 
-export default function ShopCatalogVisual({ initialTab = 'meals', dbProducts = [] }) {
+export default function ShopCatalogVisual({ initialTab = 'meals', dbProducts = [], dbPacks = [] }) {
   const [activeTab, setActiveTab] = useState(initialTab);
   const [dietFilter, setDietFilter] = useState('ALL'); // 'ALL' | 'VEG' | 'NON_VEG'
   const [addedSlug, setAddedSlug] = useState(null);
@@ -231,6 +231,9 @@ export default function ShopCatalogVisual({ initialTab = 'meals', dbProducts = [
   const [addedPackKey, setAddedPackKey] = useState(null);
   const [clientDbProducts, setClientDbProducts] = useState(() =>
     Array.isArray(dbProducts) ? dbProducts : []
+  );
+  const [clientDbPacks, setClientDbPacks] = useState(() =>
+    Array.isArray(dbPacks) ? dbPacks : []
   );
 
   useEffect(() => {
@@ -251,6 +254,24 @@ export default function ShopCatalogVisual({ initialTab = 'meals', dbProducts = [
       cancelled = true;
     };
   }, [dbProducts]);
+
+  useEffect(() => {
+    if (Array.isArray(dbPacks) && dbPacks.length > 0) {
+      setClientDbPacks(dbPacks);
+      return;
+    }
+    let cancelled = false;
+    api.getPacks()
+      .then((res) => {
+        if (!cancelled && Array.isArray(res?.packs) && res.packs.length > 0) {
+          setClientDbPacks(res.packs);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [dbPacks]);
 
   const addItem = useCartStore((state) => state.addItem);
   const { toggleItem: toggleWishlist, isWishlisted } = useWishlistStore();
@@ -321,6 +342,7 @@ export default function ShopCatalogVisual({ initialTab = 'meals', dbProducts = [
         name: pack.title,
         slug: pack.slug,
         isVeg: false,
+        isBundle: true,
         images: [{ url: primaryImg, altText: pack.title }],
       },
       {
@@ -389,10 +411,45 @@ export default function ShopCatalogVisual({ initialTab = 'meals', dbProducts = [
     return [...merged, ...extraProducts];
   }, [clientDbProducts]);
 
+  const trialPacksList = useMemo(() => {
+    const live = (clientDbPacks || []).filter((p) => p.type === 'TRIAL_PACK');
+    if (live.length === 0) return TRIAL_PACKS;
+    return live.map((p) => ({
+      id: p.id,
+      slug: p.slug,
+      title: p.title,
+      shortName: p.shortName || p.title,
+      packCount: Number(p.packCount) || 7,
+      totalWeight: p.sizeLabel || `${(Number(p.packCount) || 7) * 100}g`,
+      tagline: p.subtitle || `${p.packCount} Packets`,
+      price: Number(p.sellingPrice),
+      originalPrice: Number(p.mrp),
+      flagship: Boolean(p.isSuperSaver),
+      image: p.imageUrl || '/images/products/bundles/bundle-x7.png',
+    }));
+  }, [clientDbPacks]);
+
+  const valueBundlesList = useMemo(() => {
+    const live = (clientDbPacks || []).filter((p) => p.type === 'VALUE_BUNDLE');
+    if (live.length === 0) return MULTI_PACK_SIZES;
+    return live.map((p) => ({
+      id: p.id,
+      slug: p.slug,
+      count: Number(p.packCount) || 6,
+      title: p.title,
+      popularFor: (p.subtitle || p.badge || 'Value Bundle').replace(/^\d+%\s*OFF\s*•\s*/i, ''),
+      size: p.sizeLabel || `${p.packCount} × 100g`,
+      isFlagship: Boolean(p.isSuperSaver),
+      price: Number(p.sellingPrice),
+      originalPrice: Number(p.mrp),
+      image: p.imageUrl || '/images/products/bundles/bundle-x7.png',
+    }));
+  }, [clientDbPacks]);
+
   const dynamicTabs = [
     { id: 'meals', label: 'All Products', count: filteredMeals.length },
-    { id: 'trial-packs', label: 'Trial Packs', count: 5 },
-    { id: 'multi-packs', label: 'Value Bundles', count: 3 },
+    { id: 'trial-packs', label: 'Trial Packs', count: trialPacksList.length },
+    { id: 'multi-packs', label: 'Value Bundles', count: valueBundlesList.length },
   ];
 
   return (
@@ -593,7 +650,7 @@ export default function ShopCatalogVisual({ initialTab = 'meals', dbProducts = [
       {/* ═════════════════════════════════════════════════════════════════ */}
       {activeTab === 'trial-packs' && (
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-6">
-          {TRIAL_PACKS.map((pack) => {
+          {trialPacksList.map((pack) => {
             return (
               <div
                 key={pack.id}
@@ -606,13 +663,6 @@ export default function ShopCatalogVisual({ initialTab = 'meals', dbProducts = [
                 >
                   {/* Upper Image Area */}
                   <div className="relative w-full h-[165px] sm:h-[240px] bg-gradient-to-b from-[#f4fafc] via-white to-white flex items-center justify-center overflow-hidden select-none border-b border-plum-900/5">
-                    {/* Top-Left Discount Badge */}
-                    <div className="absolute top-2 sm:top-2.5 left-2 sm:left-2.5 z-20">
-                      <span className="text-[9px] sm:text-[11px] font-extrabold tracking-wider text-[#003a6c] bg-[#fef08a] border border-[#fde047] px-1.5 sm:px-2.5 py-0.5 rounded-[3px] shadow-xs uppercase">
-                        {pack.discount}
-                      </span>
-                    </div>
-
                     {/* Top-Right SUPER SAVER Ribbon Badge */}
                     {pack.flagship && (
                       <div className="absolute top-0 right-2 sm:right-3 z-20">
@@ -722,14 +772,10 @@ export default function ShopCatalogVisual({ initialTab = 'meals', dbProducts = [
       {/* ═════════════════════════════════════════════════════════════════ */}
       {activeTab === 'multi-packs' && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 max-w-5xl mx-auto">
-          {MULTI_PACK_SIZES.map((pack) => {
-            const savings =
-              pack.discount ||
-              (pack.count >= 14 ? '40% OFF' : pack.count >= 10 ? '38% OFF' : '33% OFF');
-
+          {valueBundlesList.map((pack) => {
             return (
               <div
-                key={pack.count}
+                key={pack.id || pack.count}
                 className="rounded-lg bg-white border border-plum-900/10 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between overflow-hidden group hover:-translate-y-0.5"
               >
                 <Link
@@ -738,13 +784,6 @@ export default function ShopCatalogVisual({ initialTab = 'meals', dbProducts = [
                 >
                   {/* Upper Image Area */}
                   <div className="relative w-full h-[165px] sm:h-[240px] bg-gradient-to-b from-[#f4fafc] via-white to-white flex items-center justify-center overflow-hidden select-none border-b border-plum-900/5">
-                    {/* Top-Left Discount Badge */}
-                    <div className="absolute top-2 sm:top-2.5 left-2 sm:left-2.5 z-20">
-                      <span className="text-[9px] sm:text-[11px] font-extrabold tracking-wider text-[#003a6c] bg-[#fef08a] border border-[#fde047] px-1.5 sm:px-2.5 py-0.5 rounded-[3px] shadow-xs uppercase">
-                        {savings}
-                      </span>
-                    </div>
-
                     {/* Top-Right Ribbon if Flagship */}
                     {pack.isFlagship && (
                       <div className="absolute top-0 right-2 sm:right-3 z-20">
@@ -789,7 +828,7 @@ export default function ShopCatalogVisual({ initialTab = 'meals', dbProducts = [
                       </p>
                       <div className="flex flex-wrap items-baseline gap-1 sm:gap-2 mt-1 sm:mt-1.5 mb-0.5">
                         <span className="text-sm sm:text-lg font-bold text-plum-900">
-                          {pack.price ? `₹${pack.price.toLocaleString('en-IN')}` : savings}
+                          ₹{(pack.price || 600).toLocaleString('en-IN')}
                         </span>
                         {pack.originalPrice && (
                           <span className="text-[10px] sm:text-xs text-plum-900/40 line-through font-normal">

@@ -46,13 +46,26 @@ const SERVER_RECIPE_PACK_PRICES = {
   'paneer-rice-feast': { 1: 130, 6: 630, 10: 990, 14: 1345 },
 };
 
-function resolveServerUnitPrice(item, matchedVariant, matchedExactDbVariant) {
+function resolveServerUnitPrice(item, matchedVariant, matchedExactDbVariant, packBundles = []) {
   if (matchedExactDbVariant && matchedVariant) {
     return Number(matchedVariant.sellingPrice);
   }
   const slugLower = String(item.slug || '').toLowerCase();
   const variantLower = String(item.variantId || '').toLowerCase();
   const productLower = String(item.productId || '').toLowerCase();
+
+  for (const pack of packBundles) {
+    const packSlug = String(pack.slug || '').toLowerCase();
+    const packId = String(pack.id || '').toLowerCase();
+    if (
+      slugLower === packSlug ||
+      productLower === packId ||
+      variantLower.includes(packSlug) ||
+      productLower.includes(packSlug)
+    ) {
+      return Number(pack.sellingPrice);
+    }
+  }
 
   for (const [key, bundlePrice] of Object.entries(SERVER_BUNDLE_PRICES)) {
     if (slugLower === key || variantLower.includes(key) || productLower.includes(key)) {
@@ -104,11 +117,16 @@ export async function createOrderFromItems({ userId, items, address, couponCode,
   if (!address?.fullName || !/^\d{10}$/.test(address.phone || '') || !address.addressLine1 || !address.city || !address.state || !/^\d{6}$/.test(address.pincode || '')) {
     throw Object.assign(new Error('Please provide a complete deliverable address.'), { statusCode: 400 });
   }
-  // Fetch all active products & variants to resolve any legacy or synthetic variant IDs
-  const allVariants = await prisma.productVariant.findMany({
-    where: { isActive: true, product: { isActive: true } },
-    include: { product: { select: { id: true, name: true, slug: true } } },
-  });
+  // Fetch all active products, variants & pack bundles to resolve pricing & SKUs authoritatively
+  const [allVariants, activePackBundles] = await Promise.all([
+    prisma.productVariant.findMany({
+      where: { isActive: true, product: { isActive: true } },
+      include: { product: { select: { id: true, name: true, slug: true } } },
+    }),
+    prisma.packBundle.findMany({
+      where: { isActive: true },
+    }).catch(() => []),
+  ]);
 
   const variantById = new Map(allVariants.map((v) => [v.id, v]));
   const variantBySku = new Map(allVariants.map((v) => [v.sku.toLowerCase(), v]));
@@ -175,7 +193,7 @@ export async function createOrderFromItems({ userId, items, address, couponCode,
       throw Object.assign(new Error('A product in your cart is no longer available.'), { statusCode: 409 });
     }
 
-    const unitPrice = resolveServerUnitPrice(item, matchedVariant, matchedExactDbVariant);
+    const unitPrice = resolveServerUnitPrice(item, matchedVariant, matchedExactDbVariant, activePackBundles);
     resolvedItems.push({
       variant: matchedVariant,
       quantity,

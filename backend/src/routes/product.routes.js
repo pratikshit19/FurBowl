@@ -1,5 +1,7 @@
 import { Router } from 'express';
 import prisma from '../config/database.js';
+import { verifyAccessToken } from '../utils/token.js';
+import { normalizeProductMedia } from '../utils/imageUrl.js';
 
 const router = Router();
 
@@ -88,7 +90,7 @@ router.get('/', async (req, res, next) => {
           images: {
             orderBy: { sortOrder: 'asc' },
           },
-          _count: { select: { reviews: { where: { isApproved: true } } } },
+          _count: { select: { reviews: { where: { isApproved: true, isVisible: true } } } },
         },
         orderBy,
         skip,
@@ -101,11 +103,11 @@ router.get('/', async (req, res, next) => {
     const productsWithRating = await Promise.all(
       products.map(async (product) => {
         const avgRating = await prisma.review.aggregate({
-          where: { productId: product.id, isApproved: true },
+          where: { productId: product.id, isApproved: true, isVisible: true },
           _avg: { rating: true },
         });
         return {
-          ...product,
+          ...normalizeProductMedia(product),
           averageRating: avgRating._avg.rating || 0,
           reviewCount: product._count.reviews,
         };
@@ -142,7 +144,7 @@ router.get('/featured', async (req, res, next) => {
       orderBy: { sortOrder: 'asc' },
     });
 
-    res.json({ products });
+    res.json({ products: products.map(normalizeProductMedia) });
   } catch (error) {
     next(error);
   }
@@ -160,8 +162,46 @@ const SLUG_ALIAS_GROUPS = [
 ];
 
 function getSlugCandidates(requestedSlug) {
-  const group = SLUG_ALIAS_GROUPS.find((g) => g.includes(requestedSlug));
-  return group || [requestedSlug];
+  const clean = String(requestedSlug || '').trim();
+  const group = SLUG_ALIAS_GROUPS.find((g) => g.includes(clean));
+  return group || [clean];
+}
+
+function formatReview(review) {
+  return {
+    id: review.id,
+    productId: review.productId,
+    rating: review.rating,
+    title: review.title || null,
+    body: review.body || '',
+    authorName: review.authorName || review.user?.name || 'Pet Parent',
+    dogInfo: review.dogInfo || null,
+    isVerifiedPurchase: Boolean(review.isVerifiedPurchase),
+    createdAt: review.createdAt,
+  };
+}
+
+function getOptionalUserId(req) {
+  try {
+    const authHeader = req.headers.authorization;
+    const token = authHeader?.startsWith('Bearer ') ? authHeader.slice(7) : null;
+    if (!token) return null;
+    const decoded = verifyAccessToken(token);
+    return decoded?.userId || null;
+  } catch {
+    return null;
+  }
+}
+
+async function findActiveProductBySlugOrId(slugOrId) {
+  const candidates = getSlugCandidates(slugOrId);
+  return prisma.product.findFirst({
+    where: {
+      isActive: true,
+      OR: [{ id: slugOrId }, { slug: { in: candidates } }],
+    },
+    select: { id: true },
+  });
 }
 
 // GET /api/v1/products/:slug — Get single product by slug
@@ -186,7 +226,6 @@ router.get('/:slug', async (req, res, next) => {
             user: { select: { name: true } },
           },
           orderBy: { createdAt: 'desc' },
-          take: 10,
         },
       },
     });
@@ -197,7 +236,7 @@ router.get('/:slug', async (req, res, next) => {
 
     // Get review stats
     const reviewStats = await prisma.review.aggregate({
-      where: { productId: product.id, isApproved: true },
+      where: { productId: product.id, isApproved: true, isVisible: true },
       _avg: { rating: true },
       _count: { rating: true },
     });
@@ -219,13 +258,15 @@ router.get('/:slug', async (req, res, next) => {
       take: 4,
     });
 
+    const normalizedProduct = normalizeProductMedia(product);
     res.json({
       product: {
-        ...product,
+        ...normalizedProduct,
+        reviews: (product.reviews || []).map(formatReview),
         averageRating: reviewStats._avg.rating || 0,
         reviewCount: reviewStats._count.rating,
       },
-      relatedProducts: related,
+      relatedProducts: related.map(normalizeProductMedia),
     });
   } catch (error) {
     next(error);
@@ -235,19 +276,14 @@ router.get('/:slug', async (req, res, next) => {
 // GET /api/v1/products/:slug/reviews — Get reviews for a product
 router.get('/:slug/reviews', async (req, res, next) => {
   try {
-    const product = await prisma.product.findFirst({
-      where: {
-        OR: [{ id: req.params.slug }, { slug: req.params.slug }],
-      },
-      select: { id: true },
-    });
+    const product = await findActiveProductBySlugOrId(req.params.slug);
 
     if (!product) {
       return res.status(404).json({ error: 'Product not found' });
     }
 
     const reviews = await prisma.review.findMany({
-      where: { productId: product.id, isVisible: true },
+      where: { productId: product.id, isApproved: true, isVisible: true },
       include: {
         user: { select: { name: true } },
       },
@@ -255,13 +291,13 @@ router.get('/:slug/reviews', async (req, res, next) => {
     });
 
     const stats = await prisma.review.aggregate({
-      where: { productId: product.id, isVisible: true },
+      where: { productId: product.id, isApproved: true, isVisible: true },
       _avg: { rating: true },
       _count: { rating: true },
     });
 
     res.json({
-      reviews,
+      reviews: reviews.map(formatReview),
       averageRating: stats._avg.rating || 0,
       reviewCount: stats._count.rating || 0,
     });
@@ -280,39 +316,46 @@ router.post('/:slug/reviews', async (req, res, next) => {
       return res.status(400).json({ error: 'Please select a valid rating between 1 and 5 stars.' });
     }
 
-    const product = await prisma.product.findFirst({
-      where: {
-        OR: [{ id: req.params.slug }, { slug: req.params.slug }],
-      },
-      select: { id: true },
-    });
+    const product = await findActiveProductBySlugOrId(req.params.slug);
 
     if (!product) {
       return res.status(404).json({ error: 'Product not found' });
     }
 
-    // Determine user (authenticated or fallback to default user)
-    let userId = req.userId;
+    // Determine user (authenticated or shared guest reviewer account)
+    let userId = getOptionalUserId(req) || req.userId;
     if (!userId) {
-      const existingUser = await prisma.user.findFirst();
-      if (existingUser) {
-        userId = existingUser.id;
+      const guestUser = await prisma.user.findFirst({
+        where: { email: 'guest@praso.in' },
+      });
+      if (guestUser) {
+        userId = guestUser.id;
       } else {
-        const newUser = await prisma.user.create({
-          data: {
-            email: 'guest@praso.in',
-            name: authorName || 'Pet Parent',
-            passwordHash: 'guest_account',
-          },
-        });
-        userId = newUser.id;
+        const existingUser = await prisma.user.findFirst();
+        if (existingUser) {
+          userId = existingUser.id;
+        } else {
+          const newUser = await prisma.user.create({
+            data: {
+              email: 'guest@praso.in',
+              name: authorName?.trim() || 'Pet Parent',
+              passwordHash: 'guest_account',
+            },
+          });
+          userId = newUser.id;
+        }
       }
     }
+
+    const cleanAuthor = authorName?.trim() || null;
+    const cleanDogInfo = dogInfo?.trim() || null;
 
     const review = await prisma.review.create({
       data: {
         productId: product.id,
         userId,
+        authorName: cleanAuthor,
+        dogInfo: cleanDogInfo,
         rating: numRating,
         title: title?.trim() || null,
         body: body?.trim() || '',
@@ -325,18 +368,17 @@ router.post('/:slug/reviews', async (req, res, next) => {
       },
     });
 
+    const stats = await prisma.review.aggregate({
+      where: { productId: product.id, isApproved: true, isVisible: true },
+      _avg: { rating: true },
+      _count: { rating: true },
+    });
+
     res.status(201).json({
       message: 'Review submitted successfully',
-      review: {
-        id: review.id,
-        rating: review.rating,
-        title: review.title,
-        body: review.body,
-        authorName: authorName || review.user?.name || 'Pet Parent',
-        dogInfo: dogInfo || null,
-        isVerifiedPurchase: true,
-        createdAt: review.createdAt,
-      },
+      review: formatReview(review),
+      averageRating: stats._avg.rating || numRating,
+      reviewCount: stats._count.rating || 1,
     });
   } catch (error) {
     next(error);

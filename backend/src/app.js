@@ -3,10 +3,13 @@ import cors from 'cors';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import morgan from 'morgan';
+import path from 'path';
+import fs from 'fs';
 import env from './config/env.js';
 
 // Import routes
 import productRoutes from './routes/product.routes.js';
+import packRoutes from './routes/pack.routes.js';
 import categoryRoutes from './routes/category.routes.js';
 import authRoutes from './routes/auth.routes.js';
 import cartRoutes from './routes/cart.routes.js';
@@ -18,8 +21,13 @@ import adminRoutes from './routes/admin.routes.js';
 const app = express();
 app.set('trust proxy', 1);
 
+const uploadsDir = path.resolve(process.cwd(), 'uploads');
+fs.mkdirSync(uploadsDir, { recursive: true });
+
 // ─── Security Middleware ────────────────────────────────────────────────────
-app.use(helmet());
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: 'cross-origin' },
+}));
 const allowedOrigins = [
   env.frontendUrl,
   'http://localhost:3000',
@@ -66,8 +74,12 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString(), env: env.nodeEnv });
 });
 
+// ─── Uploaded Media Static Hosting (routed under /api/* by Caddy) ──────────
+app.use('/api/v1/uploads', express.static(uploadsDir, { maxAge: '30d' }));
+
 // ─── API Routes ─────────────────────────────────────────────────────────────
 app.use('/api/v1/products', productRoutes);
+app.use('/api/v1/packs', packRoutes);
 app.use('/api/v1/categories', categoryRoutes);
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/cart', cartRoutes);

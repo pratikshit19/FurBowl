@@ -13,6 +13,8 @@ import {
   Database,
   AlertCircle,
   Package,
+  Upload,
+  ImagePlus,
 } from 'lucide-react';
 import { apiFetch } from '@/lib/api';
 
@@ -31,9 +33,9 @@ const EMPTY_VARIANT = {
 const QUICK_IMAGES = [
   { label: 'Chicken Harvest', url: '/images/products/product boxes/chickenharvest-front.png' },
   { label: 'Chicken Rice Feast', url: '/images/products/product boxes/chickenricefeast-front.png' },
-  { label: 'Egg & Rice Feast', url: '/images/products/product boxes/egg&ricefeast-front.png' },
-  { label: 'Paneer Rice Feast', url: '/images/products/product boxes/paneer&ricefeast-front.png' },
-  { label: 'Lamb & Lentil', url: '/images/products/product boxes/lam&lentil-front.png' },
+  { label: 'Egg & Rice Feast', url: '/images/products/product boxes/eggricefeast-front.png' },
+  { label: 'Paneer Rice Feast', url: '/images/products/product boxes/paneerricefeast-front.png' },
+  { label: 'Lamb & Lentil', url: '/images/products/product boxes/lamblentil-front.png' },
   { label: 'Paneer Delight', url: '/images/products/product boxes/paneerdelight-front.png' },
   { label: 'Chicken Broth', url: '/images/products/product boxes/chickenbroth-front.png' },
 ];
@@ -52,6 +54,7 @@ export default function AdminProductsPage() {
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [saving, setSaving] = useState(false);
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
   const [deletedVariantIds, setDeletedVariantIds] = useState([]);
   const [form, setForm] = useState({
     name: '',
@@ -66,6 +69,7 @@ export default function AdminProductsPage() {
     ingredients: '',
     suitableFor: 'Puppy & Adult Dogs – All Breeds',
     imageUrl: '/images/products/product boxes/chickenharvest-front.png',
+    galleryImages: [],
     variants: [{ ...EMPTY_VARIANT }],
   });
 
@@ -125,6 +129,7 @@ export default function AdminProductsPage() {
       ingredients: '',
       suitableFor: 'Puppy & Adult Dogs – All Breeds',
       imageUrl: '/images/products/product boxes/chickenharvest-front.png',
+      galleryImages: [],
       variants: [{ ...EMPTY_VARIANT }],
     });
     setModalOpen(true);
@@ -133,6 +138,9 @@ export default function AdminProductsPage() {
   const openEditModal = (product) => {
     setEditingId(product.id);
     setDeletedVariantIds([]);
+    const imgs = Array.isArray(product.images) ? product.images : [];
+    const primaryUrl = imgs[0]?.url || '';
+    const extraUrls = imgs.slice(1).map((img) => img.url).filter(Boolean);
     setForm({
       name: product.name || '',
       slug: product.slug || '',
@@ -145,7 +153,8 @@ export default function AdminProductsPage() {
       description: product.description || '',
       ingredients: product.ingredients || '',
       suitableFor: product.suitableFor || '',
-      imageUrl: product.images?.[0]?.url || '',
+      imageUrl: primaryUrl,
+      galleryImages: extraUrls,
       variants:
         product.variants && product.variants.length > 0
           ? product.variants.map((v) => ({
@@ -163,6 +172,35 @@ export default function AdminProductsPage() {
           : [{ ...EMPTY_VARIANT }],
     });
     setModalOpen(true);
+  };
+
+  const handlePhotoUpload = async (file, asGallery = false) => {
+    if (!file) return;
+    setUploadingPhoto(true);
+    setError('');
+    try {
+      const fd = new FormData();
+      fd.append('photo', file);
+      const data = await apiFetch('/admin/upload', {
+        method: 'POST',
+        body: fd,
+      });
+      if (data?.url) {
+        if (asGallery) {
+          setForm((prev) => ({
+            ...prev,
+            galleryImages: [...(prev.galleryImages || []), data.url],
+          }));
+        } else {
+          setForm((prev) => ({ ...prev, imageUrl: data.url }));
+        }
+        showToast('Photo uploaded!');
+      }
+    } catch (err) {
+      setError(err.message || 'Failed to upload photo');
+    } finally {
+      setUploadingPhoto(false);
+    }
   };
 
   const updateVariantField = (idx, field, value) => {
@@ -360,6 +398,7 @@ export default function AdminProductsPage() {
                                 src={product.images[0].url}
                                 alt={product.name}
                                 fill
+                                unoptimized
                                 sizes="48px"
                                 className="object-contain p-0.5"
                               />
@@ -551,13 +590,105 @@ export default function AdminProductsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#016986] mb-1">Product Image URL</label>
-                  <input
-                    type="text"
-                    value={form.imageUrl}
-                    onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-[#0180a1]/25 text-sm text-[#016986]"
-                  />
+                  <label className="block text-xs font-semibold text-[#016986] mb-1.5">Product Photos</label>
+                  <div className="flex flex-col sm:flex-row gap-3 items-start p-3.5 rounded-2xl border border-[#0180a1]/20 bg-[#f3fafc]/40">
+                    {/* Live Preview */}
+                    <div className="relative w-20 h-20 rounded-xl bg-white border border-[#0180a1]/15 shrink-0 overflow-hidden flex items-center justify-center p-1">
+                      {form.imageUrl ? (
+                        <Image
+                          src={form.imageUrl}
+                          alt={form.name || 'Product preview'}
+                          fill
+                          unoptimized
+                          sizes="80px"
+                          className="object-contain p-1"
+                        />
+                      ) : (
+                        <Package className="w-6 h-6 text-[#0180a1]/35" />
+                      )}
+                    </div>
+
+                    <div className="flex-1 w-full space-y-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0180a1] hover:bg-[#15aec0] text-white text-xs font-semibold cursor-pointer shadow-2xs transition-colors">
+                          {uploadingPhoto ? (
+                            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                          ) : (
+                            <Upload className="w-3.5 h-3.5" />
+                          )}
+                          <span>{uploadingPhoto ? 'Uploading…' : 'Upload Main Photo'}</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            disabled={uploadingPhoto}
+                            className="hidden"
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              if (file) handlePhotoUpload(file, false);
+                              e.target.value = '';
+                            }}
+                          />
+                        </label>
+
+                        <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-[#fef9c3] border border-[#0180a1]/25 text-[#016986] text-xs font-semibold cursor-pointer transition-colors">
+                          <ImagePlus className="w-3.5 h-3.5 text-[#0180a1]" />
+                          <span>Add Gallery Photo</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            disabled={uploadingPhoto}
+                            className="hidden"
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              if (file) handlePhotoUpload(file, true);
+                              e.target.value = '';
+                            }}
+                          />
+                        </label>
+                      </div>
+
+                      <input
+                        type="text"
+                        value={form.imageUrl}
+                        onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
+                        placeholder="/api/v1/uploads/... or /images/products/..."
+                        className="w-full px-3 py-1.5 rounded-xl border border-[#0180a1]/25 bg-white text-xs text-[#016986]"
+                      />
+
+                      {Array.isArray(form.galleryImages) && form.galleryImages.length > 0 && (
+                        <div className="flex flex-wrap gap-2 pt-1">
+                          {form.galleryImages.map((gUrl, gIdx) => (
+                            <div
+                              key={`${gUrl}-${gIdx}`}
+                              className="relative w-12 h-12 rounded-lg bg-white border border-[#0180a1]/20 overflow-hidden group"
+                            >
+                              <Image
+                                src={gUrl}
+                                alt={`Gallery ${gIdx + 1}`}
+                                fill
+                                unoptimized
+                                sizes="48px"
+                                className="object-contain p-0.5"
+                              />
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setForm((prev) => ({
+                                    ...prev,
+                                    galleryImages: prev.galleryImages.filter((_, i) => i !== gIdx),
+                                  }))
+                                }
+                                className="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-red-600 text-white flex items-center justify-center text-[10px] cursor-pointer"
+                                title="Remove photo"
+                              >
+                                ×
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
                   <div className="flex flex-wrap gap-1.5 mt-2">
                     {QUICK_IMAGES.map((img) => (
                       <button

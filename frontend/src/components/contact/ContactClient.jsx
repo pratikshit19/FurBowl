@@ -91,7 +91,7 @@ export default function ContactClient() {
               >
                 support.praso@gmail.com
               </a>
-              <p className="text-xs text-plum-900/50 mt-1">Instagram/Facebook: @praso.in • 24hr response</p>
+              <p className="text-xs text-plum-900/50 mt-1">Instagram: @praso.in • 24hr response</p>
             </div>
 
             {/* Support Hours */}

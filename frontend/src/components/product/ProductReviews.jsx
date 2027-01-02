@@ -60,50 +60,51 @@ export default function ProductReviews({
       .filter(Boolean)
       .join(' • ');
 
-    const newReview = {
-      id: 'rev_' + Date.now(),
-      productId: productId || productSlug,
-      rating: Number(formData.rating) || 5,
-      title: formData.title.trim() || null,
-      body: formData.body.trim(),
-      authorName: formData.authorName.trim(),
-      dogInfo: dogInfo || null,
-      isVerifiedPurchase: true,
-      createdAt: new Date().toISOString(),
-    };
-
-    // Attempt API submission in background if possible
     try {
-      if (api?.submitReview && (productId || productSlug)) {
-        await api.submitReview(productSlug || productId, {
-          rating: newReview.rating,
-          title: newReview.title,
-          body: newReview.body,
-          authorName: newReview.authorName,
-          dogInfo: newReview.dogInfo,
-        });
+      const targetSlug = productSlug || productId;
+      if (!targetSlug) {
+        throw new Error('Product identifier missing.');
       }
-    } catch {
-      // Offline fallback is handled by state and localStorage in parent
+      const res = await api.submitReview(targetSlug, {
+        rating: Number(formData.rating) || 5,
+        title: formData.title.trim() || null,
+        body: formData.body.trim(),
+        authorName: formData.authorName.trim(),
+        dogInfo: dogInfo || null,
+      });
+
+      const savedReview = res?.review || {
+        id: 'rev_' + Date.now(),
+        productId: productId || productSlug,
+        rating: Number(formData.rating) || 5,
+        title: formData.title.trim() || null,
+        body: formData.body.trim(),
+        authorName: formData.authorName.trim(),
+        dogInfo: dogInfo || null,
+        isVerifiedPurchase: true,
+        createdAt: new Date().toISOString(),
+      };
+
+      if (onAddReview) {
+        onAddReview(savedReview);
+      }
+
+      setSuccessMessage('Thank you! Your review has been posted.');
+      setShowForm(false);
+      setFormData({
+        rating: 5,
+        authorName: '',
+        dogName: '',
+        dogBreed: '',
+        title: '',
+        body: '',
+      });
+      setTimeout(() => setSuccessMessage(''), 5000);
+    } catch (err) {
+      setErrorMessage(err?.message || 'Unable to submit review right now. Please try again.');
+    } finally {
+      setSubmitting(false);
     }
-
-    if (onAddReview) {
-      onAddReview(newReview);
-    }
-
-    setSubmitting(false);
-    setSuccessMessage('Thank you! Your review has been posted.');
-    setShowForm(false);
-    setFormData({
-      rating: 5,
-      authorName: '',
-      dogName: '',
-      dogBreed: '',
-      title: '',
-      body: '',
-    });
-
-    setTimeout(() => setSuccessMessage(''), 5000);
   };
 
   return (

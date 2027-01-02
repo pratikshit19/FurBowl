@@ -10,7 +10,6 @@ export const SUPPORT_PHONE = '+91 8076400762';
 export const BRAND_HANDLES = {
   instagram: 'https://instagram.com/praso.in',
   instagramHandle: '@praso.in',
-  facebook: 'https://facebook.com/praso.in',
   email: 'support.praso@gmail.com',
   phone: '+91 8076400762',
   whatsapp: 'https://wa.me/918076400762',
@@ -44,7 +43,7 @@ export const PRODUCTS_NAV = [
     slug: 'egg-superfood',
     shortDescription: 'Egg, rice, carrots, peas, corn & vegetable oils.',
     isVeg: true,
-    image: '/images/products/product boxes/egg&ricefeast-front.png',
+    image: '/images/products/product boxes/eggricefeast-front.png',
   },
   {
     id: 'paneer-vegetables',
@@ -52,7 +51,7 @@ export const PRODUCTS_NAV = [
     slug: 'paneer-vegetables',
     shortDescription: 'Paneer, split yellow mung dal, brown & white rice, veggies.',
     isVeg: true,
-    image: '/images/products/product boxes/paneer&ricefeast-front.png',
+    image: '/images/products/product boxes/paneerricefeast-front.png',
   },
   {
     id: 'lamb-lentils',
@@ -60,7 +59,7 @@ export const PRODUCTS_NAV = [
     slug: 'lamb-lentils',
     shortDescription: 'Lamb, lentils, carrots, peas, sweet potato & vitamins.',
     isVeg: false,
-    image: '/images/products/product boxes/lam&lentil-front.png',
+    image: '/images/products/product boxes/lamblentil-front.png',
   },
   {
     id: 'paneer-delight',
@@ -245,8 +244,8 @@ export const MOCKUP_RECIPES = [
     mrp: 160,
     weight: '100g Packet',
     dogType: 'High Energy & Active Pups',
-    image: '/images/products/product boxes/egg&ricefeast-front.png',
-    pouchOnly: '/images/products/product boxes/egg&ricefeast-back.png',
+    image: '/images/products/product boxes/eggricefeast-front.png',
+    pouchOnly: '/images/products/product boxes/eggricefeast-back.png',
     description:
       'Whole egg and rice meal prepared with carrots, peas, corn and vegetable oils fortified with vitamins & minerals.',
     keyIngredients: 'Egg • Rice • Carrots • Peas • Corn • Vegetable Oils • Vitamins & Minerals',
@@ -271,8 +270,8 @@ export const MOCKUP_RECIPES = [
     mrp: 160,
     weight: '150g Packet',
     dogType: 'Vegetarian Households',
-    image: '/images/products/product boxes/paneer&ricefeast-front.png',
-    pouchOnly: '/images/products/product boxes/paneer&ricefeast-back.png',
+    image: '/images/products/product boxes/paneerricefeast-front.png',
+    pouchOnly: '/images/products/product boxes/paneerricefeast-back.png',
     description:
       'A wholesome vegetarian wet dog food made with fresh paneer, split yellow mung dal, brown rice and white rice with pumpkin, carrots, green beans and ground flaxseed.',
     keyIngredients:
@@ -298,8 +297,8 @@ export const MOCKUP_RECIPES = [
     mrp: 190,
     weight: '100g Packet',
     dogType: 'Pickiest Eaters & Muscle Building',
-    image: '/images/products/product boxes/lam&lentil-front.png',
-    pouchOnly: '/images/products/product boxes/lam&lentil-back.png',
+    image: '/images/products/product boxes/lamblentil-front.png',
+    pouchOnly: '/images/products/product boxes/lamblentil-back.png',
     description:
       'A hearty lamb wet dog food made with lamb, lentils, carrots, peas and sweet potato fortified with vitamins and minerals.',
     keyIngredients: 'Lamb • Lentils • Carrots • Peas • Sweet Potato • Vitamins • Minerals • Natural Flavor',

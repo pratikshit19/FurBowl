@@ -1,13 +1,14 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Check, ArrowRight } from 'lucide-react';
+import api from '@/lib/api';
 import useCartStore from '@/store/cartStore';
 
-/* ─── Value Bundles (Pack of 6, 10, 14) ──────────────────────────────────── */
-const PACKS = [
+/* ─── Fallback Value Bundles (hydrated dynamically from /api/v1/packs) ──── */
+const DEFAULT_HOME_PACKS = [
   {
     id: 'plan-pack-6',
     slug: 'plan-pack-of-6',
@@ -57,7 +58,37 @@ const PACKS = [
 
 export default function MenuSection() {
   const [addedSlug, setAddedSlug] = useState(null);
+  const [packs, setPacks] = useState(DEFAULT_HOME_PACKS);
   const addItem = useCartStore((state) => state.addItem);
+
+  useEffect(() => {
+    let cancelled = false;
+    api.getPacks({ type: 'VALUE_BUNDLE', featured: 'true' })
+      .then((res) => {
+        if (cancelled || !Array.isArray(res?.packs) || res.packs.length === 0) return;
+        setPacks(
+          res.packs.map((p) => ({
+            id: p.id,
+            slug: p.slug,
+            title: p.title,
+            subtitle: p.subtitle || `${p.packCount} × 100g • Value Bundle`,
+            description: p.description || '',
+            packOf: `Pack of ${p.packCount}`,
+            packCount: p.packCount,
+            size: p.sizeLabel || `${p.packCount} × 100g`,
+            isSuperSaver: Boolean(p.isSuperSaver),
+            isBundle: true,
+            price: Number(p.sellingPrice),
+            originalPrice: Number(p.mrp),
+            image: p.imageUrl || '/images/products/bundles/bundle-x7.png',
+          }))
+        );
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleQuickAdd = (e, item) => {
     e.preventDefault();
@@ -69,6 +100,7 @@ export default function MenuSection() {
         name: item.title,
         slug: item.slug,
         isVeg: false,
+        isBundle: true,
         images: [{ url: item.image, altText: item.title }],
       },
       {
@@ -116,7 +148,7 @@ export default function MenuSection() {
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
             className="flex md:grid md:grid-cols-3 gap-4 sm:gap-5 lg:gap-6 overflow-x-auto md:overflow-visible pb-4 pt-1 -mx-4 px-4 md:mx-auto md:px-0 max-w-5xl scroll-pl-4 md:scroll-pl-0 scroll-smooth no-scrollbar [&::-webkit-scrollbar]:hidden snap-x snap-mandatory items-stretch"
           >
-            {PACKS.map((item) => (
+            {packs.map((item) => (
               <div
                 key={item.id}
                 data-product-card
@@ -128,13 +160,6 @@ export default function MenuSection() {
                 >
                   {/* Upper Image Area */}
                   <div className="relative w-full h-[220px] sm:h-[240px] lg:h-[250px] bg-gradient-to-b from-[#f4fafc] via-white to-white flex items-center justify-center overflow-hidden border-b border-plum-900/5">
-                    {/* Top-Left Discount Badge */}
-                    <div className="absolute top-2.5 left-2.5 z-20">
-                      <span className="text-[10.5px] sm:text-[11px] font-extrabold tracking-wider text-[#003a6c] bg-[#fef08a] border border-[#fde047] px-2.5 py-0.5 rounded-sm shadow-xs uppercase">
-                        {item.discount}
-                      </span>
-                    </div>
-
                     {/* Top-Right SUPER SAVER Ribbon */}
                     {item.isSuperSaver && (
                       <div className="absolute top-0 right-3 z-20">

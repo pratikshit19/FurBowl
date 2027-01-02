@@ -215,8 +215,8 @@ export const CORE_MEALS = [
     badge: 'Superfood',
     accentColor: '#f3fafc',
     themeColor: '#0180a1',
-    image: '/images/products/product boxes/egg&ricefeast-front.png',
-    pouchOnly: '/images/products/product boxes/egg&ricefeast-back.png',
+    image: '/images/products/product boxes/eggricefeast-front.png',
+    pouchOnly: '/images/products/product boxes/eggricefeast-back.png',
     dogType: 'High Energy & Active Pups',
     nutritionalInfo: {
       protein: '8.1 g',
@@ -275,8 +275,8 @@ export const CORE_MEALS = [
     badge: '100% Veg',
     accentColor: '#f3fafc',
     themeColor: '#15aec0',
-    image: '/images/products/product boxes/paneer&ricefeast-front.png',
-    pouchOnly: '/images/products/product boxes/paneer&ricefeast-back.png',
+    image: '/images/products/product boxes/paneerricefeast-front.png',
+    pouchOnly: '/images/products/product boxes/paneerricefeast-back.png',
     dogType: 'Vegetarian Households',
     nutritionalInfo: {
       protein: '10.2 g',
@@ -322,8 +322,8 @@ export const CORE_MEALS = [
     badge: 'High Protein',
     accentColor: '#f3fafc',
     themeColor: '#0180a1',
-    image: '/images/products/product boxes/lam&lentil-front.png',
-    pouchOnly: '/images/products/product boxes/lam&lentil-back.png',
+    image: '/images/products/product boxes/lamblentil-front.png',
+    pouchOnly: '/images/products/product boxes/lamblentil-back.png',
     dogType: 'Pickiest Eaters & Muscle Building',
     nutritionalInfo: {
       protein: '11.7 g',

@@ -325,6 +325,8 @@ model Review {
   productId          String   @map("product_id")
   userId             String   @map("user_id")
   orderId            String?  @map("order_id")
+  authorName         String?  @map("author_name")
+  dogInfo            String?  @map("dog_info")
   rating             Int
   title              String?
   body               String?  @db.Text
@@ -503,4 +505,32 @@ model StoreSetting {
   updatedAt             DateTime @updatedAt @map("updated_at")
 
   @@map("store_settings")
+}
+
+// ─── PACKS & BUNDLES (TRIAL PACKS + VALUE BUNDLES) ─────────────────────────
+
+model PackBundle {
+  id                 String   @id @default(uuid())
+  slug               String   @unique
+  type               String   @default("VALUE_BUNDLE") // 'TRIAL_PACK' | 'VALUE_BUNDLE'
+  title              String
+  shortName          String?  @map("short_name")
+  subtitle           String?
+  description        String?  @db.Text
+  packCount          Int      @default(6) @map("pack_count")
+  sizeLabel          String?  @map("size_label")
+  badge              String?
+  isSuperSaver       Boolean  @default(false) @map("is_super_saver")
+  isFeaturedOnHome   Boolean  @default(false) @map("is_featured_on_home")
+  mrp                Decimal  @db.Decimal(10, 2)
+  sellingPrice       Decimal  @db.Decimal(10, 2) @map("selling_price")
+  imageUrl           String?  @map("image_url")
+  ingredientsSummary String?  @db.Text @map("ingredients_summary")
+  breakdown          Json?
+  isActive           Boolean  @default(true) @map("is_active")
+  sortOrder          Int      @default(0) @map("sort_order")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  @@map("pack_bundles")
 }

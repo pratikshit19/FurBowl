@@ -14,6 +14,7 @@ const SYNTHETIC_PACK_PATTERN =
 
 function isSyntheticPackItem(item) {
   return (
+    Boolean(item?.isBundle) ||
     SYNTHETIC_PACK_PATTERN.test(String(item?.slug || '')) ||
     SYNTHETIC_PACK_PATTERN.test(String(item?.productId || ''))
   );
@@ -216,6 +217,7 @@ const useCartStore = create((set, get) => ({
           slug: product.slug,
           imageUrl: product.images?.[0]?.url || null,
           isVeg: product.isVeg,
+          isBundle: Boolean(product.isBundle),
           price: Number(variant.sellingPrice),
           mrp: Number(variant.mrp),
           quantity,

@@ -20,8 +20,9 @@ RUN npm ci
 COPY src ./src
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 
-# Normalize Windows line endings and set permissions
-RUN sed -i 's/\r$//' /usr/local/bin/docker-entrypoint.sh \
+# Normalize Windows line endings, prepare persistent uploads dir, and set permissions
+RUN mkdir -p /app/uploads \
+  && sed -i 's/\r$//' /usr/local/bin/docker-entrypoint.sh \
   && chmod +x /usr/local/bin/docker-entrypoint.sh \
   && chown -R node:node /app
 

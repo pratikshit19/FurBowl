@@ -53,8 +53,11 @@ export default function AuthFlow({
 }) {
   const { setUser } = useAuthStore();
 
-  // Top-level auth channel: 'sms' | 'email'
-  const [channel, setChannel] = useState('sms');
+  // Top-level clear intent: Sign In vs Sign Up
+  const [isRegister, setIsRegister] = useState(false);
+
+  // Method selector (single flat level): 'sms' | 'email-otp' | 'password'
+  const [method, setMethod] = useState('sms');
 
   // SMS state: 'phone' | 'otp'
   const [smsStep, setSmsStep] = useState('phone');
@@ -62,20 +65,19 @@ export default function AuthFlow({
   const [smsOtp, setSmsOtp] = useState(['', '', '', '', '', '']);
   const [smsCountdown, setSmsCountdown] = useState(0);
 
-  // Email sub-mode: 'otp' | 'password' | 'forgot'
-  const [emailMode, setEmailMode] = useState('otp');
+  // Email OTP / Password / Forgot Password state
   const [emailOtpStep, setEmailOtpStep] = useState('input'); // 'input' | 'verify'
   const [email, setEmail] = useState('');
   const [emailOtp, setEmailOtp] = useState(['', '', '', '', '', '']);
   const [emailCountdown, setEmailCountdown] = useState(0);
 
   // Email & Password state
-  const [isRegister, setIsRegister] = useState(false);
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [registerName, setRegisterName] = useState('');
 
-  // Forgot Password state: 'request' | 'reset'
+  // Forgot Password modal state
+  const [isForgotPassword, setIsForgotPassword] = useState(false);
   const [forgotStep, setForgotStep] = useState('request');
   const [resetOtp, setResetOtp] = useState(['', '', '', '', '', '']);
   const [newPassword, setNewPassword] = useState('');
@@ -418,8 +420,17 @@ export default function AuthFlow({
       ? 'text-2xl sm:text-3xl font-black text-[#003a6c] tracking-tight mb-1'
       : 'text-2xl font-black text-[#003a6c] tracking-tight mb-1';
 
-  const switchChannel = (nextChannel) => {
-    setChannel(nextChannel);
+  const switchMode = (registerFlag) => {
+    setIsRegister(registerFlag);
+    setIsForgotPassword(false);
+    setError('');
+    setGoogleError('');
+    setInfoMsg('');
+  };
+
+  const switchMethod = (nextMethod) => {
+    setMethod(nextMethod);
+    setIsForgotPassword(false);
     setError('');
     setGoogleError('');
     setInfoMsg('');
@@ -489,47 +500,75 @@ export default function AuthFlow({
 
   return (
     <div className="w-full">
-      {/* Eyebrow + Title */}
+      {/* Eyebrow + Clear Sign In / Sign Up Switcher */}
       <div className="mb-4">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-[#003a6c] mb-2">
+        <p className="text-[11px] font-bold uppercase tracking-wider text-[#0180a1] mb-1.5">
           {eyebrow}
         </p>
-        <h2 className={titleClass}>Sign in or Register</h2>
-        <p className="text-xs sm:text-sm text-[#003a6c]/65 leading-relaxed">
-          Choose mobile OTP, email, or Gmail to access your Praso account.
+        <div className="grid grid-cols-2 rounded-xl bg-[#f4fafc] p-1 border border-[#003a6c]/10 mb-3">
+          <button
+            type="button"
+            onClick={() => switchMode(false)}
+            className={`py-2 text-xs sm:text-sm font-bold rounded-lg transition-all cursor-pointer ${
+              !isRegister
+                ? 'bg-[#0180a1] text-white shadow-xs'
+                : 'text-[#003a6c]/70 hover:text-[#003a6c]'
+            }`}
+          >
+            Sign In
+          </button>
+          <button
+            type="button"
+            onClick={() => switchMode(true)}
+            className={`py-2 text-xs sm:text-sm font-bold rounded-lg transition-all cursor-pointer ${
+              isRegister
+                ? 'bg-[#0180a1] text-white shadow-xs'
+                : 'text-[#003a6c]/70 hover:text-[#003a6c]'
+            }`}
+          >
+            Create Account
+          </button>
+        </div>
+        <h2 className={titleClass}>
+          {isRegister ? 'Create your account' : 'Welcome back'}
+        </h2>
+        <p className="text-xs text-[#003a6c]/65 leading-relaxed">
+          {isRegister
+            ? 'Join with Mobile OTP, Email Code, Password, or Google.'
+            : 'Sign in using Mobile OTP, Email Code, Password, or Google.'}
         </p>
       </div>
 
-      {/* Primary Channel Switcher: Mobile OTP | Email */}
-      <div className="grid grid-cols-2 rounded-lg border border-[#003a6c]/15 bg-[#f4fafc] p-0.5 mb-5">
-        <button
-          type="button"
-          onClick={() => switchChannel('sms')}
-          className={`flex items-center justify-center gap-1.5 py-2 text-xs font-bold rounded-md transition-all cursor-pointer ${
-            channel === 'sms'
-              ? 'bg-[#0180a1] text-white shadow-xs'
-              : 'text-[#003a6c]/75 hover:text-[#003a6c]'
-          }`}
-        >
-          <Phone className="w-3.5 h-3.5" />
-          <span>Mobile OTP</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => switchChannel('email')}
-          className={`flex items-center justify-center gap-1.5 py-2 text-xs font-bold rounded-md transition-all cursor-pointer ${
-            channel === 'email'
-              ? 'bg-[#0180a1] text-white shadow-xs'
-              : 'text-[#003a6c]/75 hover:text-[#003a6c]'
-          }`}
-        >
-          <Mail className="w-3.5 h-3.5" />
-          <span>Email</span>
-        </button>
-      </div>
+      {/* Single-Row Method Toggle: Mobile OTP | Email Code | Password */}
+      {!isForgotPassword && (
+        <div className="grid grid-cols-3 gap-1.5 mb-5">
+          {[
+            { id: 'sms', label: 'Mobile OTP', Icon: Phone },
+            { id: 'email-otp', label: 'Email Code', Icon: Mail },
+            { id: 'password', label: 'Password', Icon: Lock },
+          ].map(({ id, label, Icon }) => {
+            const active = method === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => switchMethod(id)}
+                className={`flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-[11px] sm:text-xs font-semibold border transition-all cursor-pointer ${
+                  active
+                    ? 'bg-[#e0f5f9] border-[#0180a1] text-[#003a6c]'
+                    : 'bg-white border-[#003a6c]/12 text-[#003a6c]/65 hover:border-[#0180a1]/40 hover:text-[#003a6c]'
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">{label}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
 
-      {/* ── CHANNEL 1: MOBILE SMS OTP ───────────────────────────────────────── */}
-      {channel === 'sms' && smsStep === 'phone' && (
+      {/* ── METHOD 1: MOBILE SMS OTP ───────────────────────────────────────── */}
+      {!isForgotPassword && method === 'sms' && smsStep === 'phone' && (
         <form onSubmit={handleSendSmsOtp} className="space-y-4">
           <div>
             <label className="block text-[11px] font-bold text-[#003a6c]/75 uppercase tracking-wider mb-1.5">
@@ -575,7 +614,7 @@ export default function AuthFlow({
               </>
             ) : (
               <>
-                <span>Send SMS Code</span>
+                <span>{isRegister ? 'Continue with Mobile OTP' : 'Send SMS Code'}</span>
                 <ArrowLeft className="w-4 h-4 rotate-180" />
               </>
             )}
@@ -583,7 +622,7 @@ export default function AuthFlow({
         </form>
       )}
 
-      {channel === 'sms' && smsStep === 'otp' && (
+      {!isForgotPassword && method === 'sms' && smsStep === 'otp' && (
         <div>
           <button
             type="button"
@@ -670,432 +709,379 @@ export default function AuthFlow({
         </div>
       )}
 
-      {/* ── CHANNEL 2: EMAIL (OTP / PASSWORD / FORGOT PASSWORD) ─────────────── */}
-      {channel === 'email' && (
+      {/* ── METHOD 2: EMAIL VERIFICATION CODE ──────────────────────────────── */}
+      {!isForgotPassword && method === 'email-otp' && emailOtpStep === 'input' && (
+        <form onSubmit={handleSendEmailOtp} className="space-y-4">
+          <div>
+            <label className="block text-[11px] font-bold text-[#003a6c]/75 uppercase tracking-wider mb-1.5">
+              Email Address
+            </label>
+            <div className="flex items-center border border-[#003a6c]/15 rounded-xl overflow-hidden focus-within:border-[#0180a1] focus-within:ring-2 focus-within:ring-[#0180a1]/15 bg-white">
+              <span className="pl-3.5 text-[#003a6c]/45">
+                <Mail className="w-4 h-4" />
+              </span>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  setError('');
+                }}
+                placeholder="you@example.com"
+                className="flex-1 px-3 py-3 text-sm font-medium text-[#003a6c] bg-transparent focus:outline-none placeholder:text-[#003a6c]/30"
+                autoFocus
+              />
+            </div>
+            {error && <p className="mt-1.5 text-xs text-red-500 font-medium">{error}</p>}
+          </div>
+
+          <button
+            type="submit"
+            disabled={isBusy || !email.includes('@')}
+            className="w-full bg-[#0180a1] hover:bg-[#003a6c] active:scale-98 text-white py-3.5 rounded-xl text-sm font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
+          >
+            {loadingAction === 'email-otp' ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin" />
+                <span>Sending Email Code…</span>
+              </>
+            ) : (
+              <>
+                <span>{isRegister ? 'Send Verification Code' : 'Send Email Code'}</span>
+                <ArrowLeft className="w-4 h-4 rotate-180" />
+              </>
+            )}
+          </button>
+        </form>
+      )}
+
+      {!isForgotPassword && method === 'email-otp' && emailOtpStep === 'verify' && (
         <div>
-          {/* Email Sub-mode Tabs: Email Code vs Password */}
-          {emailMode !== 'forgot' && (
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs mb-4 pb-2.5 border-b border-[#003a6c]/10">
+          <button
+            type="button"
+            onClick={() => {
+              setEmailOtpStep('input');
+              setError('');
+              setInfoMsg('');
+              setEmailOtp(['', '', '', '', '', '']);
+            }}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#003a6c]/60 hover:text-[#003a6c] mb-4 cursor-pointer transition-colors"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" /> Change email ({email})
+          </button>
+
+          <p className="text-sm font-bold text-[#003a6c] mb-1">Enter Email Code</p>
+          <p className="text-xs text-[#003a6c]/65 mb-4">
+            Enter the 6-digit verification code sent to {email}.
+          </p>
+
+          <form onSubmit={handleVerifyEmailOtp}>
+            <div
+              className="flex gap-1.5 sm:gap-2.5 mb-4 justify-center"
+              onPaste={(e) => handleOtpPaste(setEmailOtp, emailOtpRefs, e)}
+            >
+              {emailOtp.map((digit, i) => (
+                <input
+                  key={i}
+                  ref={(el) => (emailOtpRefs.current[i] = el)}
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={1}
+                  value={digit}
+                  onChange={(e) =>
+                    handleOtpChange(emailOtp, setEmailOtp, emailOtpRefs, i, e.target.value)
+                  }
+                  onKeyDown={(e) => handleOtpKey(emailOtp, emailOtpRefs, i, e)}
+                  autoFocus={i === 0}
+                  className={`flex-1 max-w-[44px] sm:max-w-[48px] h-11 sm:h-14 text-center text-base sm:text-lg font-black border rounded-xl focus:outline-none transition-all ${
+                    digit
+                      ? 'border-[#0180a1] bg-[#f4fafc] text-[#003a6c]'
+                      : 'border-[#003a6c]/15 bg-white text-[#003a6c] focus:border-[#0180a1] focus:ring-2 focus:ring-[#0180a1]/15'
+                  }`}
+                  aria-label={`Email OTP Digit ${i + 1}`}
+                />
+              ))}
+            </div>
+
+            {error && <p className="text-xs text-red-500 font-medium text-center mb-3">{error}</p>}
+            {infoMsg && <p className="text-xs text-[#0180a1] font-medium text-center mb-3">{infoMsg}</p>}
+
+            <button
+              type="submit"
+              disabled={isBusy || emailOtp.join('').length < 4}
+              className="w-full bg-[#0180a1] hover:bg-[#003a6c] active:scale-98 text-white py-3.5 rounded-xl text-sm font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
+            >
+              {loadingAction === 'email-verify' ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <span>Verifying…</span>
+                </>
+              ) : (
+                <>
+                  <ShieldCheck className="w-4 h-4" />
+                  <span>{isRegister ? 'Verify & Create Account' : 'Verify & Sign In'}</span>
+                </>
+              )}
+            </button>
+          </form>
+
+          <div className="text-center mt-4">
+            {emailCountdown > 0 ? (
+              <p className="text-xs text-[#003a6c]/55">
+                Resend code in <span className="font-bold text-[#003a6c]">{emailCountdown}s</span>
+              </p>
+            ) : (
               <button
                 type="button"
-                onClick={() => {
-                  setEmailMode('otp');
-                  setError('');
-                  setInfoMsg('');
-                }}
-                className={`font-bold cursor-pointer transition-colors ${
-                  emailMode === 'otp' ? 'text-[#0180a1]' : 'text-[#003a6c]/55 hover:text-[#003a6c]'
-                }`}
+                onClick={handleResendEmailOtp}
+                disabled={resendLoading}
+                className="text-xs font-bold text-[#0180a1] hover:underline cursor-pointer disabled:opacity-50"
               >
-                Email Verification Code
+                {resendLoading ? 'Sending…' : "Didn't get the email? Resend code"}
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setEmailMode('password');
-                  setError('');
-                  setInfoMsg('');
-                }}
-                className={`font-bold cursor-pointer transition-colors ${
-                  emailMode === 'password' ? 'text-[#0180a1]' : 'text-[#003a6c]/55 hover:text-[#003a6c]'
-                }`}
-              >
-                Email &amp; Password
-              </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* ── METHOD 3: EMAIL & PASSWORD ─────────────────────────────────────── */}
+      {!isForgotPassword && method === 'password' && (
+        <form onSubmit={handlePasswordSubmit} className="space-y-3.5">
+          {isRegister && (
+            <div>
+              <label className="block text-[11px] font-bold text-[#003a6c]/75 uppercase tracking-wider mb-1">
+                Full Name
+              </label>
+              <input
+                type="text"
+                value={registerName}
+                onChange={(e) => setRegisterName(e.target.value)}
+                placeholder="e.g. Priya Sharma"
+                className="w-full border border-[#003a6c]/15 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#003a6c] focus:outline-none focus:border-[#0180a1] focus:ring-2 focus:ring-[#0180a1]/15"
+              />
             </div>
           )}
 
-          {/* 2A. Email OTP */}
-          {emailMode === 'otp' && emailOtpStep === 'input' && (
-            <form onSubmit={handleSendEmailOtp} className="space-y-4">
-              <div>
-                <label className="block text-[11px] font-bold text-[#003a6c]/75 uppercase tracking-wider mb-1.5">
-                  Email Address
-                </label>
-                <div className="flex items-center border border-[#003a6c]/15 rounded-xl overflow-hidden focus-within:border-[#0180a1] focus-within:ring-2 focus-within:ring-[#0180a1]/15 bg-white">
-                  <span className="pl-3.5 text-[#003a6c]/45">
-                    <Mail className="w-4 h-4" />
-                  </span>
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => {
-                      setEmail(e.target.value);
-                      setError('');
-                    }}
-                    placeholder="you@example.com"
-                    className="flex-1 px-3 py-3 text-sm font-medium text-[#003a6c] bg-transparent focus:outline-none placeholder:text-[#003a6c]/30"
-                    autoFocus
-                  />
-                </div>
-                {error && <p className="mt-1.5 text-xs text-red-500 font-medium">{error}</p>}
+          <div>
+            <label className="block text-[11px] font-bold text-[#003a6c]/75 uppercase tracking-wider mb-1">
+              Email Address
+            </label>
+            <div className="flex items-center border border-[#003a6c]/15 rounded-xl overflow-hidden focus-within:border-[#0180a1] focus-within:ring-2 focus-within:ring-[#0180a1]/15 bg-white">
+              <span className="pl-3.5 text-[#003a6c]/45">
+                <Mail className="w-4 h-4" />
+              </span>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  setError('');
+                }}
+                placeholder="you@example.com"
+                className="flex-1 px-3 py-2.5 text-sm font-medium text-[#003a6c] bg-transparent focus:outline-none placeholder:text-[#003a6c]/30"
+              />
+            </div>
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between mb-1">
+              <label className="text-[11px] font-bold text-[#003a6c]/75 uppercase tracking-wider">
+                Password
+              </label>
+              {!isRegister && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsForgotPassword(true);
+                    setForgotStep('request');
+                    setError('');
+                    setInfoMsg('');
+                  }}
+                  className="text-[11px] font-bold text-[#0180a1] hover:underline cursor-pointer"
+                >
+                  Forgot password?
+                </button>
+              )}
+            </div>
+            <div className="flex items-center border border-[#003a6c]/15 rounded-xl overflow-hidden focus-within:border-[#0180a1] focus-within:ring-2 focus-within:ring-[#0180a1]/15 bg-white">
+              <span className="pl-3.5 text-[#003a6c]/45">
+                <Lock className="w-4 h-4" />
+              </span>
+              <input
+                type={showPassword ? 'text' : 'password'}
+                required
+                value={password}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  setError('');
+                }}
+                placeholder="Minimum 6 characters"
+                className="flex-1 px-3 py-2.5 text-sm font-medium text-[#003a6c] bg-transparent focus:outline-none placeholder:text-[#003a6c]/30"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((p) => !p)}
+                className="px-3 text-[#003a6c]/45 hover:text-[#003a6c] cursor-pointer"
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+              >
+                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
+          </div>
+
+          {error && <p className="text-xs text-red-500 font-medium">{error}</p>}
+
+          <button
+            type="submit"
+            disabled={isBusy || !email.includes('@') || password.length < 6}
+            className="w-full bg-[#0180a1] hover:bg-[#003a6c] active:scale-98 text-white py-3 rounded-xl text-sm font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
+          >
+            {loadingAction === 'password' ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin" />
+                <span>Please wait…</span>
+              </>
+            ) : (
+              <span>{isRegister ? 'Create Account' : 'Sign In'}</span>
+            )}
+          </button>
+        </form>
+      )}
+
+      {/* ── FORGOT / RESET PASSWORD ─────────────────────────────────────────── */}
+      {isForgotPassword && (
+        <div>
+          <button
+            type="button"
+            onClick={() => {
+              setIsForgotPassword(false);
+              setForgotStep('request');
+              setError('');
+              setInfoMsg('');
+            }}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#003a6c]/60 hover:text-[#003a6c] mb-4 cursor-pointer transition-colors"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" /> Back to Sign In
+          </button>
+
+          <p className="text-sm font-bold text-[#003a6c] mb-1">Reset Password</p>
+          <p className="text-xs text-[#003a6c]/65 mb-4">
+            {forgotStep === 'request'
+              ? "We'll send a 6-digit verification code to your email."
+              : `Enter the code sent to ${email} and choose a new password.`}
+          </p>
+
+          {forgotStep === 'request' ? (
+            <form onSubmit={handleSendResetOtp} className="space-y-4">
+              <div className="flex items-center border border-[#003a6c]/15 rounded-xl overflow-hidden focus-within:border-[#0180a1] focus-within:ring-2 focus-within:ring-[#0180a1]/15 bg-white">
+                <span className="pl-3.5 text-[#003a6c]/45">
+                  <Mail className="w-4 h-4" />
+                </span>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    setError('');
+                  }}
+                  placeholder="you@example.com"
+                  className="flex-1 px-3 py-3 text-sm font-medium text-[#003a6c] bg-transparent focus:outline-none placeholder:text-[#003a6c]/30"
+                  autoFocus
+                />
               </div>
+              {error && <p className="text-xs text-red-500 font-medium">{error}</p>}
 
               <button
                 type="submit"
                 disabled={isBusy || !email.includes('@')}
-                className="w-full bg-[#0180a1] hover:bg-[#003a6c] active:scale-98 text-white py-3.5 rounded-xl text-sm font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
+                className="w-full bg-[#0180a1] hover:bg-[#003a6c] text-white py-3 rounded-xl text-sm font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
-                {loadingAction === 'email-otp' ? (
+                {loadingAction === 'forgot' ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Sending Email Code…</span>
+                    <span>Sending Code…</span>
                   </>
                 ) : (
                   <>
-                    <span>Send Email Code</span>
-                    <ArrowLeft className="w-4 h-4 rotate-180" />
+                    <KeyRound className="w-4 h-4" />
+                    <span>Send Reset Code</span>
                   </>
                 )}
               </button>
             </form>
-          )}
-
-          {emailMode === 'otp' && emailOtpStep === 'verify' && (
-            <div>
-              <button
-                type="button"
-                onClick={() => {
-                  setEmailOtpStep('input');
-                  setError('');
-                  setInfoMsg('');
-                  setEmailOtp(['', '', '', '', '', '']);
-                }}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#003a6c]/60 hover:text-[#003a6c] mb-4 cursor-pointer transition-colors"
+          ) : (
+            <form onSubmit={handleResetPasswordSubmit} className="space-y-4">
+              <div
+                className="flex gap-1.5 sm:gap-2.5 justify-center"
+                onPaste={(e) => handleOtpPaste(setResetOtp, resetOtpRefs, e)}
               >
-                <ArrowLeft className="w-3.5 h-3.5" /> Change email ({email})
-              </button>
-
-              <p className="text-sm font-bold text-[#003a6c] mb-1">Enter Email Code</p>
-              <p className="text-xs text-[#003a6c]/65 mb-4">
-                Enter the 6-digit verification code sent to {email}.
-              </p>
-
-              <form onSubmit={handleVerifyEmailOtp}>
-                <div
-                  className="flex gap-1.5 sm:gap-2.5 mb-4 justify-center"
-                  onPaste={(e) => handleOtpPaste(setEmailOtp, emailOtpRefs, e)}
-                >
-                  {emailOtp.map((digit, i) => (
-                    <input
-                      key={i}
-                      ref={(el) => (emailOtpRefs.current[i] = el)}
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={1}
-                      value={digit}
-                      onChange={(e) =>
-                        handleOtpChange(emailOtp, setEmailOtp, emailOtpRefs, i, e.target.value)
-                      }
-                      onKeyDown={(e) => handleOtpKey(emailOtp, emailOtpRefs, i, e)}
-                      autoFocus={i === 0}
-                      className={`flex-1 max-w-[44px] sm:max-w-[48px] h-11 sm:h-14 text-center text-base sm:text-lg font-black border rounded-xl focus:outline-none transition-all ${
-                        digit
-                          ? 'border-[#0180a1] bg-[#f4fafc] text-[#003a6c]'
-                          : 'border-[#003a6c]/15 bg-white text-[#003a6c] focus:border-[#0180a1] focus:ring-2 focus:ring-[#0180a1]/15'
-                      }`}
-                      aria-label={`Email OTP Digit ${i + 1}`}
-                    />
-                  ))}
-                </div>
-
-                {error && <p className="text-xs text-red-500 font-medium text-center mb-3">{error}</p>}
-                {infoMsg && <p className="text-xs text-[#0180a1] font-medium text-center mb-3">{infoMsg}</p>}
-
-                <button
-                  type="submit"
-                  disabled={isBusy || emailOtp.join('').length < 4}
-                  className="w-full bg-[#0180a1] hover:bg-[#003a6c] active:scale-98 text-white py-3.5 rounded-xl text-sm font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
-                >
-                  {loadingAction === 'email-verify' ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Verifying…</span>
-                    </>
-                  ) : (
-                    <>
-                      <ShieldCheck className="w-4 h-4" />
-                      <span>Verify &amp; Sign In</span>
-                    </>
-                  )}
-                </button>
-              </form>
-
-              <div className="text-center mt-4">
-                {emailCountdown > 0 ? (
-                  <p className="text-xs text-[#003a6c]/55">
-                    Resend code in <span className="font-bold text-[#003a6c]">{emailCountdown}s</span>
-                  </p>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={handleResendEmailOtp}
-                    disabled={resendLoading}
-                    className="text-xs font-bold text-[#0180a1] hover:underline cursor-pointer disabled:opacity-50"
-                  >
-                    {resendLoading ? 'Sending…' : "Didn't get the email? Resend code"}
-                  </button>
-                )}
+                {resetOtp.map((digit, i) => (
+                  <input
+                    key={i}
+                    ref={(el) => (resetOtpRefs.current[i] = el)}
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={1}
+                    value={digit}
+                    onChange={(e) =>
+                      handleOtpChange(resetOtp, setResetOtp, resetOtpRefs, i, e.target.value)
+                    }
+                    onKeyDown={(e) => handleOtpKey(resetOtp, resetOtpRefs, i, e)}
+                    className={`flex-1 max-w-[44px] sm:max-w-[48px] h-11 sm:h-13 text-center text-base sm:text-lg font-black border rounded-xl focus:outline-none transition-all ${
+                      digit
+                        ? 'border-[#0180a1] bg-[#f4fafc] text-[#003a6c]'
+                        : 'border-[#003a6c]/15 bg-white text-[#003a6c] focus:border-[#0180a1]'
+                    }`}
+                    aria-label={`Reset Digit ${i + 1}`}
+                  />
+                ))}
               </div>
-            </div>
-          )}
 
-          {/* 2B. Email & Password Sign In / Register */}
-          {emailMode === 'password' && (
-            <div>
-              <form onSubmit={handlePasswordSubmit} className="space-y-3.5">
-                {isRegister && (
-                  <div>
-                    <label className="block text-[11px] font-bold text-[#003a6c]/75 uppercase tracking-wider mb-1">
-                      Your Name
-                    </label>
-                    <input
-                      type="text"
-                      value={registerName}
-                      onChange={(e) => setRegisterName(e.target.value)}
-                      placeholder="e.g. Priya Sharma"
-                      className="w-full border border-[#003a6c]/15 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#003a6c] focus:outline-none focus:border-[#0180a1] focus:ring-2 focus:ring-[#0180a1]/15"
-                    />
-                  </div>
-                )}
-
-                <div>
-                  <label className="block text-[11px] font-bold text-[#003a6c]/75 uppercase tracking-wider mb-1">
-                    Email Address
-                  </label>
-                  <div className="flex items-center border border-[#003a6c]/15 rounded-xl overflow-hidden focus-within:border-[#0180a1] focus-within:ring-2 focus-within:ring-[#0180a1]/15 bg-white">
-                    <span className="pl-3.5 text-[#003a6c]/45">
-                      <Mail className="w-4 h-4" />
-                    </span>
-                    <input
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => {
-                        setEmail(e.target.value);
-                        setError('');
-                      }}
-                      placeholder="you@example.com"
-                      className="flex-1 px-3 py-2.5 text-sm font-medium text-[#003a6c] bg-transparent focus:outline-none placeholder:text-[#003a6c]/30"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <div className="flex items-center justify-between mb-1">
-                    <label className="text-[11px] font-bold text-[#003a6c]/75 uppercase tracking-wider">
-                      Password
-                    </label>
-                    {!isRegister && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setEmailMode('forgot');
-                          setForgotStep('request');
-                          setError('');
-                          setInfoMsg('');
-                        }}
-                        className="text-[11px] font-bold text-[#0180a1] hover:underline cursor-pointer"
-                      >
-                        Forgot password?
-                      </button>
-                    )}
-                  </div>
-                  <div className="flex items-center border border-[#003a6c]/15 rounded-xl overflow-hidden focus-within:border-[#0180a1] focus-within:ring-2 focus-within:ring-[#0180a1]/15 bg-white">
-                    <span className="pl-3.5 text-[#003a6c]/45">
-                      <Lock className="w-4 h-4" />
-                    </span>
-                    <input
-                      type={showPassword ? 'text' : 'password'}
-                      required
-                      value={password}
-                      onChange={(e) => {
-                        setPassword(e.target.value);
-                        setError('');
-                      }}
-                      placeholder="Minimum 6 characters"
-                      className="flex-1 px-3 py-2.5 text-sm font-medium text-[#003a6c] bg-transparent focus:outline-none placeholder:text-[#003a6c]/30"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword((p) => !p)}
-                      className="px-3 text-[#003a6c]/45 hover:text-[#003a6c] cursor-pointer"
-                      aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    >
-                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                    </button>
-                  </div>
-                </div>
-
-                {error && <p className="text-xs text-red-500 font-medium">{error}</p>}
-
-                <button
-                  type="submit"
-                  disabled={isBusy || !email.includes('@') || password.length < 6}
-                  className="w-full bg-[#0180a1] hover:bg-[#003a6c] active:scale-98 text-white py-3 rounded-xl text-sm font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
-                >
-                  {loadingAction === 'password' ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Please wait…</span>
-                    </>
-                  ) : (
-                    <span>{isRegister ? 'Create Account' : 'Sign In'}</span>
-                  )}
-                </button>
-              </form>
-
-              <div className="mt-4 flex items-center justify-between text-xs text-[#003a6c]/65">
-                <span>{isRegister ? 'Already have an account?' : 'Need an account?'}</span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsRegister(!isRegister);
+              <div className="flex items-center border border-[#003a6c]/15 rounded-xl overflow-hidden focus-within:border-[#0180a1] bg-white">
+                <span className="pl-3.5 text-[#003a6c]/45">
+                  <Lock className="w-4 h-4" />
+                </span>
+                <input
+                  type={showNewPassword ? 'text' : 'password'}
+                  required
+                  value={newPassword}
+                  onChange={(e) => {
+                    setNewPassword(e.target.value);
                     setError('');
                   }}
-                  className="font-bold text-[#0180a1] hover:underline cursor-pointer"
+                  placeholder="New password (min 6 chars)"
+                  className="flex-1 px-3 py-2.5 text-sm font-medium text-[#003a6c] bg-transparent focus:outline-none placeholder:text-[#003a6c]/30"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowNewPassword((p) => !p)}
+                  className="px-3 text-[#003a6c]/45 hover:text-[#003a6c] cursor-pointer"
                 >
-                  {isRegister ? 'Sign in here' : 'Create one here'}
+                  {showNewPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
-            </div>
-          )}
 
-          {/* 2C. Forgot / Reset Password */}
-          {emailMode === 'forgot' && (
-            <div>
+              {error && <p className="text-xs text-red-500 font-medium">{error}</p>}
+              {infoMsg && <p className="text-xs text-[#0180a1] font-medium">{infoMsg}</p>}
+
               <button
-                type="button"
-                onClick={() => {
-                  setEmailMode('password');
-                  setForgotStep('request');
-                  setError('');
-                  setInfoMsg('');
-                }}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#003a6c]/60 hover:text-[#003a6c] mb-4 cursor-pointer transition-colors"
+                type="submit"
+                disabled={isBusy || resetOtp.join('').length < 4 || newPassword.length < 6}
+                className="w-full bg-[#0180a1] hover:bg-[#003a6c] text-white py-3 rounded-xl text-sm font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
-                <ArrowLeft className="w-3.5 h-3.5" /> Back to Email Sign In
+                {loadingAction === 'reset' ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Updating Password…</span>
+                  </>
+                ) : (
+                  <span>Reset Password &amp; Sign In</span>
+                )}
               </button>
-
-              <p className="text-sm font-bold text-[#003a6c] mb-1">Reset Password</p>
-              <p className="text-xs text-[#003a6c]/65 mb-4">
-                {forgotStep === 'request'
-                  ? "We'll send a 6-digit verification code to your email."
-                  : `Enter the code sent to ${email} and choose a new password.`}
-              </p>
-
-              {forgotStep === 'request' ? (
-                <form onSubmit={handleSendResetOtp} className="space-y-4">
-                  <div className="flex items-center border border-[#003a6c]/15 rounded-xl overflow-hidden focus-within:border-[#0180a1] focus-within:ring-2 focus-within:ring-[#0180a1]/15 bg-white">
-                    <span className="pl-3.5 text-[#003a6c]/45">
-                      <Mail className="w-4 h-4" />
-                    </span>
-                    <input
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => {
-                        setEmail(e.target.value);
-                        setError('');
-                      }}
-                      placeholder="you@example.com"
-                      className="flex-1 px-3 py-3 text-sm font-medium text-[#003a6c] bg-transparent focus:outline-none placeholder:text-[#003a6c]/30"
-                      autoFocus
-                    />
-                  </div>
-                  {error && <p className="text-xs text-red-500 font-medium">{error}</p>}
-
-                  <button
-                    type="submit"
-                    disabled={isBusy || !email.includes('@')}
-                    className="w-full bg-[#0180a1] hover:bg-[#003a6c] text-white py-3 rounded-xl text-sm font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-                  >
-                    {loadingAction === 'forgot' ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Sending Code…</span>
-                      </>
-                    ) : (
-                      <>
-                        <KeyRound className="w-4 h-4" />
-                        <span>Send Reset Code</span>
-                      </>
-                    )}
-                  </button>
-                </form>
-              ) : (
-                <form onSubmit={handleResetPasswordSubmit} className="space-y-4">
-                  <div
-                    className="flex gap-1.5 sm:gap-2.5 justify-center"
-                    onPaste={(e) => handleOtpPaste(setResetOtp, resetOtpRefs, e)}
-                  >
-                    {resetOtp.map((digit, i) => (
-                      <input
-                        key={i}
-                        ref={(el) => (resetOtpRefs.current[i] = el)}
-                        type="text"
-                        inputMode="numeric"
-                        maxLength={1}
-                        value={digit}
-                        onChange={(e) =>
-                          handleOtpChange(resetOtp, setResetOtp, resetOtpRefs, i, e.target.value)
-                        }
-                        onKeyDown={(e) => handleOtpKey(resetOtp, resetOtpRefs, i, e)}
-                        className={`flex-1 max-w-[44px] sm:max-w-[48px] h-11 sm:h-13 text-center text-base sm:text-lg font-black border rounded-xl focus:outline-none transition-all ${
-                          digit
-                            ? 'border-[#0180a1] bg-[#f4fafc] text-[#003a6c]'
-                            : 'border-[#003a6c]/15 bg-white text-[#003a6c] focus:border-[#0180a1]'
-                        }`}
-                        aria-label={`Reset Digit ${i + 1}`}
-                      />
-                    ))}
-                  </div>
-
-                  <div className="flex items-center border border-[#003a6c]/15 rounded-xl overflow-hidden focus-within:border-[#0180a1] bg-white">
-                    <span className="pl-3.5 text-[#003a6c]/45">
-                      <Lock className="w-4 h-4" />
-                    </span>
-                    <input
-                      type={showNewPassword ? 'text' : 'password'}
-                      required
-                      value={newPassword}
-                      onChange={(e) => {
-                        setNewPassword(e.target.value);
-                        setError('');
-                      }}
-                      placeholder="New password (min 6 chars)"
-                      className="flex-1 px-3 py-2.5 text-sm font-medium text-[#003a6c] bg-transparent focus:outline-none placeholder:text-[#003a6c]/30"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowNewPassword((p) => !p)}
-                      className="px-3 text-[#003a6c]/45 hover:text-[#003a6c] cursor-pointer"
-                    >
-                      {showNewPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                    </button>
-                  </div>
-
-                  {error && <p className="text-xs text-red-500 font-medium">{error}</p>}
-                  {infoMsg && <p className="text-xs text-[#0180a1] font-medium">{infoMsg}</p>}
-
-                  <button
-                    type="submit"
-                    disabled={isBusy || resetOtp.join('').length < 4 || newPassword.length < 6}
-                    className="w-full bg-[#0180a1] hover:bg-[#003a6c] text-white py-3 rounded-xl text-sm font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-                  >
-                    {loadingAction === 'reset' ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Updating Password…</span>
-                      </>
-                    ) : (
-                      <span>Reset Password &amp; Sign In</span>
-                    )}
-                  </button>
-                </form>
-              )}
-            </div>
+            </form>
           )}
         </div>
       )}
